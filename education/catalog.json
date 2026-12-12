@@ -61,7 +61,8 @@
     "subject": "التربية الاسلامية",
     "title": "ملزمة التربية الاسلامية",
     "kind": "booklet",
-    "status": "pending"
+    "status": "pending",
+    "cover": "./p2-islamic.webp"
   },
   {
     "id": "g2-2",
@@ -69,7 +70,8 @@
     "subject": "قراءتي",
     "title": "ملزمة قراءتي",
     "kind": "booklet",
-    "status": "pending"
+    "status": "pending",
+    "cover": "./p2-reading.webp"
   },
   {
     "id": "g2-3",
@@ -77,7 +79,8 @@
     "subject": "الرياضيات",
     "title": "ملزمة الرياضيات",
     "kind": "booklet",
-    "status": "pending"
+    "status": "pending",
+    "cover": "./p2-math.webp"
   },
   {
     "id": "g2-4",
@@ -85,7 +88,8 @@
     "subject": "تمرينات",
     "title": "ملزمة تمرينات",
     "kind": "booklet",
-    "status": "pending"
+    "status": "pending",
+    "cover": "./p2-math-workbook.webp"
   },
   {
     "id": "g2-5",
@@ -93,7 +97,8 @@
     "subject": "العلوم",
     "title": "ملزمة العلوم",
     "kind": "booklet",
-    "status": "pending"
+    "status": "pending",
+    "cover": "./p2-science.webp"
   },
   {
     "id": "g2-6",
@@ -101,7 +106,8 @@
     "subject": "نشاط العلوم",
     "title": "ملزمة نشاط العلوم",
     "kind": "booklet",
-    "status": "pending"
+    "status": "pending",
+    "cover": "./p2-science-workbook.webp"
   },
   {
     "id": "g2-7",
@@ -109,7 +115,8 @@
     "subject": "التربية الاخلاقية",
     "title": "ملزمة التربية الاخلاقية",
     "kind": "booklet",
-    "status": "pending"
+    "status": "pending",
+    "cover": "./p2-moral-education.webp"
   },
   {
     "id": "g3-1",
@@ -117,7 +124,8 @@
     "subject": "التربية الاسلامية",
     "title": "ملزمة التربية الاسلامية",
     "kind": "booklet",
-    "status": "pending"
+    "status": "pending",
+    "cover": "./p3-islamic.webp"
   },
   {
     "id": "g3-2",
@@ -125,7 +133,8 @@
     "subject": "قراءتي",
     "title": "ملزمة قراءتي",
     "kind": "booklet",
-    "status": "pending"
+    "status": "pending",
+    "cover": "./p3-reading.webp"
   },
   {
     "id": "g3-3",
@@ -133,7 +142,8 @@
     "subject": "الرياضيات",
     "title": "ملزمة الرياضيات",
     "kind": "booklet",
-    "status": "pending"
+    "status": "pending",
+    "cover": "./p3-math.webp"
   },
   {
     "id": "g3-4",
@@ -141,7 +151,8 @@
     "subject": "تمرينات",
     "title": "ملزمة تمرينات",
     "kind": "booklet",
-    "status": "pending"
+    "status": "pending",
+    "cover": "./p3-math-workbook.webp"
   },
   {
     "id": "g3-5",
@@ -149,7 +160,8 @@
     "subject": "العلوم",
     "title": "ملزمة العلوم",
     "kind": "booklet",
-    "status": "pending"
+    "status": "pending",
+    "cover": "./p3-science.webp"
   },
   {
     "id": "g3-6",
@@ -157,7 +169,8 @@
     "subject": "نشاط العلوم",
     "title": "ملزمة نشاط العلوم",
     "kind": "booklet",
-    "status": "pending"
+    "status": "pending",
+    "cover": "./p3-science-workbook.webp"
   },
   {
     "id": "g3-7",
@@ -165,7 +178,8 @@
     "subject": "اللغة الإنكليزية",
     "title": "ملزمة اللغة الإنكليزية",
     "kind": "booklet",
-    "status": "pending"
+    "status": "pending",
+    "cover": "./p3-english.webp"
   },
   {
     "id": "g3-8",
@@ -173,7 +187,8 @@
     "subject": "نشاط الإنكليزي",
     "title": "ملزمة نشاط الإنكليزي",
     "kind": "booklet",
-    "status": "pending"
+    "status": "pending",
+    "cover": "./p3-english-workbook.webp"
   },
   {
     "id": "g4-1",
@@ -253,8 +268,9 @@
     "subject": "اللغة الإنكليزية",
     "title": "ملزمة اللغة الإنكليزية",
     "kind": "booklet",
-    "status": "pending",
-    "cover": "./p4-english.webp"
+    "status": "available",
+    "cover": "./p4-english.webp",
+    "reader": "./reader.html?book=g4/english"
   },
   {
     "id": "g4-10",
@@ -433,8 +449,9 @@
     "subject": "اللغة الإنكليزية",
     "title": "ملزمة اللغة الإنكليزية",
     "kind": "booklet",
-    "status": "pending",
-    "cover": "./p6-english.webp"
+    "status": "available",
+    "cover": "./p6-english.webp",
+    "reader": "./reader.html?book=g6/english"
   },
   {
     "id": "g6-10",
@@ -693,8 +710,9 @@
     "subject": "اللغة الإنكليزية",
     "title": "ملزمة اللغة الإنكليزية",
     "kind": "booklet",
-    "status": "pending",
-    "cover": "./g8-06.webp"
+    "status": "available",
+    "cover": "./g8-06.webp",
+    "reader": "./reader.html?book=g8/english"
   },
   {
     "id": "g8-14",
@@ -784,8 +802,9 @@
     "subject": "اللغة الإنكليزية",
     "title": "ملزمة اللغة الإنكليزية",
     "kind": "booklet",
-    "status": "pending",
-    "cover": "./g9-09.webp"
+    "status": "available",
+    "cover": "./g9-09.webp",
+    "reader": "./reader.html?book=g9/english"
   },
   {
     "id": "g9-10",
@@ -893,8 +912,9 @@
     "subject": "اللغة الإنكليزية",
     "title": "ملزمة اللغة الإنكليزية",
     "kind": "booklet",
-    "status": "pending",
-    "cover": "./g10-10.webp"
+    "status": "available",
+    "cover": "./g10-10.webp",
+    "reader": "./reader.html?book=g10/english"
   },
   {
     "id": "g10-11",
@@ -1010,8 +1030,9 @@
     "subject": "اللغة الإنكليزية",
     "title": "ملزمة اللغة الإنكليزية",
     "kind": "booklet",
-    "status": "pending",
-    "cover": "./g11-10.webp"
+    "status": "available",
+    "cover": "./g11-10.webp",
+    "reader": "./reader.html?book=g10/english"
   },
   {
     "id": "g11-11",
@@ -1100,8 +1121,9 @@
     "subject": "اللغة الإنكليزية",
     "title": "ملزمة اللغة الإنكليزية",
     "kind": "booklet",
-    "status": "pending",
-    "cover": "./g12-09.webp"
+    "status": "available",
+    "cover": "./g12-09.webp",
+    "reader": "./reader.html?book=g12/english"
   },
   {
     "id": "g12-10",
@@ -1199,8 +1221,9 @@
     "subject": "اللغة الإنكليزية",
     "title": "ملزمة اللغة الإنكليزية",
     "kind": "booklet",
-    "status": "pending",
-    "cover": "./g13-10.webp"
+    "status": "available",
+    "cover": "./g13-10.webp",
+    "reader": "./reader.html?book=g12/english"
   },
   {
     "id": "g13-11",
@@ -1280,8 +1303,9 @@
     "subject": "اللغة الإنكليزية",
     "title": "ملزمة اللغة الإنكليزية",
     "kind": "booklet",
-    "status": "pending",
-    "cover": "./g14-08.webp"
+    "status": "available",
+    "cover": "./g14-08.webp",
+    "reader": "./reader.html?book=g14/english"
   },
   {
     "id": "g14-9",
@@ -1361,8 +1385,9 @@
     "subject": "اللغة الإنكليزية",
     "title": "ملزمة اللغة الإنكليزية",
     "kind": "booklet",
-    "status": "pending",
-    "cover": "./g15-08.webp"
+    "status": "available",
+    "cover": "./g15-08.webp",
+    "reader": "./reader.html?book=g14/english"
   },
   {
     "id": "g15-9",

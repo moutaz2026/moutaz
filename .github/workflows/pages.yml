@@ -25,6 +25,29 @@ jobs:
         uses: actions/checkout@v4
       - name: Configure Pages
         uses: actions/configure-pages@v5
+      - name: Prepare first intermediate PDF downloads
+        shell: bash
+        run: |
+          if ! command -v bsdtar >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y libarchive-tools
+          fi
+          archive='education/ملازم الاول متوسط .rar'
+          destination='education/pdfs/g7'
+          mkdir -p "$destination"
+          publish_pdf() {
+            bsdtar -xOf "$archive" "$1" > "$destination/$2.pdf"
+            test -s "$destination/$2.pdf"
+          }
+          publish_pdf 'القرآن الكريم والتربية الإسلامية – الصف الأول المتوسط – ملزمة الشرح والمراجعة.pdf' islamic
+          publish_pdf 'اللغة العربية – الصف الأول المتوسط – ملزمة الشرح والمراجعة.pdf' arabic
+          publish_pdf 'الفيزياء – الأول المتوسط – ملزمة الشرح والمراجعة.pdf' physics
+          publish_pdf 'علم الأحياء – الصف الأول المتوسط – ملزمة الشرح والمراجعة.pdf' biology
+          publish_pdf 'الحاسوب – الصف الأول المتوسط – ملزمة الشرح والمراجعة.pdf' computer
+          publish_pdf 'الاجتماعيات – الأول المتوسط – ملزمة الشرح والمراجعة.pdf' social
+          publish_pdf 'الكيمياء – الصف الأول المتوسط – ملزمة الشرح والمراجعة.pdf' chemistry
+          publish_pdf 'التربية الأخلاقية – الصف الأول المتوسط – ملزمة الشرح والمراجعة.pdf' ethics
+          publish_pdf 'ملزمة_اللغة_الإنجليزية_الأول_المتوسط_مراجعة.pdf' english
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:

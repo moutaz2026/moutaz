@@ -503,9 +503,10 @@
     "subject": "التربية الاسلامية",
     "title": "ملزمة التربية الاسلامية",
     "kind": "booklet",
-    "status": "pending",
+    "status": "available",
     "printable": false,
-    "cover": "./09.webp"
+    "cover": "./09.webp",
+    "pdf": "./pdfs/g7/islamic.pdf"
   },
   {
     "id": "g7-2",
@@ -513,9 +514,10 @@
     "subject": "اللغة العربية ج1",
     "title": "ملزمة اللغة العربية ج1",
     "kind": "booklet",
-    "status": "pending",
+    "status": "available",
     "printable": false,
-    "cover": "./05.webp"
+    "cover": "./05.webp",
+    "pdf": "./pdfs/g7/arabic.pdf"
   },
   {
     "id": "g7-3",
@@ -523,9 +525,10 @@
     "subject": "اللغة العربية ج2",
     "title": "ملزمة اللغة العربية ج2",
     "kind": "booklet",
-    "status": "pending",
+    "status": "available",
     "printable": false,
-    "cover": "./05.webp"
+    "cover": "./05.webp",
+    "pdf": "./pdfs/g7/arabic.pdf"
   },
   {
     "id": "g7-4",
@@ -546,7 +549,8 @@
     "status": "available",
     "printable": true,
     "interactive": "./physics.html",
-    "cover": "./03.webp"
+    "cover": "./03.webp",
+    "pdf": "./pdfs/g7/physics.pdf"
   },
   {
     "id": "g7-6",
@@ -554,9 +558,10 @@
     "subject": "الاحياء",
     "title": "ملزمة الاحياء",
     "kind": "booklet",
-    "status": "pending",
+    "status": "available",
     "printable": false,
-    "cover": "./02.webp"
+    "cover": "./02.webp",
+    "pdf": "./pdfs/g7/biology.pdf"
   },
   {
     "id": "g7-7",
@@ -564,9 +569,10 @@
     "subject": "الحاسوب",
     "title": "ملزمة الحاسوب",
     "kind": "booklet",
-    "status": "pending",
+    "status": "available",
     "printable": false,
-    "cover": "./12.webp"
+    "cover": "./12.webp",
+    "pdf": "./pdfs/g7/computer.pdf"
   },
   {
     "id": "g7-8",
@@ -574,9 +580,10 @@
     "subject": "الاجتماعيات",
     "title": "ملزمة الاجتماعيات",
     "kind": "booklet",
-    "status": "pending",
+    "status": "available",
     "printable": false,
-    "cover": "./11.webp"
+    "cover": "./11.webp",
+    "pdf": "./pdfs/g7/social.pdf"
   },
   {
     "id": "g7-9",
@@ -584,9 +591,10 @@
     "subject": "الكيمياء",
     "title": "ملزمة الكيمياء",
     "kind": "booklet",
-    "status": "pending",
+    "status": "available",
     "printable": false,
-    "cover": "./04.webp"
+    "cover": "./04.webp",
+    "pdf": "./pdfs/g7/chemistry.pdf"
   },
   {
     "id": "g7-10",
@@ -613,9 +621,10 @@
     "subject": "التربية الاخلاقية",
     "title": "ملزمة التربية الاخلاقية",
     "kind": "booklet",
-    "status": "pending",
+    "status": "available",
     "printable": false,
-    "cover": "./10.webp"
+    "cover": "./10.webp",
+    "pdf": "./pdfs/g7/ethics.pdf"
   },
   {
     "id": "g7-13",
@@ -623,9 +632,10 @@
     "subject": "اللغة الإنكليزية",
     "title": "ملزمة اللغة الإنكليزية",
     "kind": "booklet",
-    "status": "pending",
+    "status": "available",
     "printable": false,
-    "cover": "./06.webp"
+    "cover": "./06.webp",
+    "pdf": "./pdfs/g7/english.pdf"
   },
   {
     "id": "g7-14",

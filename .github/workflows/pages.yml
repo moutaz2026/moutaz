@@ -79,6 +79,34 @@ jobs:
           render_book 'مبادئ الفلسفة وعلم النفس – الصف الخامس الأدبي – ملزمة الشرح والمراجعة الامتحانية.pdf' g13/philosophy 'مبادئ الفلسفة وعلم النفس'
           render_book 'مبادئ الاقتصاد – الصف الخامس الأدبي – ملزمة الشرح والمراجعة الامتحانية.pdf' g13/economics 'مبادئ الاقتصاد'
           rm -- "$archive"
+          archive='education/ملازم الثاني متوسط .rar'
+          bsdtar -tf "$archive" > "$workdir/g8-list.txt"
+          python3 - "$workdir/g8-list.txt" > "$workdir/g8-map.tsv" <<'PY'
+          import sys, unicodedata, re
+          def norm(s):
+              return re.sub(r'[^\w]+', ' ', ''.join(c for c in unicodedata.normalize('NFKD',s) if not unicodedata.combining(c)).translate(str.maketrans('أإآىة','ااايه'))).replace('_',' ')
+          rules=[('islamic','التربية الإسلامية',['اسلام','قران'],['g8-1']),('arabic','اللغة العربية',['العربي'],['g8-2','g8-3']),('mathematics','الرياضيات',['رياضيات'],['g8-4']),('physics','الفيزياء',['فيزياء'],['g8-5']),('biology','الأحياء',['احياء'],['g8-6']),('computer','الحاسوب',['حاسوب'],['g8-7']),('social','الاجتماعيات',['اجتماعيات'],['g8-8']),('chemistry','الكيمياء',['كيمياء'],['g8-9']),('ethics','التربية الأخلاقية',['اخلاقي'],['g8-12'])]
+          names=[s.rstrip('\n') for s in open(sys.argv[1],encoding='utf-8') if s.strip().lower().endswith('.pdf')]
+          for key,title,terms,ids in rules:
+              matches=[s for s in names if any(t in norm(s.rsplit('/',1)[-1]) for t in terms)]
+              if len(matches)==1:
+                  print('\t'.join([matches[0],key,title,','.join(ids)]))
+              else:
+                  print(f'Unmatched or ambiguous: {key}: {matches}',file=sys.stderr)
+          PY
+          test -s "$workdir/g8-map.tsv"
+          while IFS=
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+\t' read -r member key title ids; do
+            render_book "$member" "g8/$key" "$title"
+            python3 -c 'import json,sys,pathlib; p=pathlib.Path("education/catalog.json"); a=json.loads(p.read_text()); ids=sys.argv[2].split(","); [b.update(status="available",reader="./reader.html?book=g8/"+sys.argv[1]) for b in a if b["id"] in ids]; p.write_text(json.dumps(a,ensure_ascii=False,indent=2),encoding="utf-8")' "$key" "$ids"
+          done < "$workdir/g8-map.tsv"
+          rm -- "$archive"
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:

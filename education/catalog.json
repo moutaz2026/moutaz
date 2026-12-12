@@ -753,7 +753,8 @@
     "title": "ملزمة التربية الاسلامية",
     "kind": "booklet",
     "status": "pending",
-    "printable": false
+    "printable": false,
+    "cover": "./g9-01.webp"
   },
   {
     "id": "g9-2",
@@ -762,7 +763,9 @@
     "title": "ملزمة اللغة العربية ج1",
     "kind": "booklet",
     "status": "pending",
-    "printable": false
+    "printable": false,
+    "cover": "./g9-02.webp",
+    "alternateCover": "./g9-11.webp"
   },
   {
     "id": "g9-3",
@@ -771,7 +774,8 @@
     "title": "ملزمة اللغة العربية ج2",
     "kind": "booklet",
     "status": "pending",
-    "printable": false
+    "printable": false,
+    "cover": "./g9-03.webp"
   },
   {
     "id": "g9-4",
@@ -780,7 +784,8 @@
     "title": "ملزمة الرياضيات",
     "kind": "booklet",
     "status": "pending",
-    "printable": false
+    "printable": false,
+    "cover": "./g9-04.webp"
   },
   {
     "id": "g9-5",
@@ -789,7 +794,8 @@
     "title": "ملزمة الفيزياء",
     "kind": "booklet",
     "status": "pending",
-    "printable": false
+    "printable": false,
+    "cover": "./g9-05.webp"
   },
   {
     "id": "g9-6",
@@ -798,7 +804,8 @@
     "title": "ملزمة الاحياء",
     "kind": "booklet",
     "status": "pending",
-    "printable": false
+    "printable": false,
+    "cover": "./g9-06.webp"
   },
   {
     "id": "g9-7",
@@ -807,7 +814,8 @@
     "title": "ملزمة الاجتماعيات",
     "kind": "booklet",
     "status": "pending",
-    "printable": false
+    "printable": false,
+    "cover": "./g9-07.webp"
   },
   {
     "id": "g9-8",
@@ -816,7 +824,8 @@
     "title": "ملزمة الكيمياء",
     "kind": "booklet",
     "status": "pending",
-    "printable": false
+    "printable": false,
+    "cover": "./g9-08.webp"
   },
   {
     "id": "g9-9",
@@ -825,7 +834,8 @@
     "title": "ملزمة اللغة الإنكليزية",
     "kind": "booklet",
     "status": "pending",
-    "printable": false
+    "printable": false,
+    "cover": "./g9-09.webp"
   },
   {
     "id": "g9-10",
@@ -834,7 +844,18 @@
     "title": "ملزمة نشاط الإنكليزي",
     "kind": "booklet",
     "status": "pending",
-    "printable": false
+    "printable": false,
+    "cover": "./g9-10.webp"
+  },
+  {
+    "id": "g9-11",
+    "grade": "الثالث المتوسط",
+    "subject": "اللغة الفرنسية",
+    "title": "ملزمة اللغة الفرنسية",
+    "kind": "booklet",
+    "status": "pending",
+    "printable": false,
+    "cover": "./g9-12.webp"
   },
   {
     "id": "g10-1",

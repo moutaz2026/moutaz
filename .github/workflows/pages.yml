@@ -37,7 +37,7 @@ jobs:
           rows=json.loads(catalog.read_text())
           def norm(s):
               return re.sub(r'[\W_]+',' ',''.join(c for c in unicodedata.normalize('NFKD',s) if not unicodedata.combining(c)).translate(str.maketrans('أإآىة','ااايه'))).strip()
-          rules=[('islamic',['اسلام','قران']),('arabic',['العربي']),('mathematics',['رياضيات']),('physics',['فيزياء']),('biology',['احياء']),('computer',['حاسوب']),('social',['اجتماعيات']),('chemistry',['كيمياء']),('ethics',['اخلاقي']),('history',['تاريخ']),('geography',['جغرافي']),('philosophy',['فلسف']),('economics',['اقتصاد']),('crimes',['جرائم']),('french',['فرنسي']),('kurdish',['كردي']),('english',['انكليزي','انجليزي','english'])]
+          rules=[('islamic',['اسلام','قران']),('arabic',['عربي','قواعد','ادب','نصوص','بلاغه']),('mathematics',['رياضيات']),('physics',['فيزياء']),('biology',['احياء']),('computer',['حاسوب']),('social',['اجتماعيات']),('chemistry',['كيمياء']),('ethics',['اخلاقي']),('history',['تاريخ']),('geography',['جغرافي']),('philosophy',['فلسف']),('economics',['اقتصاد']),('crimes',['جرائم']),('french',['فرنسي']),('kurdish',['كردي']),('english',['انكليزي','انجليزي','english'])]
           archives=[('الأول المتوسط','g7','ملازم الاول متوسط .rar'),('الثاني المتوسط','g8','ملازم الثاني متوسط .rar'),('الثالث المتوسط','g9','ملازم الثالث متوسط .rar'),('الرابع العلمي','g10','ملازم  الرابع العلمي .rar'),('الخامس الأدبي','g13','ملازم الخامس الادبي .rar'),('السادس العلمي','g14','ملازم السادس العلمي .rar')]
           for b in rows:
               b.pop('reader',None)
@@ -56,6 +56,7 @@ jobs:
               archive=root/filename
               if not archive.exists(): continue
               members=subprocess.check_output(['bsdtar','-tf',str(archive)],text=True).splitlines()
+              print('Archive members',grade,members,flush=True)
               for key,terms in rules:
                   targets=[b for b in rows if b['grade']==grade and any(t in norm(b['subject']) for t in terms) and 'نشاط' not in b['subject']]
                   matches=[m for m in members if m.lower().endswith('.pdf') and any(t in norm(m.rsplit('/',1)[-1]) for t in terms) and 'نشاط' not in norm(m.rsplit('/',1)[-1])]
@@ -64,13 +65,17 @@ jobs:
                           s=norm(name.rsplit('/',1)[-1]).translate(str.maketrans('١٢۱۲','1212'))
                           if re.search(r'(?:الجزء|جزء|ج)\s*(?:الاول|اول|1)\b',s) or re.search(r'\b1\b',s): return 1
                           if re.search(r'(?:الجزء|جزء|ج)\s*(?:الثاني|ثاني|2)\b',s) or re.search(r'\b2\b',s): return 2
+                          if 'قواعد' in s or 'نحو' in s: return 1
+                          if 'ادب' in s or 'نصوص' in s: return 2
                           return None
                       for n in (1,2):
                           selected=[m for m in matches if part(m)==n]
-                          cards=[b for b in targets if b['id']==f'g14-{n+1}']
+                          cards=[b for b in rows if b['id'] in (f'g14-{n+1}',f'g15-{n+1}')]
                           if len(selected)==1 and cards: publish(archive,selected[0],code,f'arabic-{n}',cards)
                           else: print('Ambiguous Arabic part',n,selected,matches)
-                  elif targets and len(matches)==1: publish(archive,matches[0],code,key,targets)
+                  elif targets and len(matches)==1:
+                      if code=='g14' and key=='arabic': targets += [b for b in rows if b['id'] in ('g15-2','g15-3')]
+                      publish(archive,matches[0],code,key,targets)
                   elif targets: print('Missing or ambiguous',grade,key,matches)
               archive.unlink()
           archive=root/'ملازم كتاب الانكليزي لجميع المراحل.rar'

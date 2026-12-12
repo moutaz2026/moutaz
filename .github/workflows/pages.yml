@@ -38,7 +38,7 @@ jobs:
           def norm(s):
               return re.sub(r'[\W_]+',' ',''.join(c for c in unicodedata.normalize('NFKD',s) if not unicodedata.combining(c)).translate(str.maketrans('أإآىة','ااايه'))).strip()
           rules=[('islamic',['اسلام','قران']),('arabic',['عربي','قواعد','ادب','نصوص','بلاغه']),('mathematics',['رياضيات']),('physics',['فيزياء']),('biology',['احياء']),('computer',['حاسوب']),('social',['اجتماعيات']),('chemistry',['كيمياء']),('ethics',['اخلاقي']),('history',['تاريخ']),('geography',['جغرافي']),('philosophy',['فلسف']),('economics',['اقتصاد']),('crimes',['جرائم']),('french',['فرنسي']),('kurdish',['كردي']),('english',['انكليزي','انجليزي','english'])]
-          archives=[('الأول المتوسط','g7','ملازم الاول متوسط .rar'),('الثاني المتوسط','g8','ملازم الثاني متوسط .rar'),('الثالث المتوسط','g9','ملازم الثالث متوسط .rar'),('الرابع العلمي','g10','ملازم  الرابع العلمي .rar'),('الخامس الأدبي','g13','ملازم الخامس الادبي .rar'),('السادس العلمي','g14','ملازم السادس العلمي .rar')]
+          archives=[('الأول المتوسط','g7','ملازم الاول متوسط .rar'),('الثاني المتوسط','g8','ملازم الثاني متوسط .rar'),('الثالث المتوسط','g9','ملازم الثالث متوسط .rar'),('الرابع العلمي','g10','ملازم  الرابع العلمي .rar'),('الخامس الأدبي','g13','ملازم الخامس الادبي .rar'),('السادس العلمي','g14','ملازم السادس العلمي .rar'),('السادس الأدبي','g15','ملازم السادس ادبي .rar')]
           for b in rows:
               b.pop('reader',None)
               b.pop('pdf',None)
@@ -59,8 +59,8 @@ jobs:
               print('Archive members',grade,members,flush=True)
               for key,terms in rules:
                   targets=[b for b in rows if b['grade']==grade and any(t in norm(b['subject']) for t in terms) and 'نشاط' not in b['subject']]
-                  matches=[m for m in members if m.lower().endswith('.pdf') and any(t in norm(m.rsplit('/',1)[-1]) for t in terms) and 'نشاط' not in norm(m.rsplit('/',1)[-1])]
-                  if key=='arabic' and code in ('g10','g13','g14') and len(matches)>1:
+                  matches=[m for m in members if m.lower().endswith('.pdf') and any(t in norm(m.rsplit('/',1)[-1]) for t in terms) and 'نشاط' not in norm(m.rsplit('/',1)[-1]) and (key!='arabic' or any(t in norm(m.rsplit('/',1)[-1]) for t in ['عربي','قواعد','نحو','نصوص','بلاغه']) or re.search(r'\bالادب\b',norm(m.rsplit('/',1)[-1])))]
+                  if key=='arabic' and code in ('g10','g13','g14','g15') and len(matches)>1:
                       def part(name):
                           s=norm(name.rsplit('/',1)[-1]).translate(str.maketrans('١٢۱۲','1212'))
                           if re.search(r'(?:الجزء|جزء|ج)\s*(?:الاول|اول|1)\b',s) or re.search(r'\b1\b',s): return 1
@@ -70,11 +70,12 @@ jobs:
                           return None
                       for n in (1,2):
                           selected=[m for m in matches if part(m)==n]
-                          shared={'g10':('g10','g11'),'g13':('g12','g13'),'g14':('g14','g15')}[code]
+                          shared={'g10':('g10','g11'),'g13':('g12','g13'),'g14':('g14','g15'),'g15':('g14','g15')}[code]
                           cards=[b for b in rows if b['id'] in tuple(f'{g}-{n+1}' for g in shared)]
                           if len(selected)==1 and cards: publish(archive,selected[0],code,f'arabic-{n}',cards)
                           else: print('Ambiguous Arabic part',n,selected,matches)
                   elif targets and len(matches)==1:
+                      if code=='g15' and key=='arabic': targets += [b for b in rows if b['id'] in ('g14-2','g14-3')]
                       if code=='g14' and key=='arabic': targets += [b for b in rows if b['id'] in ('g15-2','g15-3')]
                       if code=='g13' and key=='arabic': targets += [b for b in rows if b['id'] in ('g12-2','g12-3')]
                       if code=='g13' and key=='islamic': targets += [b for b in rows if b['id']=='g12-1']

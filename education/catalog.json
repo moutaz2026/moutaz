@@ -5,7 +5,8 @@
     "subject": "التربية الاسلامية",
     "title": "ملزمة التربية الاسلامية",
     "kind": "booklet",
-    "status": "pending"
+    "status": "pending",
+    "cover": "./p1-islamic.webp"
   },
   {
     "id": "g1-2",
@@ -13,7 +14,8 @@
     "subject": "قراءتي",
     "title": "ملزمة قراءتي",
     "kind": "booklet",
-    "status": "pending"
+    "status": "pending",
+    "cover": "./p1-reading.webp"
   },
   {
     "id": "g1-3",
@@ -21,7 +23,8 @@
     "subject": "الرياضيات",
     "title": "ملزمة الرياضيات",
     "kind": "booklet",
-    "status": "pending"
+    "status": "pending",
+    "cover": "./p1-math.webp"
   },
   {
     "id": "g1-4",
@@ -29,7 +32,8 @@
     "subject": "تمرينات",
     "title": "ملزمة تمرينات",
     "kind": "booklet",
-    "status": "pending"
+    "status": "pending",
+    "cover": "./p1-math-workbook.webp"
   },
   {
     "id": "g1-5",
@@ -37,7 +41,8 @@
     "subject": "العلوم",
     "title": "ملزمة العلوم",
     "kind": "booklet",
-    "status": "pending"
+    "status": "pending",
+    "cover": "./p1-science.webp"
   },
   {
     "id": "g1-6",
@@ -45,7 +50,8 @@
     "subject": "نشاط العلوم",
     "title": "ملزمة نشاط العلوم",
     "kind": "booklet",
-    "status": "pending"
+    "status": "pending",
+    "cover": "./p1-science-workbook.webp"
   },
   {
     "id": "g1-7",
@@ -53,7 +59,8 @@
     "subject": "التربية الاخلاقية",
     "title": "ملزمة التربية الاخلاقية",
     "kind": "booklet",
-    "status": "pending"
+    "status": "pending",
+    "cover": "./p1-moral-education.webp"
   },
   {
     "id": "g2-1",

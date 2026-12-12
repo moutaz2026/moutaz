@@ -78,6 +78,7 @@ jobs:
                       if code=='g14' and key=='arabic': targets += [b for b in rows if b['id'] in ('g15-2','g15-3')]
                       if code=='g13' and key=='arabic': targets += [b for b in rows if b['id'] in ('g12-2','g12-3')]
                       if code=='g13' and key=='islamic': targets += [b for b in rows if b['id']=='g12-1']
+                      if code=='g13' and key=='computer': targets += [b for b in rows if b['id']=='g12-4']
                       if code=='g10' and key in ('islamic','arabic','computer','crimes'):
                           shared_ids={'islamic':['g11-1'],'arabic':['g11-2','g11-3'],'computer':['g11-4'],'crimes':['g11-9']}[key]
                           targets += [b for b in rows if b['id'] in shared_ids]

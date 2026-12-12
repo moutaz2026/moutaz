@@ -1396,8 +1396,10 @@
     "subject": "الجغرافية",
     "title": "ملزمة الجغرافية",
     "kind": "booklet",
-    "status": "pending",
-    "cover": "./g15-06.webp"
+    "status": "available",
+    "cover": "./g15-06.webp",
+    "pdf": "./جغرافية السادس الادبي.pdf",
+    "reader": "./جغرافية السادس الادبي.pdf"
   },
   {
     "id": "g15-7",

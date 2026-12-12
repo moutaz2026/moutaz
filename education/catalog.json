@@ -864,7 +864,8 @@
     "title": "ملزمة التربية الاسلامية",
     "kind": "booklet",
     "status": "pending",
-    "printable": false
+    "printable": false,
+    "cover": "./g10-01.webp"
   },
   {
     "id": "g10-2",
@@ -873,7 +874,9 @@
     "title": "ملزمة اللغة العربية 1",
     "kind": "booklet",
     "status": "pending",
-    "printable": false
+    "printable": false,
+    "cover": "./g10-02.webp",
+    "alternateCover": "./g10-12.webp"
   },
   {
     "id": "g10-3",
@@ -882,7 +885,8 @@
     "title": "ملزمة اللغة العربية 2",
     "kind": "booklet",
     "status": "pending",
-    "printable": false
+    "printable": false,
+    "cover": "./g10-03.webp"
   },
   {
     "id": "g10-4",
@@ -891,7 +895,8 @@
     "title": "ملزمة الحاسوب",
     "kind": "booklet",
     "status": "pending",
-    "printable": false
+    "printable": false,
+    "cover": "./g10-04.webp"
   },
   {
     "id": "g10-5",
@@ -900,7 +905,8 @@
     "title": "ملزمة الاحياء",
     "kind": "booklet",
     "status": "pending",
-    "printable": false
+    "printable": false,
+    "cover": "./g10-05.webp"
   },
   {
     "id": "g10-6",
@@ -909,7 +915,8 @@
     "title": "ملزمة الفيزياء",
     "kind": "booklet",
     "status": "pending",
-    "printable": false
+    "printable": false,
+    "cover": "./g10-06.webp"
   },
   {
     "id": "g10-7",
@@ -918,7 +925,8 @@
     "title": "ملزمة الكيمياء",
     "kind": "booklet",
     "status": "pending",
-    "printable": false
+    "printable": false,
+    "cover": "./g10-07.webp"
   },
   {
     "id": "g10-8",
@@ -927,7 +935,8 @@
     "title": "ملزمة الرياضيات",
     "kind": "booklet",
     "status": "pending",
-    "printable": false
+    "printable": false,
+    "cover": "./g10-08.webp"
   },
   {
     "id": "g10-9",
@@ -936,7 +945,8 @@
     "title": "ملزمة جرائم حزب البعث",
     "kind": "booklet",
     "status": "pending",
-    "printable": false
+    "printable": false,
+    "cover": "./g10-09.webp"
   },
   {
     "id": "g10-10",
@@ -945,7 +955,8 @@
     "title": "ملزمة اللغة الإنكليزية",
     "kind": "booklet",
     "status": "pending",
-    "printable": false
+    "printable": false,
+    "cover": "./g10-10.webp"
   },
   {
     "id": "g10-11",
@@ -954,7 +965,28 @@
     "title": "ملزمة نشاط الإنكليزي",
     "kind": "booklet",
     "status": "pending",
-    "printable": false
+    "printable": false,
+    "cover": "./g10-11.webp"
+  },
+  {
+    "id": "g10-12",
+    "grade": "الرابع العلمي",
+    "subject": "اللغة الفرنسية",
+    "title": "ملزمة اللغة الفرنسية",
+    "kind": "booklet",
+    "status": "pending",
+    "printable": false,
+    "cover": "./g10-13.webp"
+  },
+  {
+    "id": "g10-13",
+    "grade": "الرابع العلمي",
+    "subject": "اللغة الكردية",
+    "title": "ملزمة اللغة الكردية",
+    "kind": "booklet",
+    "status": "pending",
+    "printable": false,
+    "cover": "./g10-14.webp"
   },
   {
     "id": "g11-1",

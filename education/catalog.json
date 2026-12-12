@@ -942,7 +942,8 @@
     "title": "ملزمة التربية الاسلامية",
     "kind": "booklet",
     "status": "pending",
-    "printable": false
+    "printable": false,
+    "cover": "./g11-01.webp"
   },
   {
     "id": "g11-2",
@@ -951,7 +952,8 @@
     "title": "ملزمة اللغة العربية 1",
     "kind": "booklet",
     "status": "pending",
-    "printable": false
+    "printable": false,
+    "cover": "./g11-02.webp"
   },
   {
     "id": "g11-3",
@@ -960,7 +962,8 @@
     "title": "ملزمة اللغة العربية 2",
     "kind": "booklet",
     "status": "pending",
-    "printable": false
+    "printable": false,
+    "cover": "./g11-03.webp"
   },
   {
     "id": "g11-4",
@@ -969,7 +972,8 @@
     "title": "ملزمة الحاسوب",
     "kind": "booklet",
     "status": "pending",
-    "printable": false
+    "printable": false,
+    "cover": "./g11-04.webp"
   },
   {
     "id": "g11-5",
@@ -978,7 +982,8 @@
     "title": "ملزمة اسس الجغرافية",
     "kind": "booklet",
     "status": "pending",
-    "printable": false
+    "printable": false,
+    "cover": "./g11-05.webp"
   },
   {
     "id": "g11-6",
@@ -987,7 +992,8 @@
     "title": "ملزمة التاريخ",
     "kind": "booklet",
     "status": "pending",
-    "printable": false
+    "printable": false,
+    "cover": "./g11-06.webp"
   },
   {
     "id": "g11-7",
@@ -996,7 +1002,8 @@
     "title": "ملزمة الرياضيات",
     "kind": "booklet",
     "status": "pending",
-    "printable": false
+    "printable": false,
+    "cover": "./g11-07.webp"
   },
   {
     "id": "g11-8",
@@ -1005,7 +1012,8 @@
     "title": "ملزمة علم الاجتماع",
     "kind": "booklet",
     "status": "pending",
-    "printable": false
+    "printable": false,
+    "cover": "./g11-08.webp"
   },
   {
     "id": "g11-9",
@@ -1014,7 +1022,8 @@
     "title": "ملزمة جرائم حزب البعث",
     "kind": "booklet",
     "status": "pending",
-    "printable": false
+    "printable": false,
+    "cover": "./g11-09.webp"
   },
   {
     "id": "g11-10",
@@ -1023,7 +1032,8 @@
     "title": "ملزمة اللغة الإنكليزية",
     "kind": "booklet",
     "status": "pending",
-    "printable": false
+    "printable": false,
+    "cover": "./g11-10.webp"
   },
   {
     "id": "g11-11",
@@ -1032,7 +1042,8 @@
     "title": "ملزمة نشاط الإنكليزي",
     "kind": "booklet",
     "status": "pending",
-    "printable": false
+    "printable": false,
+    "cover": "./g11-11.webp"
   },
   {
     "id": "g12-1",

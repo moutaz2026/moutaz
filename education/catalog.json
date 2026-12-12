@@ -509,8 +509,9 @@
     "subject": "الفيزياء",
     "title": "ملزمة الفيزياء",
     "kind": "booklet",
-    "status": "pending",
-    "printable": false
+    "status": "available",
+    "printable": true,
+    "interactive": "./physics.html"
   },
   {
     "id": "g7-6",

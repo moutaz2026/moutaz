@@ -204,7 +204,8 @@
     "title": "ملزمة التربية الاسلامية",
     "kind": "booklet",
     "status": "pending",
-    "printable": false
+    "printable": false,
+    "cover": "./p4-islamic.webp"
   },
   {
     "id": "g4-2",
@@ -213,7 +214,8 @@
     "title": "ملزمة القراءة العربية",
     "kind": "booklet",
     "status": "pending",
-    "printable": false
+    "printable": false,
+    "cover": "./p4-reading.webp"
   },
   {
     "id": "g4-3",
@@ -222,7 +224,8 @@
     "title": "ملزمة الرياضيات",
     "kind": "booklet",
     "status": "pending",
-    "printable": false
+    "printable": false,
+    "cover": "./p4-math.webp"
   },
   {
     "id": "g4-4",
@@ -231,7 +234,8 @@
     "title": "ملزمة قواعد",
     "kind": "booklet",
     "status": "pending",
-    "printable": false
+    "printable": false,
+    "cover": "./p4-grammar.webp"
   },
   {
     "id": "g4-5",
@@ -240,7 +244,8 @@
     "title": "ملزمة العلوم",
     "kind": "booklet",
     "status": "pending",
-    "printable": false
+    "printable": false,
+    "cover": "./p4-science.webp"
   },
   {
     "id": "g4-6",
@@ -249,7 +254,8 @@
     "title": "ملزمة الاجتماعيات",
     "kind": "booklet",
     "status": "pending",
-    "printable": false
+    "printable": false,
+    "cover": "./p4-social.webp"
   },
   {
     "id": "g4-7",
@@ -258,7 +264,8 @@
     "title": "ملزمة نشاط العلوم",
     "kind": "booklet",
     "status": "pending",
-    "printable": false
+    "printable": false,
+    "cover": "./p4-science-workbook.webp"
   },
   {
     "id": "g4-8",
@@ -267,7 +274,8 @@
     "title": "ملزمة تمرينات",
     "kind": "booklet",
     "status": "pending",
-    "printable": false
+    "printable": false,
+    "cover": "./p4-math-workbook.webp"
   },
   {
     "id": "g4-9",
@@ -276,7 +284,8 @@
     "title": "ملزمة اللغة الإنكليزية",
     "kind": "booklet",
     "status": "pending",
-    "printable": false
+    "printable": false,
+    "cover": "./p4-english.webp"
   },
   {
     "id": "g4-10",
@@ -285,7 +294,8 @@
     "title": "ملزمة نشاط الإنكليزي",
     "kind": "booklet",
     "status": "pending",
-    "printable": false
+    "printable": false,
+    "cover": "./p4-english-workbook.webp"
   },
   {
     "id": "g5-1",

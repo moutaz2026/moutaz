@@ -738,9 +738,10 @@
     "subject": "اللغة العربية ج1",
     "title": "ملزمة اللغة العربية ج1",
     "kind": "booklet",
-    "status": "pending",
+    "status": "available",
     "cover": "./g9-02.webp",
-    "alternateCover": "./g9-11.webp"
+    "alternateCover": "./g9-11.webp",
+    "reader": "./reader.html?book=g9/arabic"
   },
   {
     "id": "g9-3",
@@ -748,8 +749,9 @@
     "subject": "اللغة العربية ج2",
     "title": "ملزمة اللغة العربية ج2",
     "kind": "booklet",
-    "status": "pending",
-    "cover": "./g9-03.webp"
+    "status": "available",
+    "cover": "./g9-03.webp",
+    "reader": "./reader.html?book=g9/arabic"
   },
   {
     "id": "g9-4",
@@ -757,8 +759,9 @@
     "subject": "الرياضيات",
     "title": "ملزمة الرياضيات",
     "kind": "booklet",
-    "status": "pending",
-    "cover": "./g9-04.webp"
+    "status": "available",
+    "cover": "./g9-04.webp",
+    "reader": "./reader.html?book=g9/mathematics"
   },
   {
     "id": "g9-5",
@@ -766,8 +769,9 @@
     "subject": "الفيزياء",
     "title": "ملزمة الفيزياء",
     "kind": "booklet",
-    "status": "pending",
-    "cover": "./g9-05.webp"
+    "status": "available",
+    "cover": "./g9-05.webp",
+    "reader": "./reader.html?book=g9/physics"
   },
   {
     "id": "g9-6",
@@ -775,8 +779,9 @@
     "subject": "الاحياء",
     "title": "ملزمة الاحياء",
     "kind": "booklet",
-    "status": "pending",
-    "cover": "./g9-06.webp"
+    "status": "available",
+    "cover": "./g9-06.webp",
+    "reader": "./reader.html?book=g9/biology"
   },
   {
     "id": "g9-7",
@@ -784,8 +789,9 @@
     "subject": "الاجتماعيات",
     "title": "ملزمة الاجتماعيات",
     "kind": "booklet",
-    "status": "pending",
-    "cover": "./g9-07.webp"
+    "status": "available",
+    "cover": "./g9-07.webp",
+    "reader": "./reader.html?book=g9/social"
   },
   {
     "id": "g9-8",
@@ -793,8 +799,9 @@
     "subject": "الكيمياء",
     "title": "ملزمة الكيمياء",
     "kind": "booklet",
-    "status": "pending",
-    "cover": "./g9-08.webp"
+    "status": "available",
+    "cover": "./g9-08.webp",
+    "reader": "./reader.html?book=g9/chemistry"
   },
   {
     "id": "g9-9",
@@ -1140,8 +1147,9 @@
     "subject": "التربية الاسلامية",
     "title": "ملزمة التربية الاسلامية",
     "kind": "booklet",
-    "status": "pending",
-    "cover": "./g13-01.webp"
+    "status": "available",
+    "cover": "./g13-01.webp",
+    "reader": "./reader.html?book=g13/islamic"
   },
   {
     "id": "g13-2",
@@ -1149,8 +1157,9 @@
     "subject": "اللغة العربية 1",
     "title": "ملزمة اللغة العربية 1",
     "kind": "booklet",
-    "status": "pending",
-    "cover": "./g13-02.webp"
+    "status": "available",
+    "cover": "./g13-02.webp",
+    "reader": "./reader.html?book=g13/arabic"
   },
   {
     "id": "g13-3",
@@ -1158,8 +1167,9 @@
     "subject": "اللغة العربية 2",
     "title": "ملزمة اللغة العربية 2",
     "kind": "booklet",
-    "status": "pending",
-    "cover": "./g13-03.webp"
+    "status": "available",
+    "cover": "./g13-03.webp",
+    "reader": "./reader.html?book=g13/arabic"
   },
   {
     "id": "g13-4",
@@ -1167,8 +1177,9 @@
     "subject": "الحاسوب",
     "title": "ملزمة الحاسوب",
     "kind": "booklet",
-    "status": "pending",
-    "cover": "./g13-04.webp"
+    "status": "available",
+    "cover": "./g13-04.webp",
+    "reader": "./reader.html?book=g13/computer"
   },
   {
     "id": "g13-5",
@@ -1176,8 +1187,9 @@
     "subject": "التاريخ",
     "title": "ملزمة التاريخ",
     "kind": "booklet",
-    "status": "pending",
-    "cover": "./g13-05.webp"
+    "status": "available",
+    "cover": "./g13-05.webp",
+    "reader": "./reader.html?book=g13/history"
   },
   {
     "id": "g13-6",
@@ -1185,8 +1197,9 @@
     "subject": "الجغرافية",
     "title": "ملزمة الجغرافية",
     "kind": "booklet",
-    "status": "pending",
-    "cover": "./g13-06.webp"
+    "status": "available",
+    "cover": "./g13-06.webp",
+    "reader": "./reader.html?book=g13/geography"
   },
   {
     "id": "g13-7",
@@ -1194,8 +1207,9 @@
     "subject": "الرياضيات",
     "title": "ملزمة الرياضيات",
     "kind": "booklet",
-    "status": "pending",
-    "cover": "./g13-07.webp"
+    "status": "available",
+    "cover": "./g13-07.webp",
+    "reader": "./reader.html?book=g13/mathematics"
   },
   {
     "id": "g13-8",
@@ -1203,8 +1217,9 @@
     "subject": "الفلسفة وعلم النفس",
     "title": "ملزمة الفلسفة وعلم النفس",
     "kind": "booklet",
-    "status": "pending",
-    "cover": "./g13-08.webp"
+    "status": "available",
+    "cover": "./g13-08.webp",
+    "reader": "./reader.html?book=g13/philosophy"
   },
   {
     "id": "g13-9",
@@ -1212,8 +1227,9 @@
     "subject": "الاقتصاد",
     "title": "ملزمة الاقتصاد",
     "kind": "booklet",
-    "status": "pending",
-    "cover": "./g13-09.webp"
+    "status": "available",
+    "cover": "./g13-09.webp",
+    "reader": "./reader.html?book=g13/economics"
   },
   {
     "id": "g13-10",

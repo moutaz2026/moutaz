@@ -109,6 +109,13 @@ jobs:
               for b in rows:
                   if b['id'] in ('g12-9','g13-10'):
                       b.update(status='available',pdf='./'+english5.name,reader='./'+english5.name)
+          geography6=root/'جغرافية السادس الادبي.pdf'
+          if geography6.is_file():
+              with geography6.open('rb') as f:
+                  if b'%PDF-' not in f.read(1024): raise ValueError(str(geography6))
+              for b in rows:
+                  if b['id']=='g15-6':
+                      b.update(status='available',pdf='./'+geography6.name,reader='./'+geography6.name)
           catalog.write_text(json.dumps(rows,ensure_ascii=False,indent=2),encoding='utf-8')
           PY
       - name: Upload artifact

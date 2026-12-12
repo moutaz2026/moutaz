@@ -116,6 +116,18 @@ jobs:
               for b in rows:
                   if b['id']=='g15-6':
                       b.update(status='available',pdf='./'+geography6.name,reader='./'+geography6.name)
+          direct_rows=json.loads(catalog.read_text())
+          direct_by_id={b['id']:b for b in direct_rows}
+          for b in rows:
+              original=direct_by_id.get(b['id'],{})
+              link=original.get('pdf','')
+              if not link.startswith('./') or not link.lower().endswith('.pdf'): continue
+              source=root/link[2:]
+              if not source.is_file() or source.parent!=root: continue
+              with source.open('rb') as f:
+                  if b'%PDF-' not in f.read(1024): raise ValueError(str(source))
+              b.update(status='available',pdf=link,reader=link)
+              print('Linked direct PDF',b['id'],source.name,flush=True)
           catalog.write_text(json.dumps(rows,ensure_ascii=False,indent=2),encoding='utf-8')
           PY
       - name: Upload artifact

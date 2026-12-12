@@ -5,8 +5,7 @@
     "subject": "التربية الاسلامية",
     "title": "ملزمة التربية الاسلامية",
     "kind": "booklet",
-    "status": "pending",
-    "printable": false
+    "status": "pending"
   },
   {
     "id": "g1-2",
@@ -14,8 +13,7 @@
     "subject": "قراءتي",
     "title": "ملزمة قراءتي",
     "kind": "booklet",
-    "status": "pending",
-    "printable": false
+    "status": "pending"
   },
   {
     "id": "g1-3",
@@ -23,8 +21,7 @@
     "subject": "الرياضيات",
     "title": "ملزمة الرياضيات",
     "kind": "booklet",
-    "status": "pending",
-    "printable": false
+    "status": "pending"
   },
   {
     "id": "g1-4",
@@ -32,8 +29,7 @@
     "subject": "تمرينات",
     "title": "ملزمة تمرينات",
     "kind": "booklet",
-    "status": "pending",
-    "printable": false
+    "status": "pending"
   },
   {
     "id": "g1-5",
@@ -41,8 +37,7 @@
     "subject": "العلوم",
     "title": "ملزمة العلوم",
     "kind": "booklet",
-    "status": "pending",
-    "printable": false
+    "status": "pending"
   },
   {
     "id": "g1-6",
@@ -50,8 +45,7 @@
     "subject": "نشاط العلوم",
     "title": "ملزمة نشاط العلوم",
     "kind": "booklet",
-    "status": "pending",
-    "printable": false
+    "status": "pending"
   },
   {
     "id": "g1-7",
@@ -59,8 +53,7 @@
     "subject": "التربية الاخلاقية",
     "title": "ملزمة التربية الاخلاقية",
     "kind": "booklet",
-    "status": "pending",
-    "printable": false
+    "status": "pending"
   },
   {
     "id": "g2-1",
@@ -68,8 +61,7 @@
     "subject": "التربية الاسلامية",
     "title": "ملزمة التربية الاسلامية",
     "kind": "booklet",
-    "status": "pending",
-    "printable": false
+    "status": "pending"
   },
   {
     "id": "g2-2",
@@ -77,8 +69,7 @@
     "subject": "قراءتي",
     "title": "ملزمة قراءتي",
     "kind": "booklet",
-    "status": "pending",
-    "printable": false
+    "status": "pending"
   },
   {
     "id": "g2-3",
@@ -86,8 +77,7 @@
     "subject": "الرياضيات",
     "title": "ملزمة الرياضيات",
     "kind": "booklet",
-    "status": "pending",
-    "printable": false
+    "status": "pending"
   },
   {
     "id": "g2-4",
@@ -95,8 +85,7 @@
     "subject": "تمرينات",
     "title": "ملزمة تمرينات",
     "kind": "booklet",
-    "status": "pending",
-    "printable": false
+    "status": "pending"
   },
   {
     "id": "g2-5",
@@ -104,8 +93,7 @@
     "subject": "العلوم",
     "title": "ملزمة العلوم",
     "kind": "booklet",
-    "status": "pending",
-    "printable": false
+    "status": "pending"
   },
   {
     "id": "g2-6",
@@ -113,8 +101,7 @@
     "subject": "نشاط العلوم",
     "title": "ملزمة نشاط العلوم",
     "kind": "booklet",
-    "status": "pending",
-    "printable": false
+    "status": "pending"
   },
   {
     "id": "g2-7",
@@ -122,8 +109,7 @@
     "subject": "التربية الاخلاقية",
     "title": "ملزمة التربية الاخلاقية",
     "kind": "booklet",
-    "status": "pending",
-    "printable": false
+    "status": "pending"
   },
   {
     "id": "g3-1",
@@ -131,8 +117,7 @@
     "subject": "التربية الاسلامية",
     "title": "ملزمة التربية الاسلامية",
     "kind": "booklet",
-    "status": "pending",
-    "printable": false
+    "status": "pending"
   },
   {
     "id": "g3-2",
@@ -140,8 +125,7 @@
     "subject": "قراءتي",
     "title": "ملزمة قراءتي",
     "kind": "booklet",
-    "status": "pending",
-    "printable": false
+    "status": "pending"
   },
   {
     "id": "g3-3",
@@ -149,8 +133,7 @@
     "subject": "الرياضيات",
     "title": "ملزمة الرياضيات",
     "kind": "booklet",
-    "status": "pending",
-    "printable": false
+    "status": "pending"
   },
   {
     "id": "g3-4",
@@ -158,8 +141,7 @@
     "subject": "تمرينات",
     "title": "ملزمة تمرينات",
     "kind": "booklet",
-    "status": "pending",
-    "printable": false
+    "status": "pending"
   },
   {
     "id": "g3-5",
@@ -167,8 +149,7 @@
     "subject": "العلوم",
     "title": "ملزمة العلوم",
     "kind": "booklet",
-    "status": "pending",
-    "printable": false
+    "status": "pending"
   },
   {
     "id": "g3-6",
@@ -176,8 +157,7 @@
     "subject": "نشاط العلوم",
     "title": "ملزمة نشاط العلوم",
     "kind": "booklet",
-    "status": "pending",
-    "printable": false
+    "status": "pending"
   },
   {
     "id": "g3-7",
@@ -185,8 +165,7 @@
     "subject": "اللغة الإنكليزية",
     "title": "ملزمة اللغة الإنكليزية",
     "kind": "booklet",
-    "status": "pending",
-    "printable": false
+    "status": "pending"
   },
   {
     "id": "g3-8",
@@ -194,8 +173,7 @@
     "subject": "نشاط الإنكليزي",
     "title": "ملزمة نشاط الإنكليزي",
     "kind": "booklet",
-    "status": "pending",
-    "printable": false
+    "status": "pending"
   },
   {
     "id": "g4-1",
@@ -204,7 +182,6 @@
     "title": "ملزمة التربية الاسلامية",
     "kind": "booklet",
     "status": "pending",
-    "printable": false,
     "cover": "./p4-islamic.webp"
   },
   {
@@ -214,7 +191,6 @@
     "title": "ملزمة القراءة العربية",
     "kind": "booklet",
     "status": "pending",
-    "printable": false,
     "cover": "./p4-reading.webp"
   },
   {
@@ -224,7 +200,6 @@
     "title": "ملزمة الرياضيات",
     "kind": "booklet",
     "status": "pending",
-    "printable": false,
     "cover": "./p4-math.webp"
   },
   {
@@ -234,7 +209,6 @@
     "title": "ملزمة قواعد",
     "kind": "booklet",
     "status": "pending",
-    "printable": false,
     "cover": "./p4-grammar.webp"
   },
   {
@@ -244,7 +218,6 @@
     "title": "ملزمة العلوم",
     "kind": "booklet",
     "status": "pending",
-    "printable": false,
     "cover": "./p4-science.webp"
   },
   {
@@ -254,7 +227,6 @@
     "title": "ملزمة الاجتماعيات",
     "kind": "booklet",
     "status": "pending",
-    "printable": false,
     "cover": "./p4-social.webp"
   },
   {
@@ -264,7 +236,6 @@
     "title": "ملزمة نشاط العلوم",
     "kind": "booklet",
     "status": "pending",
-    "printable": false,
     "cover": "./p4-science-workbook.webp"
   },
   {
@@ -274,7 +245,6 @@
     "title": "ملزمة تمرينات",
     "kind": "booklet",
     "status": "pending",
-    "printable": false,
     "cover": "./p4-math-workbook.webp"
   },
   {
@@ -284,7 +254,6 @@
     "title": "ملزمة اللغة الإنكليزية",
     "kind": "booklet",
     "status": "pending",
-    "printable": false,
     "cover": "./p4-english.webp"
   },
   {
@@ -294,7 +263,6 @@
     "title": "ملزمة نشاط الإنكليزي",
     "kind": "booklet",
     "status": "pending",
-    "printable": false,
     "cover": "./p4-english-workbook.webp"
   },
   {
@@ -304,7 +272,6 @@
     "title": "ملزمة التربية الاسلامية",
     "kind": "booklet",
     "status": "pending",
-    "printable": false,
     "cover": "./p5-islamic.webp"
   },
   {
@@ -314,7 +281,6 @@
     "title": "ملزمة القراءة العربية",
     "kind": "booklet",
     "status": "pending",
-    "printable": false,
     "cover": "./p5-reading.webp"
   },
   {
@@ -324,7 +290,6 @@
     "title": "ملزمة الرياضيات",
     "kind": "booklet",
     "status": "pending",
-    "printable": false,
     "cover": "./p5-math.webp"
   },
   {
@@ -334,7 +299,6 @@
     "title": "ملزمة قواعد",
     "kind": "booklet",
     "status": "pending",
-    "printable": false,
     "cover": "./p5-grammar.webp"
   },
   {
@@ -344,7 +308,6 @@
     "title": "ملزمة العلوم",
     "kind": "booklet",
     "status": "pending",
-    "printable": false,
     "cover": "./p5-science.webp"
   },
   {
@@ -354,7 +317,6 @@
     "title": "ملزمة الاجتماعيات",
     "kind": "booklet",
     "status": "pending",
-    "printable": false,
     "cover": "./p5-social.webp"
   },
   {
@@ -364,7 +326,6 @@
     "title": "ملزمة نشاط العلوم",
     "kind": "booklet",
     "status": "pending",
-    "printable": false,
     "cover": "./p5-science-workbook.webp"
   },
   {
@@ -374,7 +335,6 @@
     "title": "ملزمة تمرينات",
     "kind": "booklet",
     "status": "pending",
-    "printable": false,
     "cover": "./p5-math-workbook.webp"
   },
   {
@@ -384,7 +344,6 @@
     "title": "ملزمة اللغة الإنكليزية",
     "kind": "booklet",
     "status": "pending",
-    "printable": false,
     "cover": "./p5-english.webp"
   },
   {
@@ -394,7 +353,6 @@
     "title": "ملزمة نشاط الإنكليزي",
     "kind": "booklet",
     "status": "pending",
-    "printable": false,
     "cover": "./p5-english-workbook.webp"
   },
   {
@@ -404,7 +362,6 @@
     "title": "ملزمة التربية الاسلامية",
     "kind": "booklet",
     "status": "pending",
-    "printable": false,
     "cover": "./p6-islamic.webp"
   },
   {
@@ -414,7 +371,6 @@
     "title": "ملزمة القراءة العربية",
     "kind": "booklet",
     "status": "pending",
-    "printable": false,
     "cover": "./p6-reading.webp"
   },
   {
@@ -424,7 +380,6 @@
     "title": "ملزمة الرياضيات",
     "kind": "booklet",
     "status": "pending",
-    "printable": false,
     "cover": "./p6-math.webp"
   },
   {
@@ -434,7 +389,6 @@
     "title": "ملزمة قواعد",
     "kind": "booklet",
     "status": "pending",
-    "printable": false,
     "cover": "./p6-grammar.webp"
   },
   {
@@ -444,7 +398,6 @@
     "title": "ملزمة العلوم",
     "kind": "booklet",
     "status": "pending",
-    "printable": false,
     "cover": "./p6-science.webp"
   },
   {
@@ -454,7 +407,6 @@
     "title": "ملزمة الاجتماعيات",
     "kind": "booklet",
     "status": "pending",
-    "printable": false,
     "cover": "./p6-social.webp"
   },
   {
@@ -464,7 +416,6 @@
     "title": "ملزمة نشاط العلوم",
     "kind": "booklet",
     "status": "pending",
-    "printable": false,
     "cover": "./p6-science-workbook.webp"
   },
   {
@@ -474,7 +425,6 @@
     "title": "ملزمة تمرينات",
     "kind": "booklet",
     "status": "pending",
-    "printable": false,
     "cover": "./p6-math-workbook.webp"
   },
   {
@@ -484,7 +434,6 @@
     "title": "ملزمة اللغة الإنكليزية",
     "kind": "booklet",
     "status": "pending",
-    "printable": false,
     "cover": "./p6-english.webp"
   },
   {
@@ -494,7 +443,6 @@
     "title": "ملزمة نشاط الإنكليزي",
     "kind": "booklet",
     "status": "pending",
-    "printable": false,
     "cover": "./p6-english-workbook.webp"
   },
   {
@@ -504,9 +452,8 @@
     "title": "ملزمة التربية الاسلامية",
     "kind": "booklet",
     "status": "available",
-    "printable": false,
     "cover": "./09.webp",
-    "pdf": "./pdfs/g7/islamic.pdf"
+    "reader": "./reader.html?book=g7/islamic"
   },
   {
     "id": "g7-2",
@@ -515,9 +462,8 @@
     "title": "ملزمة اللغة العربية ج1",
     "kind": "booklet",
     "status": "available",
-    "printable": false,
     "cover": "./05.webp",
-    "pdf": "./pdfs/g7/arabic.pdf"
+    "reader": "./reader.html?book=g7/arabic"
   },
   {
     "id": "g7-3",
@@ -526,9 +472,8 @@
     "title": "ملزمة اللغة العربية ج2",
     "kind": "booklet",
     "status": "available",
-    "printable": false,
     "cover": "./05.webp",
-    "pdf": "./pdfs/g7/arabic.pdf"
+    "reader": "./reader.html?book=g7/arabic"
   },
   {
     "id": "g7-4",
@@ -537,7 +482,6 @@
     "title": "ملزمة الرياضيات",
     "kind": "booklet",
     "status": "pending",
-    "printable": false,
     "cover": "./01.webp"
   },
   {
@@ -547,10 +491,8 @@
     "title": "ملزمة الفيزياء",
     "kind": "booklet",
     "status": "available",
-    "printable": true,
-    "interactive": "./physics.html",
     "cover": "./03.webp",
-    "pdf": "./pdfs/g7/physics.pdf"
+    "reader": "./reader.html?book=g7/physics"
   },
   {
     "id": "g7-6",
@@ -559,9 +501,8 @@
     "title": "ملزمة الاحياء",
     "kind": "booklet",
     "status": "available",
-    "printable": false,
     "cover": "./02.webp",
-    "pdf": "./pdfs/g7/biology.pdf"
+    "reader": "./reader.html?book=g7/biology"
   },
   {
     "id": "g7-7",
@@ -570,9 +511,8 @@
     "title": "ملزمة الحاسوب",
     "kind": "booklet",
     "status": "available",
-    "printable": false,
     "cover": "./12.webp",
-    "pdf": "./pdfs/g7/computer.pdf"
+    "reader": "./reader.html?book=g7/computer"
   },
   {
     "id": "g7-8",
@@ -581,9 +521,8 @@
     "title": "ملزمة الاجتماعيات",
     "kind": "booklet",
     "status": "available",
-    "printable": false,
     "cover": "./11.webp",
-    "pdf": "./pdfs/g7/social.pdf"
+    "reader": "./reader.html?book=g7/social"
   },
   {
     "id": "g7-9",
@@ -592,9 +531,8 @@
     "title": "ملزمة الكيمياء",
     "kind": "booklet",
     "status": "available",
-    "printable": false,
     "cover": "./04.webp",
-    "pdf": "./pdfs/g7/chemistry.pdf"
+    "reader": "./reader.html?book=g7/chemistry"
   },
   {
     "id": "g7-10",
@@ -603,7 +541,6 @@
     "title": "ملزمة اللغة الفرنسية",
     "kind": "booklet",
     "status": "pending",
-    "printable": false,
     "cover": "./07.webp"
   },
   {
@@ -612,8 +549,7 @@
     "subject": "نشاط اللغة الفرنسية",
     "title": "ملزمة نشاط اللغة الفرنسية",
     "kind": "booklet",
-    "status": "pending",
-    "printable": false
+    "status": "pending"
   },
   {
     "id": "g7-12",
@@ -622,9 +558,8 @@
     "title": "ملزمة التربية الاخلاقية",
     "kind": "booklet",
     "status": "available",
-    "printable": false,
     "cover": "./10.webp",
-    "pdf": "./pdfs/g7/ethics.pdf"
+    "reader": "./reader.html?book=g7/ethics"
   },
   {
     "id": "g7-13",
@@ -633,9 +568,8 @@
     "title": "ملزمة اللغة الإنكليزية",
     "kind": "booklet",
     "status": "available",
-    "printable": false,
     "cover": "./06.webp",
-    "pdf": "./pdfs/g7/english.pdf"
+    "reader": "./reader.html?book=g7/english"
   },
   {
     "id": "g7-14",
@@ -644,7 +578,6 @@
     "title": "ملزمة نشاط الإنكليزي",
     "kind": "booklet",
     "status": "pending",
-    "printable": false,
     "cover": "./08.webp"
   },
   {
@@ -654,7 +587,6 @@
     "title": "ملزمة التربية الاسلامية",
     "kind": "booklet",
     "status": "pending",
-    "printable": false,
     "cover": "./g8-09.webp"
   },
   {
@@ -664,7 +596,6 @@
     "title": "ملزمة اللغة العربية ج1",
     "kind": "booklet",
     "status": "pending",
-    "printable": false,
     "cover": "./g8-05.webp"
   },
   {
@@ -674,7 +605,6 @@
     "title": "ملزمة اللغة العربية ج2",
     "kind": "booklet",
     "status": "pending",
-    "printable": false,
     "cover": "./g8-05.webp"
   },
   {
@@ -684,7 +614,6 @@
     "title": "ملزمة الرياضيات",
     "kind": "booklet",
     "status": "pending",
-    "printable": false,
     "cover": "./g8-01.webp"
   },
   {
@@ -694,7 +623,6 @@
     "title": "ملزمة الفيزياء",
     "kind": "booklet",
     "status": "pending",
-    "printable": false,
     "cover": "./g8-03.webp"
   },
   {
@@ -704,7 +632,6 @@
     "title": "ملزمة الاحياء",
     "kind": "booklet",
     "status": "pending",
-    "printable": false,
     "cover": "./g8-02.webp"
   },
   {
@@ -714,7 +641,6 @@
     "title": "ملزمة الحاسوب",
     "kind": "booklet",
     "status": "pending",
-    "printable": false,
     "cover": "./g8-12.webp"
   },
   {
@@ -724,7 +650,6 @@
     "title": "ملزمة الاجتماعيات",
     "kind": "booklet",
     "status": "pending",
-    "printable": false,
     "cover": "./g8-11.webp"
   },
   {
@@ -734,7 +659,6 @@
     "title": "ملزمة الكيمياء",
     "kind": "booklet",
     "status": "pending",
-    "printable": false,
     "cover": "./g8-04.webp"
   },
   {
@@ -744,7 +668,6 @@
     "title": "ملزمة اللغة الفرنسية",
     "kind": "booklet",
     "status": "pending",
-    "printable": false,
     "cover": "./g8-07.webp"
   },
   {
@@ -753,8 +676,7 @@
     "subject": "نشاط اللغة الفرنسية",
     "title": "ملزمة نشاط اللغة الفرنسية",
     "kind": "booklet",
-    "status": "pending",
-    "printable": false
+    "status": "pending"
   },
   {
     "id": "g8-12",
@@ -763,7 +685,6 @@
     "title": "ملزمة التربية الاخلاقية",
     "kind": "booklet",
     "status": "pending",
-    "printable": false,
     "cover": "./g8-10.webp"
   },
   {
@@ -773,7 +694,6 @@
     "title": "ملزمة اللغة الإنكليزية",
     "kind": "booklet",
     "status": "pending",
-    "printable": false,
     "cover": "./g8-06.webp"
   },
   {
@@ -783,7 +703,6 @@
     "title": "ملزمة نشاط الإنكليزي",
     "kind": "booklet",
     "status": "pending",
-    "printable": false,
     "cover": "./g8-08.webp"
   },
   {
@@ -793,7 +712,6 @@
     "title": "ملزمة التربية الاسلامية",
     "kind": "booklet",
     "status": "pending",
-    "printable": false,
     "cover": "./g9-01.webp"
   },
   {
@@ -803,7 +721,6 @@
     "title": "ملزمة اللغة العربية ج1",
     "kind": "booklet",
     "status": "pending",
-    "printable": false,
     "cover": "./g9-02.webp",
     "alternateCover": "./g9-11.webp"
   },
@@ -814,7 +731,6 @@
     "title": "ملزمة اللغة العربية ج2",
     "kind": "booklet",
     "status": "pending",
-    "printable": false,
     "cover": "./g9-03.webp"
   },
   {
@@ -824,7 +740,6 @@
     "title": "ملزمة الرياضيات",
     "kind": "booklet",
     "status": "pending",
-    "printable": false,
     "cover": "./g9-04.webp"
   },
   {
@@ -834,7 +749,6 @@
     "title": "ملزمة الفيزياء",
     "kind": "booklet",
     "status": "pending",
-    "printable": false,
     "cover": "./g9-05.webp"
   },
   {
@@ -844,7 +758,6 @@
     "title": "ملزمة الاحياء",
     "kind": "booklet",
     "status": "pending",
-    "printable": false,
     "cover": "./g9-06.webp"
   },
   {
@@ -854,7 +767,6 @@
     "title": "ملزمة الاجتماعيات",
     "kind": "booklet",
     "status": "pending",
-    "printable": false,
     "cover": "./g9-07.webp"
   },
   {
@@ -864,7 +776,6 @@
     "title": "ملزمة الكيمياء",
     "kind": "booklet",
     "status": "pending",
-    "printable": false,
     "cover": "./g9-08.webp"
   },
   {
@@ -874,7 +785,6 @@
     "title": "ملزمة اللغة الإنكليزية",
     "kind": "booklet",
     "status": "pending",
-    "printable": false,
     "cover": "./g9-09.webp"
   },
   {
@@ -884,7 +794,6 @@
     "title": "ملزمة نشاط الإنكليزي",
     "kind": "booklet",
     "status": "pending",
-    "printable": false,
     "cover": "./g9-10.webp"
   },
   {
@@ -894,7 +803,6 @@
     "title": "ملزمة اللغة الفرنسية",
     "kind": "booklet",
     "status": "pending",
-    "printable": false,
     "cover": "./g9-12.webp"
   },
   {
@@ -904,7 +812,6 @@
     "title": "ملزمة التربية الاسلامية",
     "kind": "booklet",
     "status": "pending",
-    "printable": false,
     "cover": "./g10-01.webp"
   },
   {
@@ -914,7 +821,6 @@
     "title": "ملزمة اللغة العربية 1",
     "kind": "booklet",
     "status": "pending",
-    "printable": false,
     "cover": "./g10-02.webp",
     "alternateCover": "./g10-12.webp"
   },
@@ -925,7 +831,6 @@
     "title": "ملزمة اللغة العربية 2",
     "kind": "booklet",
     "status": "pending",
-    "printable": false,
     "cover": "./g10-03.webp"
   },
   {
@@ -935,7 +840,6 @@
     "title": "ملزمة الحاسوب",
     "kind": "booklet",
     "status": "pending",
-    "printable": false,
     "cover": "./g10-04.webp"
   },
   {
@@ -945,7 +849,6 @@
     "title": "ملزمة الاحياء",
     "kind": "booklet",
     "status": "pending",
-    "printable": false,
     "cover": "./g10-05.webp"
   },
   {
@@ -955,7 +858,6 @@
     "title": "ملزمة الفيزياء",
     "kind": "booklet",
     "status": "pending",
-    "printable": false,
     "cover": "./g10-06.webp"
   },
   {
@@ -965,7 +867,6 @@
     "title": "ملزمة الكيمياء",
     "kind": "booklet",
     "status": "pending",
-    "printable": false,
     "cover": "./g10-07.webp"
   },
   {
@@ -975,7 +876,6 @@
     "title": "ملزمة الرياضيات",
     "kind": "booklet",
     "status": "pending",
-    "printable": false,
     "cover": "./g10-08.webp"
   },
   {
@@ -985,7 +885,6 @@
     "title": "ملزمة جرائم حزب البعث",
     "kind": "booklet",
     "status": "pending",
-    "printable": false,
     "cover": "./g10-09.webp"
   },
   {
@@ -995,7 +894,6 @@
     "title": "ملزمة اللغة الإنكليزية",
     "kind": "booklet",
     "status": "pending",
-    "printable": false,
     "cover": "./g10-10.webp"
   },
   {
@@ -1005,7 +903,6 @@
     "title": "ملزمة نشاط الإنكليزي",
     "kind": "booklet",
     "status": "pending",
-    "printable": false,
     "cover": "./g10-11.webp"
   },
   {
@@ -1015,7 +912,6 @@
     "title": "ملزمة اللغة الفرنسية",
     "kind": "booklet",
     "status": "pending",
-    "printable": false,
     "cover": "./g10-13.webp"
   },
   {
@@ -1025,7 +921,6 @@
     "title": "ملزمة اللغة الكردية",
     "kind": "booklet",
     "status": "pending",
-    "printable": false,
     "cover": "./g10-14.webp"
   },
   {
@@ -1035,7 +930,6 @@
     "title": "ملزمة التربية الاسلامية",
     "kind": "booklet",
     "status": "pending",
-    "printable": false,
     "cover": "./g11-01.webp"
   },
   {
@@ -1045,7 +939,6 @@
     "title": "ملزمة اللغة العربية 1",
     "kind": "booklet",
     "status": "pending",
-    "printable": false,
     "cover": "./g11-02.webp"
   },
   {
@@ -1055,7 +948,6 @@
     "title": "ملزمة اللغة العربية 2",
     "kind": "booklet",
     "status": "pending",
-    "printable": false,
     "cover": "./g11-03.webp"
   },
   {
@@ -1065,7 +957,6 @@
     "title": "ملزمة الحاسوب",
     "kind": "booklet",
     "status": "pending",
-    "printable": false,
     "cover": "./g11-04.webp"
   },
   {
@@ -1075,7 +966,6 @@
     "title": "ملزمة اسس الجغرافية",
     "kind": "booklet",
     "status": "pending",
-    "printable": false,
     "cover": "./g11-05.webp"
   },
   {
@@ -1085,7 +975,6 @@
     "title": "ملزمة التاريخ",
     "kind": "booklet",
     "status": "pending",
-    "printable": false,
     "cover": "./g11-06.webp"
   },
   {
@@ -1095,7 +984,6 @@
     "title": "ملزمة الرياضيات",
     "kind": "booklet",
     "status": "pending",
-    "printable": false,
     "cover": "./g11-07.webp"
   },
   {
@@ -1105,7 +993,6 @@
     "title": "ملزمة علم الاجتماع",
     "kind": "booklet",
     "status": "pending",
-    "printable": false,
     "cover": "./g11-08.webp"
   },
   {
@@ -1115,7 +1002,6 @@
     "title": "ملزمة جرائم حزب البعث",
     "kind": "booklet",
     "status": "pending",
-    "printable": false,
     "cover": "./g11-09.webp"
   },
   {
@@ -1125,7 +1011,6 @@
     "title": "ملزمة اللغة الإنكليزية",
     "kind": "booklet",
     "status": "pending",
-    "printable": false,
     "cover": "./g11-10.webp"
   },
   {
@@ -1135,7 +1020,6 @@
     "title": "ملزمة نشاط الإنكليزي",
     "kind": "booklet",
     "status": "pending",
-    "printable": false,
     "cover": "./g11-11.webp"
   },
   {
@@ -1145,7 +1029,6 @@
     "title": "ملزمة التربية الاسلامية",
     "kind": "booklet",
     "status": "pending",
-    "printable": false,
     "cover": "./g12-01.webp"
   },
   {
@@ -1155,7 +1038,6 @@
     "title": "ملزمة اللغة العربية 1",
     "kind": "booklet",
     "status": "pending",
-    "printable": false,
     "cover": "./g12-02.webp"
   },
   {
@@ -1165,7 +1047,6 @@
     "title": "ملزمة اللغة العربية 2",
     "kind": "booklet",
     "status": "pending",
-    "printable": false,
     "cover": "./g12-03.webp"
   },
   {
@@ -1175,7 +1056,6 @@
     "title": "ملزمة الحاسوب",
     "kind": "booklet",
     "status": "pending",
-    "printable": false,
     "cover": "./g12-04.webp"
   },
   {
@@ -1185,7 +1065,6 @@
     "title": "ملزمة الاحياء",
     "kind": "booklet",
     "status": "pending",
-    "printable": false,
     "cover": "./g12-05.webp"
   },
   {
@@ -1195,7 +1074,6 @@
     "title": "ملزمة الرياضيات",
     "kind": "booklet",
     "status": "pending",
-    "printable": false,
     "cover": "./g12-06.webp"
   },
   {
@@ -1205,7 +1083,6 @@
     "title": "ملزمة الفيزياء",
     "kind": "booklet",
     "status": "pending",
-    "printable": false,
     "cover": "./g12-07.webp"
   },
   {
@@ -1215,7 +1092,6 @@
     "title": "ملزمة الكيمياء",
     "kind": "booklet",
     "status": "pending",
-    "printable": false,
     "cover": "./g12-08.webp"
   },
   {
@@ -1225,7 +1101,6 @@
     "title": "ملزمة اللغة الإنكليزية",
     "kind": "booklet",
     "status": "pending",
-    "printable": false,
     "cover": "./g12-09.webp"
   },
   {
@@ -1235,7 +1110,6 @@
     "title": "ملزمة نشاط الإنكليزي",
     "kind": "booklet",
     "status": "pending",
-    "printable": false,
     "cover": "./g12-10.webp"
   },
   {
@@ -1245,7 +1119,6 @@
     "title": "ملزمة التربية الاسلامية",
     "kind": "booklet",
     "status": "pending",
-    "printable": false,
     "cover": "./g13-01.webp"
   },
   {
@@ -1255,7 +1128,6 @@
     "title": "ملزمة اللغة العربية 1",
     "kind": "booklet",
     "status": "pending",
-    "printable": false,
     "cover": "./g13-02.webp"
   },
   {
@@ -1265,7 +1137,6 @@
     "title": "ملزمة اللغة العربية 2",
     "kind": "booklet",
     "status": "pending",
-    "printable": false,
     "cover": "./g13-03.webp"
   },
   {
@@ -1275,7 +1146,6 @@
     "title": "ملزمة الحاسوب",
     "kind": "booklet",
     "status": "pending",
-    "printable": false,
     "cover": "./g13-04.webp"
   },
   {
@@ -1285,7 +1155,6 @@
     "title": "ملزمة التاريخ",
     "kind": "booklet",
     "status": "pending",
-    "printable": false,
     "cover": "./g13-05.webp"
   },
   {
@@ -1295,7 +1164,6 @@
     "title": "ملزمة الجغرافية",
     "kind": "booklet",
     "status": "pending",
-    "printable": false,
     "cover": "./g13-06.webp"
   },
   {
@@ -1305,7 +1173,6 @@
     "title": "ملزمة الرياضيات",
     "kind": "booklet",
     "status": "pending",
-    "printable": false,
     "cover": "./g13-07.webp"
   },
   {
@@ -1315,7 +1182,6 @@
     "title": "ملزمة الفلسفة وعلم النفس",
     "kind": "booklet",
     "status": "pending",
-    "printable": false,
     "cover": "./g13-08.webp"
   },
   {
@@ -1325,7 +1191,6 @@
     "title": "ملزمة الاقتصاد",
     "kind": "booklet",
     "status": "pending",
-    "printable": false,
     "cover": "./g13-09.webp"
   },
   {
@@ -1335,7 +1200,6 @@
     "title": "ملزمة اللغة الإنكليزية",
     "kind": "booklet",
     "status": "pending",
-    "printable": false,
     "cover": "./g13-10.webp"
   },
   {
@@ -1345,7 +1209,6 @@
     "title": "ملزمة نشاط الإنكليزي",
     "kind": "booklet",
     "status": "pending",
-    "printable": false,
     "cover": "./g13-11.webp"
   },
   {
@@ -1355,7 +1218,6 @@
     "title": "ملزمة التربية الاسلامية",
     "kind": "booklet",
     "status": "pending",
-    "printable": false,
     "cover": "./g14-01.webp"
   },
   {
@@ -1365,7 +1227,6 @@
     "title": "ملزمة اللغة العربية 1",
     "kind": "booklet",
     "status": "pending",
-    "printable": false,
     "cover": "./g14-02.webp"
   },
   {
@@ -1375,7 +1236,6 @@
     "title": "ملزمة اللغة العربية 2",
     "kind": "booklet",
     "status": "pending",
-    "printable": false,
     "cover": "./g14-03.webp"
   },
   {
@@ -1385,7 +1245,6 @@
     "title": "ملزمة الرياضيات",
     "kind": "booklet",
     "status": "pending",
-    "printable": false,
     "cover": "./g14-04.webp"
   },
   {
@@ -1395,7 +1254,6 @@
     "title": "ملزمة الاحياء",
     "kind": "booklet",
     "status": "pending",
-    "printable": false,
     "cover": "./g14-05.webp"
   },
   {
@@ -1405,7 +1263,6 @@
     "title": "ملزمة الفيزياء",
     "kind": "booklet",
     "status": "pending",
-    "printable": false,
     "cover": "./g14-06.webp"
   },
   {
@@ -1415,7 +1272,6 @@
     "title": "ملزمة الكيمياء",
     "kind": "booklet",
     "status": "pending",
-    "printable": false,
     "cover": "./g14-07.webp"
   },
   {
@@ -1425,7 +1281,6 @@
     "title": "ملزمة اللغة الإنكليزية",
     "kind": "booklet",
     "status": "pending",
-    "printable": false,
     "cover": "./g14-08.webp"
   },
   {
@@ -1435,7 +1290,6 @@
     "title": "ملزمة نشاط الإنكليزي",
     "kind": "booklet",
     "status": "pending",
-    "printable": false,
     "cover": "./g14-09.webp"
   },
   {
@@ -1445,7 +1299,6 @@
     "title": "ملزمة التربية الاسلامية",
     "kind": "booklet",
     "status": "pending",
-    "printable": false,
     "cover": "./g15-01.webp"
   },
   {
@@ -1455,7 +1308,6 @@
     "title": "ملزمة اللغة العربية 1",
     "kind": "booklet",
     "status": "pending",
-    "printable": false,
     "cover": "./g15-02.webp"
   },
   {
@@ -1465,7 +1317,6 @@
     "title": "ملزمة اللغة العربية 2",
     "kind": "booklet",
     "status": "pending",
-    "printable": false,
     "cover": "./g15-03.webp"
   },
   {
@@ -1475,7 +1326,6 @@
     "title": "ملزمة الرياضيات",
     "kind": "booklet",
     "status": "pending",
-    "printable": false,
     "cover": "./g15-04.webp"
   },
   {
@@ -1485,7 +1335,6 @@
     "title": "ملزمة التاريخ",
     "kind": "booklet",
     "status": "pending",
-    "printable": false,
     "cover": "./g15-05.webp"
   },
   {
@@ -1495,7 +1344,6 @@
     "title": "ملزمة الجغرافية",
     "kind": "booklet",
     "status": "pending",
-    "printable": false,
     "cover": "./g15-06.webp"
   },
   {
@@ -1505,7 +1353,6 @@
     "title": "ملزمة الاقتصاد",
     "kind": "booklet",
     "status": "pending",
-    "printable": false,
     "cover": "./g15-07.webp"
   },
   {
@@ -1515,7 +1362,6 @@
     "title": "ملزمة اللغة الإنكليزية",
     "kind": "booklet",
     "status": "pending",
-    "printable": false,
     "cover": "./g15-08.webp"
   },
   {
@@ -1525,7 +1371,6 @@
     "title": "ملزمة نشاط الإنكليزي",
     "kind": "booklet",
     "status": "pending",
-    "printable": false,
     "cover": "./g15-09.webp"
   }
 ]

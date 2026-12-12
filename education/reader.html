@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>قارئ مكتبة معتز التعليمية</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f5f8fa; color: #142d40; font: 1rem/1.6 system-ui, sans-serif; }
+    header { background: #0c2133; color: white; }
+    .container { width: min(100% - 2rem, 56rem); margin-inline: auto; }
+    header .container { padding-block: .65rem; }
+    header a { color: #f6df9b; }
+    h1 { margin: .25rem 0 0; font-size: clamp(1.25rem, 4vw, 1.85rem); }
+    .controls { position: sticky; top: 0; padding-block: .5rem; background: #f5f8fa; z-index: 1; }
+    form:not([hidden]) { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .5rem; }
+    button, input { min-height: 2.75rem; font: inherit; border: 1px solid #bacbd4; border-radius: .5rem; padding: .3rem .65rem; }
+    button { background: #087879; color: white; cursor: pointer; }
+    button:disabled { opacity: .55; cursor: default; }
+    input { width: 4.5rem; background: white; color: #142d40; }
+    :focus-visible { outline: 3px solid #c89b3c; outline-offset: 2px; }
+    #status { text-align: center; margin: .5rem auto; }
+    #status:empty { display: none; }
+    img:not([hidden]) { display: block; width: 100%; height: auto; margin: 0 auto 1rem; background: white; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <a href="./#library">العودة إلى المكتبة</a>
+      <h1 id="title">قارئ مكتبة معتز التعليمية</h1>
+    </div>
+  </header>
+  <main class="container">
+    <div class="controls">
+      <form id="navigation" aria-label="التنقل بين الصفحات" hidden>
+        <button id="prev" type="button">السابقة</button>
+        <label for="page-number">الصفحة</label>
+        <input id="page-number" type="number" dir="ltr" min="1" step="1" value="1" required>
+        <span id="total"></span>
+        <button type="submit">انتقل</button>
+        <button id="next" type="button">التالية</button>
+      </form>
+    </div>
+    <p id="status" role="status">جارٍ فتح الملزمة…</p>
+    <img id="page" alt="" hidden>
+  </main>
+  <script>
+    const byId = (id) => document.getElementById(id);
+    const navigation = byId('navigation');
+    const pageNumber = byId('page-number');
+    const previous = byId('prev');
+    const next = byId('next');
+    const pageImage = byId('page');
+    const status = byId('status');
+    const book = new URLSearchParams(location.search).get('book') || '';
+    let current = 0;
+
+    async function openBook() {
+      if (!/^g\d{1,2}\/[a-z][a-z0-9-]*$/.test(book)) throw new Error('Invalid book');
+      const base = './reader/' + book + '/';
+      const response = await fetch(base + 'book.json');
+      if (!response.ok) throw new Error('Missing book');
+      const { title, pages } = await response.json();
+      if (typeof title !== 'string' || !Array.isArray(pages) || !pages.length ||
+          !pages.every((name) => /^page-\d+\.jpg$/.test(name))) throw new Error('Invalid pages');
+
+      byId('title').textContent = title;
+      document.title = title + ' | مكتبة معتز التعليمية';
+      byId('total').textContent = 'من ' + pages.length;
+      pageNumber.max = pages.length;
+
+      function showPage(number) {
+        if (!Number.isInteger(number) || number < 1 || number > pages.length) return;
+        current = number;
+        pageNumber.value = number;
+        previous.disabled = number === 1;
+        next.disabled = number === pages.length;
+        status.textContent = 'جارٍ تحميل الصفحة ' + number + '…';
+        pageImage.hidden = true;
+        pageImage.alt = 'الصفحة ' + number + ' من ملزمة ' + title;
+        pageImage.src = base + pages[number - 1];
+        window.scrollTo(0, 0);
+      }
+
+      pageImage.onload = () => {
+        pageImage.hidden = false;
+        status.textContent = 'الصفحة ' + current + ' من ' + pages.length;
+      };
+      pageImage.onerror = () => {
+        pageImage.hidden = true;
+        status.textContent = 'تعذر عرض الصفحة. اضغط «انتقل» لإعادة المحاولة.';
+      };
+      navigation.onsubmit = (event) => {
+        event.preventDefault();
+        showPage(pageNumber.valueAsNumber);
+      };
+      previous.onclick = () => showPage(current - 1);
+      next.onclick = () => showPage(current + 1);
+      navigation.hidden = false;
+      showPage(1);
+    }
+
+    openBook().catch(() => {
+      status.textContent = 'تعذر فتح الملزمة. ارجع إلى المكتبة وحاول مرة أخرى.';
+    });
+  </script>
+</body>
+</html>

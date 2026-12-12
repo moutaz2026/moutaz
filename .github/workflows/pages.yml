@@ -25,29 +25,33 @@ jobs:
         uses: actions/checkout@v4
       - name: Configure Pages
         uses: actions/configure-pages@v5
-      - name: Prepare first intermediate PDF downloads
+      - name: Prepare first intermediate web readers
         shell: bash
         run: |
-          if ! command -v bsdtar >/dev/null; then
+          if ! command -v bsdtar >/dev/null || ! command -v pdftoppm >/dev/null; then
             sudo apt-get update
-            sudo apt-get install -y libarchive-tools
+            sudo apt-get install -y libarchive-tools poppler-utils
           fi
           archive='education/ملازم الاول متوسط .rar'
-          destination='education/pdfs/g7'
-          mkdir -p "$destination"
-          publish_pdf() {
-            bsdtar -xOf "$archive" "$1" > "$destination/$2.pdf"
-            test -s "$destination/$2.pdf"
+          workdir=$(mktemp -d)
+          trap 'rm -rf -- "$workdir"' EXIT
+          render_book() {
+            local destination="education/reader/g7/$2"
+            mkdir -p "$destination"
+            bsdtar -xOf "$archive" "$1" > "$workdir/book.pdf"
+            pdftoppm -scale-to 1600 -jpeg -jpegopt quality=82 "$workdir/book.pdf" "$destination/page"
+            python3 -c 'import json, pathlib, sys; folder = pathlib.Path(sys.argv[1]); pages = sorted(p.name for p in folder.glob("page-*.jpg")); assert pages; (folder / "book.json").write_text(json.dumps({"title": sys.argv[2], "pages": pages}, ensure_ascii=False), encoding="utf-8")' "$destination" "$3"
           }
-          publish_pdf 'القرآن الكريم والتربية الإسلامية – الصف الأول المتوسط – ملزمة الشرح والمراجعة.pdf' islamic
-          publish_pdf 'اللغة العربية – الصف الأول المتوسط – ملزمة الشرح والمراجعة.pdf' arabic
-          publish_pdf 'الفيزياء – الأول المتوسط – ملزمة الشرح والمراجعة.pdf' physics
-          publish_pdf 'علم الأحياء – الصف الأول المتوسط – ملزمة الشرح والمراجعة.pdf' biology
-          publish_pdf 'الحاسوب – الصف الأول المتوسط – ملزمة الشرح والمراجعة.pdf' computer
-          publish_pdf 'الاجتماعيات – الأول المتوسط – ملزمة الشرح والمراجعة.pdf' social
-          publish_pdf 'الكيمياء – الصف الأول المتوسط – ملزمة الشرح والمراجعة.pdf' chemistry
-          publish_pdf 'التربية الأخلاقية – الصف الأول المتوسط – ملزمة الشرح والمراجعة.pdf' ethics
-          publish_pdf 'ملزمة_اللغة_الإنجليزية_الأول_المتوسط_مراجعة.pdf' english
+          render_book 'القرآن الكريم والتربية الإسلامية – الصف الأول المتوسط – ملزمة الشرح والمراجعة.pdf' islamic 'القرآن الكريم والتربية الإسلامية'
+          render_book 'اللغة العربية – الصف الأول المتوسط – ملزمة الشرح والمراجعة.pdf' arabic 'اللغة العربية – الجزءان الأول والثاني'
+          render_book 'الفيزياء – الأول المتوسط – ملزمة الشرح والمراجعة.pdf' physics 'الفيزياء'
+          render_book 'علم الأحياء – الصف الأول المتوسط – ملزمة الشرح والمراجعة.pdf' biology 'علم الأحياء'
+          render_book 'الحاسوب – الصف الأول المتوسط – ملزمة الشرح والمراجعة.pdf' computer 'الحاسوب'
+          render_book 'الاجتماعيات – الأول المتوسط – ملزمة الشرح والمراجعة.pdf' social 'الاجتماعيات'
+          render_book 'الكيمياء – الصف الأول المتوسط – ملزمة الشرح والمراجعة.pdf' chemistry 'الكيمياء'
+          render_book 'التربية الأخلاقية – الصف الأول المتوسط – ملزمة الشرح والمراجعة.pdf' ethics 'التربية الأخلاقية'
+          render_book 'ملزمة_اللغة_الإنجليزية_الأول_المتوسط_مراجعة.pdf' english 'اللغة الإنكليزية'
+          rm -- "$archive"
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:

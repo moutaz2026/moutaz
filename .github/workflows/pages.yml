@@ -60,7 +60,7 @@ jobs:
               for key,terms in rules:
                   targets=[b for b in rows if b['grade']==grade and any(t in norm(b['subject']) for t in terms) and 'نشاط' not in b['subject']]
                   matches=[m for m in members if m.lower().endswith('.pdf') and any(t in norm(m.rsplit('/',1)[-1]) for t in terms) and 'نشاط' not in norm(m.rsplit('/',1)[-1])]
-                  if key=='arabic' and code in ('g13','g14') and len(matches)>1:
+                  if key=='arabic' and code in ('g10','g13','g14') and len(matches)>1:
                       def part(name):
                           s=norm(name.rsplit('/',1)[-1]).translate(str.maketrans('١٢۱۲','1212'))
                           if re.search(r'(?:الجزء|جزء|ج)\s*(?:الاول|اول|1)\b',s) or re.search(r'\b1\b',s): return 1
@@ -70,7 +70,7 @@ jobs:
                           return None
                       for n in (1,2):
                           selected=[m for m in matches if part(m)==n]
-                          shared=('g12','g13') if code=='g13' else ('g14','g15')
+                          shared={'g10':('g10','g11'),'g13':('g12','g13'),'g14':('g14','g15')}[code]
                           cards=[b for b in rows if b['id'] in tuple(f'{g}-{n+1}' for g in shared)]
                           if len(selected)==1 and cards: publish(archive,selected[0],code,f'arabic-{n}',cards)
                           else: print('Ambiguous Arabic part',n,selected,matches)
@@ -78,6 +78,9 @@ jobs:
                       if code=='g14' and key=='arabic': targets += [b for b in rows if b['id'] in ('g15-2','g15-3')]
                       if code=='g13' and key=='arabic': targets += [b for b in rows if b['id'] in ('g12-2','g12-3')]
                       if code=='g13' and key=='islamic': targets += [b for b in rows if b['id']=='g12-1']
+                      if code=='g10' and key in ('islamic','arabic','computer','crimes'):
+                          shared_ids={'islamic':['g11-1'],'arabic':['g11-2','g11-3'],'computer':['g11-4'],'crimes':['g11-9']}[key]
+                          targets += [b for b in rows if b['id'] in shared_ids]
                       publish(archive,matches[0],code,key,targets)
                   elif targets: print('Missing or ambiguous',grade,key,matches)
               archive.unlink()

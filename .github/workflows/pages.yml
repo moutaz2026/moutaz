@@ -25,90 +25,50 @@ jobs:
         uses: actions/checkout@v4
       - name: Configure Pages
         uses: actions/configure-pages@v5
-      - name: Prepare booklet web readers
+      - name: Prepare PDF library
         shell: bash
         run: |
-          if ! command -v bsdtar >/dev/null || ! command -v pdftoppm >/dev/null; then
-            sudo apt-get update
-            sudo apt-get install -y libarchive-tools poppler-utils
-          fi
-          archive='education/ملازم الاول متوسط .rar'
-          workdir=$(mktemp -d)
-          trap 'rm -rf -- "$workdir"' EXIT
-          render_book() {
-            local destination="education/reader/$2"
-            mkdir -p "$destination"
-            bsdtar -xOf "$archive" "$1" > "$workdir/book.pdf"
-            pdftoppm -scale-to 1600 -jpeg -jpegopt quality=82 "$workdir/book.pdf" "$destination/page"
-            python3 -c 'import json, pathlib, sys; folder = pathlib.Path(sys.argv[1]); pages = sorted(p.name for p in folder.glob("page-*.jpg")); assert pages; (folder / "book.json").write_text(json.dumps({"title": sys.argv[2], "pages": pages}, ensure_ascii=False), encoding="utf-8")' "$destination" "$3"
-          }
-          render_book 'القرآن الكريم والتربية الإسلامية – الصف الأول المتوسط – ملزمة الشرح والمراجعة.pdf' g7/islamic 'القرآن الكريم والتربية الإسلامية'
-          render_book 'اللغة العربية – الصف الأول المتوسط – ملزمة الشرح والمراجعة.pdf' g7/arabic 'اللغة العربية – الجزءان الأول والثاني'
-          render_book 'الفيزياء – الأول المتوسط – ملزمة الشرح والمراجعة.pdf' g7/physics 'الفيزياء'
-          render_book 'علم الأحياء – الصف الأول المتوسط – ملزمة الشرح والمراجعة.pdf' g7/biology 'علم الأحياء'
-          render_book 'الحاسوب – الصف الأول المتوسط – ملزمة الشرح والمراجعة.pdf' g7/computer 'الحاسوب'
-          render_book 'الاجتماعيات – الأول المتوسط – ملزمة الشرح والمراجعة.pdf' g7/social 'الاجتماعيات'
-          render_book 'الكيمياء – الصف الأول المتوسط – ملزمة الشرح والمراجعة.pdf' g7/chemistry 'الكيمياء'
-          render_book 'التربية الأخلاقية – الصف الأول المتوسط – ملزمة الشرح والمراجعة.pdf' g7/ethics 'التربية الأخلاقية'
-          render_book 'ملزمة_اللغة_الإنجليزية_الأول_المتوسط_مراجعة.pdf' g7/english 'اللغة الإنكليزية'
-          rm -- "$archive"
-          archive='education/ملازم كتاب الانكليزي لجميع المراحل.rar'
-          render_book 'ملازم كتاب الانكليزي لجميع المراحل/اللغة_الإنكليزية_للصف_الرابع_الابتدائي_ملزمة_الشرح_والمراجعة.pdf' g4/english 'اللغة الإنكليزية – الرابع الابتدائي'
-          render_book 'ملازم كتاب الانكليزي لجميع المراحل/اللغة_الإنكليزية_للصف_السادس_الابتدائي_ملزمة_الشرح_والمراجعة.pdf' g6/english 'اللغة الإنكليزية – السادس الابتدائي'
-          render_book 'ملازم كتاب الانكليزي لجميع المراحل/اللغة_الإنكليزية_للصف_الثاني_المتوسط_ملزمة_الشرح_والمراجعة.pdf' g8/english 'اللغة الإنكليزية – الثاني المتوسط'
-          render_book 'ملازم كتاب الانكليزي لجميع المراحل/اللغة_الإنكليزية_للصف_الثالث_المتوسط_ملزمة_الشرح_والمراجعة.pdf' g9/english 'اللغة الإنكليزية – الثالث المتوسط'
-          render_book 'ملازم كتاب الانكليزي لجميع المراحل/اللغة_الإنكليزية_للصف_الرابع_الإعدادي_ملزمة_الشرح_والمراجعة.pdf' g10/english 'اللغة الإنكليزية – الرابع الإعدادي'
-          render_book 'ملازم كتاب الانكليزي لجميع المراحل/اللغة_الإنكليزية_للخامس_الإعدادي_ملزمة_الشرح_والمراجعة_النصية.pdf' g12/english 'اللغة الإنكليزية – الخامس الإعدادي'
-          render_book 'ملازم كتاب الانكليزي لجميع المراحل/اللغة_الإنكليزية_السادس_الإعدادي_ملزمة_الشرح_والمراجعة.pdf' g14/english 'اللغة الإنكليزية – السادس الإعدادي'
-          rm -- "$archive"
-          archive='education/ملازم الثالث متوسط .rar'
-          render_book 'اللغة العربية – الثالث المتوسط – ملزمة الشرح والمراجعة.pdf' g9/arabic 'اللغة العربية – الجزءان الأول والثاني'
-          render_book 'الرياضيات – الصف الثالث المتوسط – ملزمة الشرح والمراجعة.pdf' g9/mathematics 'الرياضيات'
-          render_book 'الفيزياء – الصف الثالث المتوسط – ملزمة الشرح والمراجعة.pdf' g9/physics 'الفيزياء'
-          render_book 'علم الأحياء – الصف الثالث المتوسط – ملزمة الشرح والمراجعة.pdf' g9/biology 'علم الأحياء'
-          render_book 'الاجتماعيات – الصف الثالث المتوسط – ملزمة الشرح والمراجعة.pdf' g9/social 'الاجتماعيات'
-          render_book 'الكيمياء – الصف الثالث المتوسط – ملزمة الشرح والمراجعة.pdf' g9/chemistry 'الكيمياء'
-          rm -- "$archive"
-          archive='education/ملازم الخامس الادبي .rar'
-          render_book 'القرآن_الكريم_والتربية_الإسلامية–الصف_الخامس_الإعدادي–ملزمة_الشرح_والمراجعة_الامتحانية.pdf' g13/islamic 'القرآن الكريم والتربية الإسلامية'
-          render_book 'اللغة العربية – الخامس الإعدادي – ملزمة الشرح والمراجعة الامتحانية.pdf' g13/arabic 'اللغة العربية – الجزءان الأول والثاني'
-          render_book 'الحاسوب – الخامس الإعدادي – ملزمة الشرح والمراجعة الامتحانية.pdf' g13/computer 'الحاسوب'
-          render_book 'تأريخ أوربا وأمريكا الحديث والمعاصر – الصف الخامس الأدبي – ملزمة الشرح والمراجعة الامتحانية.pdf' g13/history 'تأريخ أوربا وأمريكا الحديث والمعاصر'
-          render_book 'الجغرافية الطبيعية – الصف الخامس الأدبي – ملزمة الشرح والمراجعة الامتحانية.pdf' g13/geography 'الجغرافية الطبيعية'
-          render_book 'الرياضيات – الصف الخامس الأدبي – ملزمة الشرح والمراجعة الامتحانية.pdf' g13/mathematics 'الرياضيات'
-          render_book 'مبادئ الفلسفة وعلم النفس – الصف الخامس الأدبي – ملزمة الشرح والمراجعة الامتحانية.pdf' g13/philosophy 'مبادئ الفلسفة وعلم النفس'
-          render_book 'مبادئ الاقتصاد – الصف الخامس الأدبي – ملزمة الشرح والمراجعة الامتحانية.pdf' g13/economics 'مبادئ الاقتصاد'
-          rm -- "$archive"
+          sudo apt-get update
+          sudo apt-get install -y libarchive-tools
           python3 - <<'PY'
-          import json, pathlib, subprocess, tempfile, unicodedata, re
-          root=pathlib.Path("education")
-          catalog=root/"catalog.json"
+          import json,pathlib,subprocess,unicodedata,re
+          root=pathlib.Path('education')
+          catalog=root/'catalog.json'
           rows=json.loads(catalog.read_text())
           def norm(s):
-              s=''.join(c for c in unicodedata.normalize('NFKD',s) if not unicodedata.combining(c))
-              return re.sub(r'[\W_]+',' ',s.translate(str.maketrans('أإآىة','ااايه'))).strip()
-          rules=[('islamic',['اسلام','قران']),('arabic',['العربي']),('mathematics',['رياضيات']),('physics',['فيزياء']),('biology',['احياء']),('computer',['حاسوب']),('social',['اجتماعيات']),('chemistry',['كيمياء']),('ethics',['اخلاقي']),('history',['تاريخ','تاريخ']),('geography',['جغرافي']),('philosophy',['فلسف']),('economics',['اقتصاد']),('crimes',['جرائم']),('french',['فرنسي']),('kurdish',['كردي'])]
-          for grade,code,filename in [('الثاني المتوسط','g8','ملازم الثاني متوسط .rar'),('السادس العلمي','g14','ملازم السادس علمي .rar'),('الرابع العلمي','g10','ملازم  الرابع العلمي .rar')]:
+              return re.sub(r'[\W_]+',' ',''.join(c for c in unicodedata.normalize('NFKD',s) if not unicodedata.combining(c)).translate(str.maketrans('أإآىة','ااايه'))).strip()
+          rules=[('islamic',['اسلام','قران']),('arabic',['العربي']),('mathematics',['رياضيات']),('physics',['فيزياء']),('biology',['احياء']),('computer',['حاسوب']),('social',['اجتماعيات']),('chemistry',['كيمياء']),('ethics',['اخلاقي']),('history',['تاريخ']),('geography',['جغرافي']),('philosophy',['فلسف']),('economics',['اقتصاد']),('crimes',['جرائم']),('french',['فرنسي']),('kurdish',['كردي']),('english',['انكليزي','انجليزي','english'])]
+          archives=[('الأول المتوسط','g7','ملازم الاول متوسط .rar'),('الثاني المتوسط','g8','ملازم الثاني متوسط .rar'),('الثالث المتوسط','g9','ملازم الثالث متوسط .rar'),('الرابع العلمي','g10','ملازم  الرابع العلمي .rar'),('الخامس الأدبي','g13','ملازم الخامس الادبي .rar'),('السادس العلمي','g14','ملازم السادس علمي .rar')]
+          for b in rows:
+              b.pop('reader',None)
+              b.pop('pdf',None)
+              b['status']='pending'
+          def publish(archive,member,code,key,targets):
+              dest=root/'pdf'/code/(key+'.pdf')
+              dest.parent.mkdir(parents=True,exist_ok=True)
+              with dest.open('wb') as out:
+                  subprocess.run(['bsdtar','-xOf',str(archive),member],stdout=out,check=True)
+              with dest.open('rb') as f:
+                  if b'%PDF-' not in f.read(1024): raise ValueError(str(dest))
+              for b in targets: b.update(status='available',pdf='./'+str(dest.relative_to(root)),reader='./'+str(dest.relative_to(root)))
+              print('Published',member,code,key,flush=True)
+          for grade,code,filename in archives:
               archive=root/filename
+              if not archive.exists(): continue
               members=subprocess.check_output(['bsdtar','-tf',str(archive)],text=True).splitlines()
-              pdfs=[m for m in members if m.lower().endswith('.pdf')]
               for key,terms in rules:
                   targets=[b for b in rows if b['grade']==grade and any(t in norm(b['subject']) for t in terms) and 'نشاط' not in b['subject']]
-                  matches=[m for m in pdfs if any(t in norm(m.rsplit('/',1)[-1]) for t in terms) and 'نشاط' not in norm(m.rsplit('/',1)[-1])]
-                  if not targets or len(matches)!=1:
-                      if targets: print('Skipped missing or ambiguous',grade,key,matches)
-                      continue
-                  dest=root/'reader'/code/key
-                  dest.mkdir(parents=True,exist_ok=True)
-                  with tempfile.TemporaryDirectory() as tmp:
-                      pdf=pathlib.Path(tmp)/'book.pdf'
-                      with pdf.open('wb') as out:
-                          subprocess.run(['bsdtar','-xOf',str(archive),matches[0]],stdout=out,check=True)
-                      subprocess.run(['pdftoppm','-scale-to','1600','-jpeg','-jpegopt','quality=82',str(pdf),str(dest/'page')],check=True)
-                  pages=sorted(p.name for p in dest.glob('page-*.jpg'))
-                  if not pages: raise RuntimeError(str(dest))
-                  (dest/'book.json').write_text(json.dumps({'title':targets[0]['subject'],'pages':pages},ensure_ascii=False),encoding='utf-8')
-                  for b in targets: b.update(status='available',reader='./reader.html?book='+code+'/'+key)
+                  matches=[m for m in members if m.lower().endswith('.pdf') and any(t in norm(m.rsplit('/',1)[-1]) for t in terms) and 'نشاط' not in norm(m.rsplit('/',1)[-1])]
+                  if targets and len(matches)==1: publish(archive,matches[0],code,key,targets)
+                  elif targets: print('Missing or ambiguous',grade,key,matches)
+              archive.unlink()
+          archive=root/'ملازم كتاب الانكليزي لجميع المراحل.rar'
+          if archive.exists():
+              members=subprocess.check_output(['bsdtar','-tf',str(archive)],text=True).splitlines()
+              for code,terms,grades in [('g4',['الرابع','الابتداي'],['الرابع الابتدائي']),('g6',['السادس','الابتداي'],['السادس الابتدائي']),('g8',['الثاني','المتوسط'],['الثاني المتوسط']),('g9',['الثالث','المتوسط'],['الثالث المتوسط']),('g10',['الرابع','الاعدادي'],['الرابع العلمي','الرابع الأدبي']),('g12',['الخامس','الاعدادي'],['الخامس العلمي','الخامس الأدبي']),('g14',['السادس','الاعدادي'],['السادس العلمي','السادس الأدبي'])]:
+                  matches=[m for m in members if m.lower().endswith('.pdf') and all(t in norm(m.rsplit('/',1)[-1]) for t in terms)]
+                  targets=[b for b in rows if b['grade'] in grades and any(t in norm(b['subject']) for t in ['انكليزي','انجليزي']) and 'نشاط' not in b['subject']]
+                  if len(matches)==1 and targets: publish(archive,matches[0],code,'english',targets)
               archive.unlink()
           catalog.write_text(json.dumps(rows,ensure_ascii=False,indent=2),encoding='utf-8')
           PY

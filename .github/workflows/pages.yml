@@ -101,6 +101,13 @@ jobs:
               for b in rows:
                   if b['id'] in ('g10-9','g11-9'):
                       b.update(status='available',pdf='./'+shared_pdf.name,reader='./'+shared_pdf.name)
+          english5=root/'اللغة_الإنكليزية_للخامس_الإعدادي_ملزمة_الشرح_والمراجعة_النصية.pdf'
+          if english5.is_file():
+              with english5.open('rb') as f:
+                  if b'%PDF-' not in f.read(1024): raise ValueError(str(english5))
+              for b in rows:
+                  if b['id'] in ('g12-9','g13-10'):
+                      b.update(status='available',pdf='./'+english5.name,reader='./'+english5.name)
           catalog.write_text(json.dumps(rows,ensure_ascii=False,indent=2),encoding='utf-8')
           PY
       - name: Upload artifact

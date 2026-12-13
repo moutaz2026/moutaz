@@ -907,8 +907,10 @@
     "subject": "الكيمياء",
     "title": "ملزمة الكيمياء",
     "kind": "booklet",
-    "status": "pending",
-    "cover": "./g10-07.webp"
+    "status": "available",
+    "cover": "./g10-07.webp",
+    "pdf": "./الكيمياء – الصف الرابع العلمي – ملزمة الشرح والمراجعة الامتحانية.pdf",
+    "reader": "./الكيمياء – الصف الرابع العلمي – ملزمة الشرح والمراجعة الامتحانية.pdf"
   },
   {
     "id": "g10-8",
@@ -1009,8 +1011,10 @@
     "subject": "اسس الجغرافية",
     "title": "ملزمة اسس الجغرافية",
     "kind": "booklet",
-    "status": "pending",
-    "cover": "./g11-05.webp"
+    "status": "available",
+    "cover": "./g11-05.webp",
+    "pdf": "./جغرافية الرابع الادبي.pdf",
+    "reader": "./جغرافية الرابع الادبي.pdf"
   },
   {
     "id": "g11-6",
@@ -1018,8 +1022,10 @@
     "subject": "التاريخ",
     "title": "ملزمة التاريخ",
     "kind": "booklet",
-    "status": "pending",
-    "cover": "./g11-06.webp"
+    "status": "available",
+    "cover": "./g11-06.webp",
+    "pdf": "./تاريخ الحضارة العربية الإسلامية – الرابع الأدبي.pdf",
+    "reader": "./تاريخ الحضارة العربية الإسلامية – الرابع الأدبي.pdf"
   },
   {
     "id": "g11-7",
@@ -1027,8 +1033,10 @@
     "subject": "الرياضيات",
     "title": "ملزمة الرياضيات",
     "kind": "booklet",
-    "status": "pending",
-    "cover": "./g11-07.webp"
+    "status": "available",
+    "cover": "./g11-07.webp",
+    "pdf": "./رياضيات الرابع الادبي.pdf",
+    "reader": "./رياضيات الرابع الادبي.pdf"
   },
   {
     "id": "g11-8",
@@ -1036,8 +1044,10 @@
     "subject": "علم الاجتماع",
     "title": "ملزمة علم الاجتماع",
     "kind": "booklet",
-    "status": "pending",
-    "cover": "./g11-08.webp"
+    "status": "available",
+    "cover": "./g11-08.webp",
+    "pdf": "./علم الاجتماع – الرابع الأدبي.pdf",
+    "reader": "./علم الاجتماع – الرابع الأدبي.pdf"
   },
   {
     "id": "g11-9",

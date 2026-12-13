@@ -345,8 +345,10 @@
     "subject": "الاجتماعيات",
     "title": "ملزمة الاجتماعيات",
     "kind": "booklet",
-    "status": "pending",
-    "cover": "./p5-social.webp"
+    "status": "available",
+    "cover": "./p5-social.webp",
+    "reader": "./ملزمة اجتماعيات الخامس ابتدائي.pdf",
+    "pdf": "./ملزمة اجتماعيات الخامس ابتدائي.pdf"
   },
   {
     "id": "g5-7",

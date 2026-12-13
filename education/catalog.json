@@ -332,8 +332,10 @@
     "subject": "العلوم",
     "title": "ملزمة العلوم",
     "kind": "booklet",
-    "status": "pending",
-    "cover": "./p5-science.webp"
+    "status": "available",
+    "cover": "./p5-science.webp",
+    "reader": "./العلوم – الخامس الابتدائي.pdf",
+    "pdf": "./العلوم – الخامس الابتدائي.pdf"
   },
   {
     "id": "g5-6",

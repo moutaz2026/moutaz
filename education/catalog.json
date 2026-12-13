@@ -869,9 +869,11 @@
     "subject": "اللغة العربية 1",
     "title": "ملزمة اللغة العربية 1",
     "kind": "booklet",
-    "status": "pending",
+    "status": "available",
     "cover": "./g10-02.webp",
-    "alternateCover": "./g10-12.webp"
+    "alternateCover": "./g10-12.webp",
+    "pdf": "./ملزمة العربي للصفة الرابع الادبي الجزء الاول.pdf",
+    "reader": "./ملزمة العربي للصفة الرابع الادبي الجزء الاول.pdf"
   },
   {
     "id": "g10-3",
@@ -879,8 +881,10 @@
     "subject": "اللغة العربية 2",
     "title": "ملزمة اللغة العربية 2",
     "kind": "booklet",
-    "status": "pending",
-    "cover": "./g10-03.webp"
+    "status": "available",
+    "cover": "./g10-03.webp",
+    "pdf": "./ملزمة العربي للصف الرابع الادبي الجزء الثاني.pdf",
+    "reader": "./ملزمة العربي للصف الرابع الادبي الجزء الثاني.pdf"
   },
   {
     "id": "g10-4",
@@ -992,8 +996,10 @@
     "subject": "اللغة العربية 1",
     "title": "ملزمة اللغة العربية 1",
     "kind": "booklet",
-    "status": "pending",
-    "cover": "./g11-02.webp"
+    "status": "available",
+    "cover": "./g11-02.webp",
+    "pdf": "./ملزمة العربي للصفة الرابع الادبي الجزء الاول.pdf",
+    "reader": "./ملزمة العربي للصفة الرابع الادبي الجزء الاول.pdf"
   },
   {
     "id": "g11-3",
@@ -1001,8 +1007,10 @@
     "subject": "اللغة العربية 2",
     "title": "ملزمة اللغة العربية 2",
     "kind": "booklet",
-    "status": "pending",
-    "cover": "./g11-03.webp"
+    "status": "available",
+    "cover": "./g11-03.webp",
+    "pdf": "./ملزمة العربي للصف الرابع الادبي الجزء الثاني.pdf",
+    "reader": "./ملزمة العربي للصف الرابع الادبي الجزء الثاني.pdf"
   },
   {
     "id": "g11-4",

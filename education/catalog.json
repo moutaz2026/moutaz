@@ -230,8 +230,10 @@
     "subject": "قواعد",
     "title": "ملزمة قواعد",
     "kind": "booklet",
-    "status": "pending",
-    "cover": "./p4-grammar.webp"
+    "status": "available",
+    "cover": "./p4-grammar.webp",
+    "pdf": "./قواعد اللغة العربية – الصف الرابع الابتدائي – ملزمة   .pdf",
+    "reader": "./قواعد اللغة العربية – الصف الرابع الابتدائي – ملزمة   .pdf"
   },
   {
     "id": "g4-5",
@@ -294,8 +296,10 @@
     "subject": "التربية الاسلامية",
     "title": "ملزمة التربية الاسلامية",
     "kind": "booklet",
-    "status": "pending",
-    "cover": "./p5-islamic.webp"
+    "status": "available",
+    "cover": "./p5-islamic.webp",
+    "pdf": "./القرآن الكريم والتربية الإسلامية – الخامس الابتدائي – .pdf",
+    "reader": "./القرآن الكريم والتربية الإسلامية – الخامس الابتدائي – .pdf"
   },
   {
     "id": "g5-2",
@@ -303,8 +307,10 @@
     "subject": "القراءة العربية",
     "title": "ملزمة القراءة العربية",
     "kind": "booklet",
-    "status": "pending",
-    "cover": "./p5-reading.webp"
+    "status": "available",
+    "cover": "./p5-reading.webp",
+    "pdf": "./القراءة العربية – الخامس الابتدائي .pdf",
+    "reader": "./القراءة العربية – الخامس الابتدائي .pdf"
   },
   {
     "id": "g5-3",
@@ -374,8 +380,10 @@
     "subject": "اللغة الإنكليزية",
     "title": "ملزمة اللغة الإنكليزية",
     "kind": "booklet",
-    "status": "pending",
-    "cover": "./p5-english.webp"
+    "status": "available",
+    "cover": "./p5-english.webp",
+    "pdf": "./اللغة الإنكليزية – الصف الخامس الابتدائي.pdf",
+    "reader": "./اللغة الإنكليزية – الصف الخامس الابتدائي.pdf"
   },
   {
     "id": "g5-10",

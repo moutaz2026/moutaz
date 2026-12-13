@@ -321,8 +321,10 @@
     "subject": "قواعد",
     "title": "ملزمة قواعد",
     "kind": "booklet",
-    "status": "pending",
-    "cover": "./p5-grammar.webp"
+    "status": "available",
+    "cover": "./p5-grammar.webp",
+    "pdf": "./قواعد اللغة العربية – الخامس الابتدائي.pdf",
+    "reader": "./قواعد اللغة العربية – الخامس الابتدائي.pdf"
   },
   {
     "id": "g5-5",
@@ -417,8 +419,10 @@
     "subject": "قواعد",
     "title": "ملزمة قواعد",
     "kind": "booklet",
-    "status": "pending",
-    "cover": "./p6-grammar.webp"
+    "status": "available",
+    "cover": "./p6-grammar.webp",
+    "pdf": "./قواعد اللغة العربية – الصف السادس الابتدائي.pdf",
+    "reader": "./قواعد اللغة العربية – الصف السادس الابتدائي.pdf"
   },
   {
     "id": "g6-5",

@@ -243,8 +243,10 @@
     "subject": "العلوم",
     "title": "ملزمة العلوم",
     "kind": "booklet",
-    "status": "pending",
-    "cover": "./p4-science.webp"
+    "status": "available",
+    "cover": "./p4-science.webp",
+    "pdf": "./العلوم – الصف الرابع الابتدائي – ملزمة الشرح والمراجعة الامتحانية.pdf",
+    "reader": "./العلوم – الصف الرابع الابتدائي – ملزمة الشرح والمراجعة الامتحانية.pdf"
   },
   {
     "id": "g4-6",

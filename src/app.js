@@ -1,44 +1,44 @@
 const WHATSAPP = '9647706077321';
 
 const services = [
-  {category:'مدرسي',name:'ملصقات مدرسية بصور شخصية',desc:'صورة شخصية بزي وثيمة خاصة لكل مادة',size:'A4',qty:10,price:1000,image:'./public/assets/service-school-stickers.jpg',segments:['students'],featured:true,badge:'الأكثر طلبًا'},
-  {category:'مدرسي',name:'ملصقات مزخرفة بقص خاص',desc:'أشكال متنوعة مناسبة للقص بجهاز كاميو',size:'A4',qty:10,price:1000,image:'./public/assets/service-cut-stickers.jpg',segments:['students'],badge:'للمدارس'},
-  {category:'مدرسي',name:'جدول الحصص المدرسية',desc:'جدول مخصص بالاسم والصورة الشخصية والألوان والرسوم',size:'A3',qty:1,price:3000,image:'./public/assets/service-schedule.jpg',segments:['students'],featured:true,badge:'الأكثر طلبًا'},
-  {category:'مدرسي',name:'نشرة مدرسية',desc:'شرح وخارطة ذهنية لأي مادة وأي مرحلة دراسية',size:'A3',qty:1,price:3000,image:'./public/assets/service-newsletter.jpg',segments:['teachers','students'],badge:'للمعلمين'},
-  {category:'مدرسي',name:'دفتر مذكرات شخصية',desc:'دفتر مذكرات بالصورة الشخصية والاسم',size:'A5',qty:20,price:1500,image:'./public/assets/service-notebook.jpg',segments:['students'],featured:true,badge:'الأكثر طلبًا'},
-  {category:'هدايا',name:'صور أطفال ورقية للمغامرات',desc:'تصميم لعبة ورق بصور شخصية غامرة بالخيال',size:'A4',qty:10,price:1000,image:'./public/assets/service-adventures.jpg',segments:['gifts'],badge:'هدية شخصية'},
-  {category:'هدايا',name:'مجلة أطفال مصورة',desc:'محتوى وصور وتخطيط؛ عدد الصفحات حسب الطلب',size:'A4',qty:16,price:10000,image:'./public/assets/service-magazine.jpg',segments:['gifts'],badge:'مناسبات'},
-  {category:'عائلي',name:'تحسين وترميم الصور',desc:'تحسين الإضاءة والألوان والوضوح',size:'A3',qty:1,price:10000,image:'./public/assets/service-restoration.jpg',segments:['photos','gifts'],featured:true,badge:'قبل / بعد'},
-  {category:'صور',name:'صورة شخصية بخلفية بيضاء',desc:'بورتريه استوديو مع تعديل الإضاءة والزي',size:'A6',qty:8,price:3000,image:'./public/assets/service-studio-portrait.jpg',segments:['photos'],badge:'استوديو'},
-  {category:'هدايا',name:'لوحة بورتريه شخصية',desc:'رسم حسب الطلب: فحم أو ألوان أو أكريليك',size:'A4',qty:1,price:5000,image:'./public/assets/service-art-portrait.jpg',segments:['photos','gifts'],featured:true,badge:'هدية شخصية'},
-  {category:'هدايا',name:'تحويل صورة إلى أنمي ثلاثي الأبعاد',desc:'تحويل صورة طفلك إلى شخصية غامرة بالخيال لأجمل الذكريات',size:'A4',qty:1,price:5000,image:'./public/assets/service-anime-3d.jpg',segments:['photos','gifts'],badge:'3D'},
-  {category:'هدايا',name:'دمج الشخصية في عالم خيالي',desc:'تصميم لوحة مغامرة من عالم الخيال مع باركود لتشغيل فيديو',size:'A4',qty:1,price:5000,image:'./public/assets/service-fantasy-world.jpg',segments:['photos','gifts'],badge:'مغامرة'},
-  {category:'هدايا',name:'بورتريه بأسلوب قلم الرصاص',desc:'لوحة مرسومة بالفحم وأقلام الرصاص على ورق سكتش',size:'A4',qty:1,price:5000,image:'./public/assets/service-pencil-portrait.jpg',segments:['photos','gifts'],badge:'بورتريه'},
-  {category:'هدايا',name:'بورتريه بأسلوب الأقلام الملونة الخشب',desc:'رسم بورتريه بأقلام الخشب الملونة',size:'A4',qty:1,price:5000,image:'./public/assets/service-colored-portrait.jpg',segments:['photos','gifts'],badge:'بورتريه'},
-  {category:'هدايا',name:'بورتريه بأسلوب زيتي أو أكريليك',desc:'لوحة رقمية بملمس فرشاة وألوان أكريليك',size:'A4',qty:1,price:5000,image:'./public/assets/service-oil-portrait.jpg',segments:['photos','gifts'],badge:'بورتريه'},
-  {category:'أطفال',name:'لوحة بيانات مولود',desc:'صورة واسم وتاريخ ووزن وطول الطفل لتخليد ذكرى جميلة',size:'A4',qty:1,price:5000,image:'./public/assets/service-baby-board.jpg',segments:['gifts'],badge:'مواليد'},
-  {category:'تجاري',name:'بوستر إعلاني للسوشيال ميديا',desc:'تصميم مخصص للنشر على المنصات',size:'A4',qty:10,price:5000,image:'./public/assets/service-social-poster.jpg',segments:['business'],featured:true,badge:'للأعمال'},
-  {category:'تجاري',name:'مطوية ثلاثية',desc:'وجهان وستة أعمدة',size:'A4',qty:50,price:5000,image:'./public/assets/service-trifold.jpg',segments:['business','institutions'],badge:'للأعمال'},
-  {category:'تجاري',name:'دفتر وصولات',desc:'دفتر وصولات ملون عادي أو مكربن، 100 ورقة',size:'A5',qty:10,price:25000,image:'./public/assets/service-receipt.jpg',segments:['business','institutions'],badge:'للأعمال'},
-  {category:'مدرسي',name:'بروش دبوس بنز',desc:'صورة شخصية أو لوكو',size:'4 S',qty:1,price:1500,image:'./public/assets/service-badge.jpg',segments:['students','gifts','institutions'],badge:'تخصيص'},
-  {category:'عائلي',name:'بطاقة زفاف',desc:'بطاقات دعوة زفاف أو مناسبة بطباعة ملونة',size:'A6',qty:50,price:10000,image:'./public/assets/service-wedding.jpg',segments:['gifts'],badge:'مناسبات'},
-  {category:'مدرسي',name:'شهادة التخرج',desc:'صورة شخصية على بورد أو إطار مع الدرجات',size:'A4',qty:1,price:5000,image:'./public/assets/service-graduation.jpg',segments:['students','gifts'],badge:'تخرج'},
-  {category:'مدرسي',name:'شهادة درجات',desc:'كارت شهادة بتصميم خاص للمدرسة',size:'A4',qty:100,price:40000,image:'./public/assets/service-grades.jpg',segments:['students','institutions'],badge:'للمدارس'},
-  {category:'تجاري',name:'بطاقة مخبز',desc:'كارتات كبس عظم',size:'A7',qty:100,price:15000,image:'./public/assets/service-bakery-card.jpg',segments:['business'],badge:'للأعمال'},
-  {category:'هدايا',name:'طباعة أسماء',desc:'قص فينيل حراري وتثبيته بواسطة المكواة العادية',size:'A6',qty:1,price:3000,image:'./public/assets/service-name-print.jpg',segments:['gifts'],badge:'تخصيص'},
-  {category:'تجاري',name:'كرت شخصي',desc:'تصميم وطباعة حسب الطلب',size:'A7',qty:100,price:5000,image:'./public/assets/service-business-card.jpg',segments:['business'],badge:'للأعمال'},
-  {category:'تجاري',name:'لوحات مكتبية',desc:'لوحات الأسماء التعريفية',size:'A7',qty:1,price:5000,image:'./public/assets/service-office-sign.jpg',segments:['business','institutions'],badge:'مؤسسات'},
-  {category:'تجاري',name:'بطاقة التموين',desc:'طباعة بطاقة التموين عاج أو أي مستمسكات أخرى',size:'A7',qty:1,price:5000,image:'./public/assets/service-ration-card.jpg',segments:['business'],badge:'طباعة'},
-  {category:'مؤسسات',name:'درع كرستال',desc:'تصميم وطباعة دروع الكرستال',size:'A5',qty:1,price:15000,image:'./public/assets/service-crystal-shield.jpg',segments:['institutions','gifts'],badge:'مؤسسات'},
-  {category:'مؤسسات',name:'مجلة',desc:'إنتاج المحتوى والتصميم والطباعة',size:'A4',qty:40,price:'يحدد حسب العمل',image:'./public/assets/service-institution-magazine.jpg',segments:['institutions'],quoteOnly:true,badge:'عرض سعر'},
-  {category:'مدارس',name:'شهادة تقديرية',desc:'تصميم وطباعة شهادات التقدير',size:'A4',qty:1,price:500,image:'./public/assets/service-appreciation-certificate.jpg',segments:['teachers','institutions'],badge:'للمدارس'},
-  {category:'مؤسسات',name:'تصميم لوكو',desc:'تصميم لوكو خاص بمؤسستك مع هوية بصرية متكاملة',size:'A4',qty:1,price:25000,image:'./public/assets/service-logo-design.jpg',segments:['business','institutions'],featured:true,badge:'للأعمال'},
-  {category:'مدارس',name:'الرؤية والأهداف',desc:'تصميم وطباعة على بورد خشب',size:'A3',qty:1,price:10000,image:'./public/assets/service-vision-board.jpg',segments:['institutions'],badge:'للمدارس'},
-  {category:'هدايا',name:'تقويم',desc:'تقويم بصورة شخصية أو لوكو المؤسسة',size:'A3',qty:1,price:3000,image:'./public/assets/service-calendar.jpg',segments:['gifts','institutions'],badge:'تخصيص'},
-  {category:'مؤسسات',name:'سجل',desc:'سجل مخطط ومطبوع حسب الطلب',size:'A4',qty:1,price:5000,image:'./public/assets/service-register.jpg',segments:['teachers','institutions'],badge:'مؤسسات'},
-  {category:'مؤسسات',name:'فايل',desc:'فايل تسجيل للمدارس والمؤسسات حسب الطلب',size:'A3',qty:50,price:30000,image:'./public/assets/service-school-folder.jpg',segments:['institutions'],featured:true,badge:'طلبات بالجملة'},
-  {category:'مؤسسات',name:'تنظيم إداريات',desc:'مجموعة السجلات المطلوبة في عمل منظمات المجتمع المدني',size:'A4',qty:100,price:'حسب الكمية',image:'./public/assets/service-register.jpg',segments:['institutions'],quoteOnly:true,badge:'عرض سعر'},
-  {category:'تجاري',name:'فينيل أسطح',desc:'تصميم وقص عبارات ولوكوهات فينيل الأسطح',size:'حسب الطلب',qty:null,price:'حسب الحجم',image:'./public/assets/business-print.jpg',segments:['business','institutions'],quoteOnly:true,badge:'حسب المقاس'}
+  {category:'مدرسي',name:'ملصقات مدرسية بصور شخصية',desc:'صورة شخصية بزي وثيمة خاصة لكل مادة',size:'A4',qty:10,price:1000,image:'./public/studio/service-school-stickers.jpg',segments:['students'],featured:true,badge:'الأكثر طلبًا'},
+  {category:'مدرسي',name:'ملصقات مزخرفة بقص خاص',desc:'أشكال متنوعة مناسبة للقص بجهاز كاميو',size:'A4',qty:10,price:1000,image:'./public/studio/service-cut-stickers.jpg',segments:['students'],badge:'للمدارس'},
+  {category:'مدرسي',name:'جدول الحصص المدرسية',desc:'جدول مخصص بالاسم والصورة الشخصية والألوان والرسوم',size:'A3',qty:1,price:3000,image:'./public/studio/service-schedule.jpg',segments:['students'],featured:true,badge:'الأكثر طلبًا'},
+  {category:'مدرسي',name:'نشرة مدرسية',desc:'شرح وخارطة ذهنية لأي مادة وأي مرحلة دراسية',size:'A3',qty:1,price:3000,image:'./public/studio/service-newsletter.jpg',segments:['teachers','students'],badge:'للمعلمين'},
+  {category:'مدرسي',name:'دفتر مذكرات شخصية',desc:'دفتر مذكرات بالصورة الشخصية والاسم',size:'A5',qty:20,price:1500,image:'./public/studio/service-notebook.jpg',segments:['students'],featured:true,badge:'الأكثر طلبًا'},
+  {category:'هدايا',name:'صور أطفال ورقية للمغامرات',desc:'تصميم لعبة ورق بصور شخصية غامرة بالخيال',size:'A4',qty:10,price:1000,image:'./public/studio/service-adventures.jpg',segments:['gifts'],badge:'هدية شخصية'},
+  {category:'هدايا',name:'مجلة أطفال مصورة',desc:'محتوى وصور وتخطيط؛ عدد الصفحات حسب الطلب',size:'A4',qty:16,price:10000,image:'./public/studio/service-magazine.jpg',segments:['gifts'],badge:'مناسبات'},
+  {category:'عائلي',name:'تحسين وترميم الصور',desc:'تحسين الإضاءة والألوان والوضوح',size:'A3',qty:1,price:10000,image:'./public/studio/service-restoration.jpg',segments:['photos','gifts'],featured:true,badge:'قبل / بعد'},
+  {category:'صور',name:'صورة شخصية بخلفية بيضاء',desc:'بورتريه استوديو مع تعديل الإضاءة والزي',size:'A6',qty:8,price:3000,image:'./public/studio/service-studio-portrait.jpg',segments:['photos'],badge:'استوديو'},
+  {category:'هدايا',name:'لوحة بورتريه شخصية',desc:'رسم حسب الطلب: فحم أو ألوان أو أكريليك',size:'A4',qty:1,price:5000,image:'./public/studio/service-art-portrait.jpg',segments:['photos','gifts'],featured:true,badge:'هدية شخصية'},
+  {category:'هدايا',name:'تحويل صورة إلى أنمي ثلاثي الأبعاد',desc:'تحويل صورة طفلك إلى شخصية غامرة بالخيال لأجمل الذكريات',size:'A4',qty:1,price:5000,image:'./public/studio/service-anime-3d.jpg',segments:['photos','gifts'],badge:'3D'},
+  {category:'هدايا',name:'دمج الشخصية في عالم خيالي',desc:'تصميم لوحة مغامرة من عالم الخيال مع باركود لتشغيل فيديو',size:'A4',qty:1,price:5000,image:'./public/studio/service-fantasy-world.jpg',segments:['photos','gifts'],badge:'مغامرة'},
+  {category:'هدايا',name:'بورتريه بأسلوب قلم الرصاص',desc:'لوحة مرسومة بالفحم وأقلام الرصاص على ورق سكتش',size:'A4',qty:1,price:5000,image:'./public/studio/service-pencil-portrait.jpg',segments:['photos','gifts'],badge:'بورتريه'},
+  {category:'هدايا',name:'بورتريه بأسلوب الأقلام الملونة الخشب',desc:'رسم بورتريه بأقلام الخشب الملونة',size:'A4',qty:1,price:5000,image:'./public/studio/service-colored-portrait.jpg',segments:['photos','gifts'],badge:'بورتريه'},
+  {category:'هدايا',name:'بورتريه بأسلوب زيتي أو أكريليك',desc:'لوحة رقمية بملمس فرشاة وألوان أكريليك',size:'A4',qty:1,price:5000,image:'./public/studio/service-oil-portrait.jpg',segments:['photos','gifts'],badge:'بورتريه'},
+  {category:'أطفال',name:'لوحة بيانات مولود',desc:'صورة واسم وتاريخ ووزن وطول الطفل لتخليد ذكرى جميلة',size:'A4',qty:1,price:5000,image:'./public/studio/service-baby-board.jpg',segments:['gifts'],badge:'مواليد'},
+  {category:'تجاري',name:'بوستر إعلاني للسوشيال ميديا',desc:'تصميم مخصص للنشر على المنصات',size:'A4',qty:10,price:5000,image:'./public/studio/service-social-poster.jpg',segments:['business'],featured:true,badge:'للأعمال'},
+  {category:'تجاري',name:'مطوية ثلاثية',desc:'وجهان وستة أعمدة',size:'A4',qty:50,price:5000,image:'./public/studio/service-trifold.jpg',segments:['business','institutions'],badge:'للأعمال'},
+  {category:'تجاري',name:'دفتر وصولات',desc:'دفتر وصولات ملون عادي أو مكربن، 100 ورقة',size:'A5',qty:10,price:25000,image:'./public/studio/service-receipt.jpg',segments:['business','institutions'],badge:'للأعمال'},
+  {category:'مدرسي',name:'بروش دبوس بنز',desc:'صورة شخصية أو لوكو',size:'4 S',qty:1,price:1500,image:'./public/studio/service-badge.jpg',segments:['students','gifts','institutions'],badge:'تخصيص'},
+  {category:'عائلي',name:'بطاقة زفاف',desc:'بطاقات دعوة زفاف أو مناسبة بطباعة ملونة',size:'A6',qty:50,price:10000,image:'./public/studio/service-wedding.jpg',segments:['gifts'],badge:'مناسبات'},
+  {category:'مدرسي',name:'شهادة التخرج',desc:'صورة شخصية على بورد أو إطار مع الدرجات',size:'A4',qty:1,price:5000,image:'./public/studio/service-graduation.jpg',segments:['students','gifts'],badge:'تخرج'},
+  {category:'مدرسي',name:'شهادة درجات',desc:'كارت شهادة بتصميم خاص للمدرسة',size:'A4',qty:100,price:40000,image:'./public/studio/service-grades.jpg',segments:['students','institutions'],badge:'للمدارس'},
+  {category:'تجاري',name:'بطاقة مخبز',desc:'كارتات كبس عظم',size:'A7',qty:100,price:15000,image:'./public/studio/service-bakery-card.jpg',segments:['business'],badge:'للأعمال'},
+  {category:'هدايا',name:'طباعة أسماء',desc:'قص فينيل حراري وتثبيته بواسطة المكواة العادية',size:'A6',qty:1,price:3000,image:'./public/studio/service-name-print.jpg',segments:['gifts'],badge:'تخصيص'},
+  {category:'تجاري',name:'كرت شخصي',desc:'تصميم وطباعة حسب الطلب',size:'A7',qty:100,price:5000,image:'./public/studio/service-business-card.jpg',segments:['business'],badge:'للأعمال'},
+  {category:'تجاري',name:'لوحات مكتبية',desc:'لوحات الأسماء التعريفية',size:'A7',qty:1,price:5000,image:'./public/studio/service-office-sign.jpg',segments:['business','institutions'],badge:'مؤسسات'},
+  {category:'تجاري',name:'بطاقة التموين',desc:'طباعة بطاقة التموين عاج أو أي مستمسكات أخرى',size:'A7',qty:1,price:5000,image:'./public/studio/service-ration-card.jpg',segments:['business'],badge:'طباعة'},
+  {category:'مؤسسات',name:'درع كرستال',desc:'تصميم وطباعة دروع الكرستال',size:'A5',qty:1,price:15000,image:'./public/studio/service-crystal-shield.jpg',segments:['institutions','gifts'],badge:'مؤسسات'},
+  {category:'مؤسسات',name:'مجلة',desc:'إنتاج المحتوى والتصميم والطباعة',size:'A4',qty:40,price:'يحدد حسب العمل',image:'./public/studio/service-institution-magazine.jpg',segments:['institutions'],quoteOnly:true,badge:'عرض سعر'},
+  {category:'مدارس',name:'شهادة تقديرية',desc:'تصميم وطباعة شهادات التقدير',size:'A4',qty:1,price:500,image:'./public/studio/service-appreciation-certificate.jpg',segments:['teachers','institutions'],badge:'للمدارس'},
+  {category:'مؤسسات',name:'تصميم لوكو',desc:'تصميم لوكو خاص بمؤسستك مع هوية بصرية متكاملة',size:'A4',qty:1,price:25000,image:'./public/studio/service-logo-design.jpg',segments:['business','institutions'],featured:true,badge:'للأعمال'},
+  {category:'مدارس',name:'الرؤية والأهداف',desc:'تصميم وطباعة على بورد خشب',size:'A3',qty:1,price:10000,image:'./public/studio/service-vision-board.jpg',segments:['institutions'],badge:'للمدارس'},
+  {category:'هدايا',name:'تقويم',desc:'تقويم بصورة شخصية أو لوكو المؤسسة',size:'A3',qty:1,price:3000,image:'./public/studio/service-calendar.jpg',segments:['gifts','institutions'],badge:'تخصيص'},
+  {category:'مؤسسات',name:'سجل',desc:'سجل مخطط ومطبوع حسب الطلب',size:'A4',qty:1,price:5000,image:'./public/studio/service-register.jpg',segments:['teachers','institutions'],badge:'مؤسسات'},
+  {category:'مؤسسات',name:'فايل',desc:'فايل تسجيل للمدارس والمؤسسات حسب الطلب',size:'A3',qty:50,price:30000,image:'./public/studio/service-school-folder.jpg',segments:['institutions'],featured:true,badge:'طلبات بالجملة'},
+  {category:'مؤسسات',name:'تنظيم إداريات',desc:'مجموعة السجلات المطلوبة في عمل منظمات المجتمع المدني',size:'A4',qty:100,price:'حسب الكمية',image:'./public/studio/administration.jpg',segments:['institutions'],quoteOnly:true,badge:'عرض سعر'},
+  {category:'تجاري',name:'فينيل أسطح',desc:'تصميم وقص عبارات ولوكوهات فينيل الأسطح',size:'حسب الطلب',qty:null,price:'حسب الحجم',image:'./public/studio/business-print.jpg',segments:['business','institutions'],quoteOnly:true,badge:'حسب المقاس'}
 ];
 
 const paths = [
@@ -59,9 +59,9 @@ const packages = [
 ];
 
 const showcases = [
-  {name:'تحسين وترميم الصور',eyebrow:'Transformation',text:'خدمة مرئية مثالية لعرض التحول من الصورة القديمة إلى نسخة محسنة.',image:'./public/assets/service-restoration.jpg'},
-  {name:'ملصقات مدرسية بصور شخصية',eyebrow:'School Season',text:'منتج سريع الفهم بصريًا ومناسب للموسم الدراسي والباقات.',image:'./public/assets/service-school-stickers.jpg'},
-  {name:'تصميم لوكو',eyebrow:'Business Identity',text:'بوابة واضحة من تصميم شعار واحد إلى هوية ومطبوعات متكاملة.',image:'./public/assets/service-logo-design.jpg'}
+  {name:'تحسين وترميم الصور',eyebrow:'Transformation',text:'نرمّم الخدوش ونحسّن وضوح ملامح الصورة القديمة وألوانها.',image:'./public/studio/service-restoration.jpg'},
+  {name:'ملصقات مدرسية بصور شخصية',eyebrow:'School Season',text:'نضيف صورة الطالب واسمه إلى ملصقات دفاتره بتصميم يميّز كل مادة.',image:'./public/studio/service-school-stickers.jpg'},
+  {name:'تصميم لوكو',eyebrow:'Business Identity',text:'نصمّم شعار مشروعك وننسّق ألوانه على البطاقات والمطبوعات.',image:'./public/studio/service-logo-design.jpg'}
 ];
 
 const state = {segment:'all',query:''};
@@ -144,6 +144,7 @@ function renderServices(){
   $('#emptyState').hidden=list.length>0;
   $('#serviceGrid').innerHTML=list.map((s,i)=>serviceCard(s,i)).join('');
   bindServiceCards($('#serviceGrid'));
+  if(studioObserver) $$('#serviceGrid .reveal').forEach(el=>studioObserver.observe(el));
 }
 
 function openModal(s){
@@ -177,7 +178,50 @@ async function shareActiveService(){
 
 function showToast(message){const toast=$('#toast');toast.textContent=message;toast.classList.add('show');clearTimeout(showToast.t);showToast.t=setTimeout(()=>toast.classList.remove('show'),2200);}
 function reducedMotion(){return window.matchMedia('(prefers-reduced-motion: reduce)').matches;}
-function initReveal(){if(reducedMotion())return;const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in-view');io.unobserve(e.target);}}),{threshold:.08});$$('.reveal').forEach(el=>io.observe(el));}
+let studioObserver;
+function initReveal(){
+  if(reducedMotion() || !('IntersectionObserver' in window))return;
+  studioObserver=new IntersectionObserver(entries=>entries.forEach(e=>{
+    if(e.isIntersecting){e.target.classList.add('in-view');studioObserver.unobserve(e.target)}
+  }),{threshold:.04});
+  $$('.reveal').forEach(el=>studioObserver.observe(el));
+}
+function initStudio(){
+  const gallery=$('.studio-gallery');
+  if(!gallery)return;
+  const images=Array.from(gallery.querySelectorAll('img')), toggle=$('#studioPlay');
+  let current=0,playing=!reducedMotion(),visible=true,timer,request=0;
+  function schedule(){
+    clearTimeout(timer);
+    toggle.textContent=playing?'Ⅱ':'▶';
+    toggle.setAttribute('aria-label',playing?'إيقاف العرض':'تشغيل العرض');
+    if(playing && visible && !document.hidden)timer=setTimeout(()=>move(1),4800);
+  }
+  async function move(dir){
+    const ticket=++request;
+    clearTimeout(timer);
+    const next=(current+dir+images.length)%images.length, photo=images[next];
+    if(!photo.hasAttribute('src'))photo.src=photo.dataset.src;
+    try{await photo.decode()}catch{if(!photo.naturalWidth){schedule();return}}
+    if(ticket!==request)return;
+    images[current].classList.remove('current');
+    images[current].setAttribute('aria-hidden','true');
+    current=next;
+    photo.classList.add('current');
+    photo.removeAttribute('aria-hidden');
+    $('#studioTitle').textContent=photo.alt;
+    schedule();
+  }
+  toggle.onclick=()=>{request++;playing=!playing;schedule()};
+  $('#studioNext').onclick=()=>move(1);
+  $('#studioPrev').onclick=()=>move(-1);
+  gallery.querySelector('.studio-buttons').hidden=false;
+  document.addEventListener('visibilitychange',schedule);
+  if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>{
+    visible=entry.isIntersecting;schedule()
+  }).observe(gallery);
+  schedule();
+}
 
 function initNav(){
   const btn=$('.menu-toggle'),nav=$('#mainNav');
@@ -197,7 +241,7 @@ function initEvents(){
 
 function init(){
   renderPaths();renderBest();renderShowcase();renderPackages();renderFilters();renderServices();
-  initNav();initEvents();initReveal();
+  initNav();initEvents();initReveal();initStudio();
   $('#year').textContent=new Date().getFullYear();
   console.info(`MOUTAZ GROUP: ${services.length} services loaded`);
 }

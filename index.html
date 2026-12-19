@@ -10,7 +10,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="ar_IQ" />
   <meta property="og:url" content="https://moutaz2026.github.io/moutaz/" />
-  <meta property="og:image" content="https://moutaz2026.github.io/moutaz/public/assets/business-print.jpg" />
+  <meta property="og:image" content="https://moutaz2026.github.io/moutaz/public/studio/collection.jpg" />
   <link rel="canonical" href="https://moutaz2026.github.io/moutaz/" />
   <link rel="icon" type="image/png" href="./education/moutaz-logo.png" />
   <link rel="apple-touch-icon" href="./education/moutaz-logo.png" />
@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Readex+Pro:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" />
-  <link rel="stylesheet" href="./src/styles.css" />
+  <link rel="stylesheet" href="./src/styles.css?v=studio38" />
   <style>
     .brand-logo-img{border-radius:50%;width:54px;height:54px;object-fit:contain;display:block;flex:0 0 auto;filter:drop-shadow(0 6px 16px rgba(0,0,0,.15))}
     .hero-brand-logo{border-radius:50%;position:absolute;top:18px;right:18px;width:112px;height:112px;object-fit:contain;z-index:3;filter:drop-shadow(0 12px 28px rgba(0,0,0,.22))}
@@ -84,12 +84,24 @@
           <span><i class="fa-solid fa-message" aria-hidden="true"></i> طلب سريع برسالة جاهزة</span>
         </div>
       </div>
-      <div class="hero-visual reveal" aria-label="نماذج من خدمات MOUTAZ GROUP">
-        <img class="hero-brand-logo" src="./education/moutaz-logo.png" alt="" width="320" height="320" aria-hidden="true" />
-        <figure class="hero-main-img"><img src="./public/assets/school-stickers.jpg" alt="نموذج لملصقات مدرسية مخصصة" width="900" height="700" fetchpriority="high" /></figure>
-        <figure class="hero-mini hero-mini-a"><img src="./public/assets/service-restoration.jpg" alt="نموذج لخدمة ترميم الصور" width="420" height="320" /></figure>
-        <figure class="hero-mini hero-mini-b"><img src="./public/assets/service-business-card.jpg" alt="نموذج لكرت شخصي مطبوع" width="420" height="320" /></figure>
-        <div class="hero-stamp"><strong>38</strong><span>خدمة مدرجة<br>في القائمة الحالية</span></div>
+      <div class="hero-visual studio-gallery" role="region" aria-label="عرض نماذج الخدمات">
+        <div class="studio-photos">
+          <img src="./public/studio/collection.jpg" alt="التصميم والطباعة حسب الطلب" width="696" height="520" class="current" fetchpriority="high">
+          <img data-src="./public/studio/service-school-stickers.jpg" alt="ملصقات مدرسية بصور شخصية" width="696" height="520" aria-hidden="true">
+          <img data-src="./public/studio/service-art-portrait.jpg" alt="لوحات البورتريه" width="696" height="520" aria-hidden="true">
+          <img data-src="./public/studio/occasion.jpg" alt="دعوات المناسبات" width="696" height="520" aria-hidden="true">
+          <img data-src="./public/studio/service-trifold.jpg" alt="المطويات التجارية" width="696" height="520" aria-hidden="true">
+          <img data-src="./public/studio/service-crystal-shield.jpg" alt="دروع التكريم" width="696" height="520" aria-hidden="true">
+          <img data-src="./public/studio/service-calendar.jpg" alt="التقويم المكتبي" width="696" height="520" aria-hidden="true">
+        </div>
+        <div class="studio-bar">
+          <div><small>نماذج من ٣٨ خدمة</small><strong id="studioTitle">التصميم والطباعة حسب الطلب</strong></div>
+          <div class="studio-buttons" hidden>
+            <button type="button" id="studioPrev" aria-label="الصورة السابقة">→</button>
+            <button type="button" id="studioPlay" aria-label="إيقاف العرض">Ⅱ</button>
+            <button type="button" id="studioNext" aria-label="الصورة التالية">←</button>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -113,8 +125,8 @@
 
     <section id="showcase" class="container section-block" aria-labelledby="showcaseTitle">
       <div class="section-head reveal">
-        <div><p class="kicker">Visual Showcase</p><h2 id="showcaseTitle">النتيجة أولاً</h2></div>
-        <p>نماذج مرئية لخدمات يمكن تحويلها بسهولة إلى فيديوهات قصيرة مرتبطة بزر الطلب.</p>
+        <div><p class="kicker">Visual Showcase</p><h2 id="showcaseTitle">نماذج من خدماتنا</h2></div>
+        <p>الصور مولّدة بالذكاء الاصطناعي لتوضيح الخدمات. نراجع معك التصميم قبل الطباعة.</p>
       </div>
       <div id="showcaseGrid" class="showcase-grid"></div>
     </section>
@@ -132,7 +144,7 @@
     <section id="services" class="container section-block" aria-labelledby="servicesTitle">
       <div class="section-head reveal">
         <div><p class="kicker">All Services</p><h2 id="servicesTitle">كل الخدمات والأسعار</h2></div>
-        <p>الأسعار والمقاسات والكميات مأخوذة من قائمة الخدمات الحالية. الخدمات المتغيرة تظهر كطلب عرض سعر.</p>
+        <p>الصور توضيحية. اختر الخدمة للاطلاع على المقاس والكمية والسعر أو لطلب عرض سعر.</p>
       </div>
       <div class="service-toolbar" id="serviceToolbar">
         <label class="search-box" for="search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input id="search" type="search" autocomplete="off" placeholder="ابحث باسم الخدمة أو الوصف..." /></label>
@@ -217,6 +229,6 @@
   </div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <noscript><div class="noscript">يحتاج هذا الموقع إلى JavaScript لعرض الخدمات والتصفية.</div></noscript>
-  <script type="module" src="./src/app.js"></script>
+  <script type="module" src="./src/app.js?v=studio38"></script>
 </body>
 </html>

@@ -2,20 +2,35 @@
   {
     "id": "g1-1",
     "grade": "الأول الابتدائي",
-    "subject": "التربية الاسلامية",
-    "title": "ملزمة التربية الاسلامية",
+    "subject": "القرآن الكريم والتربية الإسلامية",
+    "title": "ملزمة القرآن الكريم والتربية الإسلامية",
     "kind": "booklet",
-    "status": "pending",
-    "cover": "./p1-islamic.webp"
+    "status": "available",
+    "cover": "./p1-islamic.webp",
+    "pdf": "./p1-islamic.pdf",
+    "reader": "./p1-islamic.pdf"
   },
   {
     "id": "g1-2",
     "grade": "الأول الابتدائي",
-    "subject": "قراءتي",
-    "title": "ملزمة قراءتي",
+    "subject": "قراءتي الجديدة",
+    "title": "ملزمة قراءتي الجديدة",
     "kind": "booklet",
-    "status": "pending",
-    "cover": "./p1-reading.webp"
+    "status": "available",
+    "cover": "./p1-reading.webp",
+    "pdf": "./p1-reading.pdf",
+    "reader": "./p1-reading.pdf"
+  },
+  {
+    "id": "g1-9",
+    "grade": "الأول الابتدائي",
+    "subject": "دليل المعلّم",
+    "title": "دليل المعلّم لقراءتي الجديدة",
+    "kind": "booklet",
+    "cover": "./p1-reading-guide.webp",
+    "status": "available",
+    "pdf": "./p1-reading-guide.pdf",
+    "reader": "./p1-reading-guide.pdf"
   },
   {
     "id": "g1-3",
@@ -29,11 +44,13 @@
   {
     "id": "g1-4",
     "grade": "الأول الابتدائي",
-    "subject": "تمرينات",
-    "title": "ملزمة تمرينات",
+    "subject": "تمرينات الرياضيات",
+    "title": "ملزمة تمرينات الرياضيات",
     "kind": "booklet",
-    "status": "pending",
-    "cover": "./p1-math-workbook.webp"
+    "status": "available",
+    "cover": "./p1-math-workbook.webp",
+    "pdf": "./p1-math-workbook.pdf",
+    "reader": "./p1-math-workbook.pdf"
   },
   {
     "id": "g1-5",
@@ -41,8 +58,10 @@
     "subject": "العلوم",
     "title": "ملزمة العلوم",
     "kind": "booklet",
-    "status": "pending",
-    "cover": "./p1-science.webp"
+    "status": "available",
+    "cover": "./p1-science.webp",
+    "pdf": "./p1-science.pdf",
+    "reader": "./p1-science.pdf"
   },
   {
     "id": "g1-6",
@@ -50,8 +69,10 @@
     "subject": "نشاط العلوم",
     "title": "ملزمة نشاط العلوم",
     "kind": "booklet",
-    "status": "pending",
-    "cover": "./p1-science-workbook.webp"
+    "status": "available",
+    "cover": "./p1-science-workbook.webp",
+    "pdf": "./p1-science-workbook.pdf",
+    "reader": "./p1-science-workbook.pdf"
   },
   {
     "id": "g1-7",

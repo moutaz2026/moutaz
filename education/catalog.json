@@ -89,8 +89,10 @@
     "subject": "التربية الاسلامية",
     "title": "ملزمة التربية الاسلامية",
     "kind": "booklet",
-    "status": "pending",
-    "cover": "./p2-islamic.webp"
+    "status": "available",
+    "cover": "./p2-islamic.webp",
+    "pdf": "./p2-islamic.pdf",
+    "reader": "./p2-islamic.pdf"
   },
   {
     "id": "g2-2",
@@ -98,8 +100,10 @@
     "subject": "قراءتي",
     "title": "ملزمة قراءتي",
     "kind": "booklet",
-    "status": "pending",
-    "cover": "./p2-reading.webp"
+    "status": "available",
+    "cover": "./p2-reading.webp",
+    "pdf": "./p2-reading.pdf",
+    "reader": "./p2-reading.pdf"
   },
   {
     "id": "g2-3",
@@ -107,8 +111,10 @@
     "subject": "الرياضيات",
     "title": "ملزمة الرياضيات",
     "kind": "booklet",
-    "status": "pending",
-    "cover": "./p2-math.webp"
+    "status": "available",
+    "cover": "./p2-math.webp",
+    "pdf": "./p2-math.pdf",
+    "reader": "./p2-math.pdf"
   },
   {
     "id": "g2-4",
@@ -116,8 +122,10 @@
     "subject": "تمرينات",
     "title": "ملزمة تمرينات",
     "kind": "booklet",
-    "status": "pending",
-    "cover": "./p2-math-workbook.webp"
+    "status": "available",
+    "cover": "./p2-math-workbook.webp",
+    "pdf": "./p2-math-workbook.pdf",
+    "reader": "./p2-math-workbook.pdf"
   },
   {
     "id": "g2-5",
@@ -125,8 +133,10 @@
     "subject": "العلوم",
     "title": "ملزمة العلوم",
     "kind": "booklet",
-    "status": "pending",
-    "cover": "./p2-science.webp"
+    "status": "available",
+    "cover": "./p2-science.webp",
+    "pdf": "./p2-science.pdf",
+    "reader": "./p2-science.pdf"
   },
   {
     "id": "g2-6",
@@ -134,8 +144,10 @@
     "subject": "نشاط العلوم",
     "title": "ملزمة نشاط العلوم",
     "kind": "booklet",
-    "status": "pending",
-    "cover": "./p2-science-workbook.webp"
+    "status": "available",
+    "cover": "./p2-science-workbook.webp",
+    "pdf": "./p2-science-workbook.pdf",
+    "reader": "./p2-science-workbook.pdf"
   },
   {
     "id": "g2-7",

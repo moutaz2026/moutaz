@@ -73,7 +73,26 @@ h1,h2,h3,.stat strong,.brand strong,.card-main strong,.btn,.sidebar h3{font-fami
 @media(prefers-reduced-motion:no-preference){@keyframes enterBook{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}.hero,.stat,#lookPanel[open]{animation:enterBook .45s ease-out}.disease-card:hover{transform:translateY(-2px)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 }
-@media print{#lookPanel,.finder,#matches{display:none!important}}</style>
+@media print{#lookPanel,.finder,#matches{display:none!important}}
+/* Illustrated recipes */
+.meal{display:grid;grid-template-columns:minmax(0,1fr) minmax(222px,37%);align-items:start;gap:12px 24px;padding:20px;border-radius:20px;border:1px solid var(--line);background:var(--surface-2);margin:14px 0 20px}
+.meal .meal-copy h2{margin:0 0 14px;line-height:1.65}
+.meal .meal-copy p{margin:8px 0;font-size:.96em;line-height:1.9}
+.meal-photo{margin:0;align-self:start;min-width:0}
+.meal-photo a{display:block;position:relative;cursor:zoom-in;border-radius:15px;overflow:hidden;box-shadow:0 6px 18px #152c291a;background:var(--surface)}
+.meal-photo img{display:block;aspect-ratio:4/3;object-fit:cover;width:100%;height:auto}
+.meal-photo svg{position:absolute;bottom:10px;left:10px;width:34px;height:34px;border-radius:50%;background:#112429ce;color:white;padding:7px;pointer-events:none}
+.meal-photo figcaption{font-size:12px;line-height:1.75;color:var(--muted);text-align:center;margin:9px 0 0}
+#mealView{width:min(94vw,650px);max-height:92dvh;border:1px solid var(--line);border-radius:20px;background:var(--surface);color:var(--text);padding:14px;box-shadow:var(--shadow)}
+#mealView::backdrop{background:#061711cf;backdrop-filter:blur(4px)}
+#mealView img{display:block;margin:auto;width:auto;max-width:100%;max-height:64dvh;border-radius:14px}
+#mealView h3{font-size:1rem;margin:0}
+#mealView .look-row{margin:0 0 14px}
+#mealView button{flex:none}#mealView p{color:var(--muted);font-size:13px;text-align:center;margin:8px 0 0}
+@media screen and (max-width:760px){.meal{display:flex;flex-direction:column;gap:6px;padding:14px}.meal-photo{width:min(100%,480px);align-self:center;order:-1}.meal .meal-copy h2{font-size:1.02em;margin:8px 0}.meal .meal-copy p{font-size:1em}}
+@media screen and (prefers-reduced-motion:no-preference){.meal-photo img{transition:transform .35s}.meal-photo a:hover img{transform:scale(1.045)}}
+@media print{.meal{grid-template-columns:1fr 30%;break-inside:avoid;gap:10px;padding:8px;margin:6px 0}.meal-photo svg,#mealView{display:none!important}.meal-photo figcaption{font-size:8pt}}
+</style>
 </head>
 <body>
 <header class="app-header"><div class="header-inner">
@@ -89,7 +108,7 @@ h1,h2,h3,.stat strong,.brand strong,.card-main strong,.btn,.sidebar h3{font-fami
 <label for="face">خط القراءة</label><select id="face"><option value="sans">نوتو العربي</option><option value="cairo">القاهرة</option><option value="naskh">النسخ</option></select>
 <div class="look-row"><span>حجم الخط</span><button class="icon-btn" id="smaller" aria-label="تصغير">−</button><output id="fontLevel"></output><button class="icon-btn" id="larger" aria-label="تكبير">+</button></div>
 <div class="look-row"><button class="btn" id="lookPrint">طباعة</button><button class="btn" style="background:var(--solid);color:white" id="lookDone">تم</button></div>
-</dialog><div id="top"></div>
+</dialog><dialog id="mealView" aria-labelledby="mealTitle"><div class="look-row"><h3 id="mealTitle"></h3><button id="mealClose" class="icon-btn" aria-label="إغلاق الصورة">×</button></div><img id="mealLarge" alt=""><p>صورة تقريبية للطبق. اتبع المكوّنات والتعديلات الواردة في نص الوصفة.</p></dialog><div id="top"></div>
 <div class="layout">
 <aside class="sidebar"><h3>محتويات الموسوعة</h3><nav><a href="#opening-note">رسالة طمأنينة وتشجيع</a><a href="#intro">المقدمة والمنهجية</a><a href="#science">الأسس العلمية للكيمياء الغذائية</a><a href="#disease-index">الفهرس الأبجدي للأمراض</a><a href="#ingredients-encyclopedia">موسوعة مختصرة للمكوّنات والأعشاب</a><a href="#adjustment-tables">جداول التعديل حسب الحالة</a><a href="#appendices">ملاحق تطبيقية موسعة</a><a href="#cooking-techniques">قاموس تقنيات الطهي العلاجية</a><a href="#ingredient-cards">بطاقات المكوّنات العلاجية غذائيًا</a><a href="#references">المراجع العلمية والإرشادات</a><a href="#conclusion">خاتمة</a></nav><h3>انتقال سريع للأمراض</h3><div class="jump-grid"><a href="#disease-01" title="الإمساك المزمن">1</a><a href="#disease-02" title="التهاب المفاصل الروماتويدي">2</a><a href="#disease-03" title="ارتفاع ضغط الدم">3</a><a href="#disease-04" title="تشحم الكبد المرتبط بالخلل الاستقلابي">4</a><a href="#disease-05" title="تصلب الشرايين وأمراض القلب التاجية">5</a><a href="#disease-06" title="التهاب القولون التقرحي">6</a><a href="#disease-07" title="جفاف الفم">7</a><a href="#disease-08" title="حصى الكلى">8</a><a href="#disease-09" title="الداء الزلاقي">9</a><a href="#disease-10" title="الارتجاع المعدي المريئي">10</a><a href="#disease-11" title="خمول الغدة الدرقية">11</a><a href="#disease-12" title="داء السكري من النوع الثاني">12</a><a href="#disease-13" title="داء النقرس">13</a><a href="#disease-14" title="داء كرون">14</a><a href="#disease-15" title="داء الانسداد الرئوي المزمن">15</a><a href="#disease-16" title="الربو">16</a><a href="#disease-17" title="السمنة">17</a><a href="#disease-18" title="شحوم الدم واضطراب الكوليسترول">18</a><a href="#disease-19" title="الصداع النصفي">19</a><a href="#disease-20" title="الصدفية">20</a><a href="#disease-21" title="عسر الهضم الوظيفي">21</a><a href="#disease-22" title="التهاب المفاصل التنكسي">22</a><a href="#disease-23" title="فقر الدم بنقص الحديد">23</a><a href="#disease-24" title="فرط نشاط الغدة الدرقية">24</a><a href="#disease-25" title="قصور القلب">25</a><a href="#disease-26" title="قرحة المعدة والاثنا عشر">26</a><a href="#disease-27" title="القولون العصبي">27</a><a href="#disease-28" title="مرض الكلى المزمن">28</a><a href="#disease-29" title="متلازمة الأيض">29</a><a href="#disease-30" title="هشاشة العظام">30</a><a href="#disease-31" title="نقص فيتامين B12">31</a><a href="#disease-32" title="نقص فيتامين D">32</a><a href="#disease-33" title="التهاب الكبد الفيروسي المزمن والكبد الدهني الكحولي">33</a><a href="#disease-34" title="مقدمات السكري">34</a><a href="#disease-35" title="تكيس المبايض">35</a><a href="#disease-36" title="ارتفاع الدهون الثلاثية">36</a><a href="#disease-37" title="انقطاع الطمث">37</a><a href="#disease-38" title="عدم تحمل اللاكتوز">38</a><a href="#disease-39" title="مرض الرتوج">39</a><a href="#disease-40" title="حصى المرارة">40</a><a href="#disease-41" title="التهاب المعدة">41</a><a href="#disease-42" title="التهاب البنكرياس المزمن">42</a><a href="#disease-43" title="الإسهال المزمن">43</a><a href="#disease-44" title="البواسير">44</a><a href="#disease-45" title="تسوس الأسنان">45</a><a href="#disease-46" title="أمراض اللثة">46</a><a href="#disease-47" title="السكتة الدماغية: التعافي والوقاية الثانوية">47</a><a href="#disease-48" title="انقطاع النفس الانسدادي أثناء النوم">48</a><a href="#disease-49" title="الأرق المزمن">49</a><a href="#disease-50" title="الاكتئاب">50</a><a href="#disease-51" title="القلق">51</a><a href="#disease-52" title="داء باركنسون">52</a><a href="#disease-53" title="الخرف ومرض ألزهايمر: الدعم الغذائي">53</a><a href="#disease-54" title="السرطان ودعم التغذية أثناء العلاج">54</a><a href="#disease-55" title="فقر الدم المرتبط بالأمراض المزمنة">55</a><a href="#disease-56" title="نقص الوزن وسوء التغذية">56</a></div></aside>
 <main class="main">
@@ -560,20 +579,20 @@ h1,h2,h3,.stat strong,.brand strong,.card-main strong,.btn,.sidebar h3{font-fami
 <p>إذا كان المرض في هجمة، أو ترافق مع حمل أو مرض كلوي أو قصور قلب أو علاج مضاد للتخثر، فالوصفة تحتاج تخصيصًا. لا تُستخدم هذه الصفحة لتعديل الدواء.</p>
 </aside>
 <h2 id="sub-14">الوصفة الشرقية الرئيسية</h2>
-<h2 id="sub-15">الوصفة: شوربة عدس أحمر بالجزر والكمون</h2>
+<div class="meal"><div class="meal-copy"><h2 id="sub-15">الوصفة: شوربة عدس أحمر بالجزر والكمون</h2>
 <p><strong>المكوّنات:</strong> عدس أحمر، جزر، كوسا، زيت زيتون، كمون، ماء وليمون اختياري.</p>
 <p><strong>طريقة التحضير:</strong> تطهى المكونات حتى تلين ثم تهرس جزئيًا وتقدم دافئة.</p>
 <p><strong>التحليل الكيميائي والغذائي:</strong> الألياف والبروتين النباتي يرفعان الشبع وقد يلينان البراز عند وجود سوائل كافية.</p>
-<p><strong>التعديل الصحي:</strong> تزاد كمية العدس تدريجيًا، وتُحذف الحمضيات إذا سببت حرقة.</p>
+<p><strong>التعديل الصحي:</strong> تزاد كمية العدس تدريجيًا، وتُحذف الحمضيات إذا سببت حرقة.</p></div><figure class="meal-photo"><a href="./public/recipes/sub-15.webp" aria-label="تكبير صورة شوربة عدس أحمر بالجزر والكمون"><img src="./public/recipes/sub-15.webp" loading="lazy" decoding="async" width="472" height="352" alt="شوربة عدس أحمر بالجزر والكمون"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v8M6 10h8m1 1 6 6"/></svg></a><figcaption>صورة توضيحية مولّدة بالذكاء الاصطناعي</figcaption></figure></div>
 <aside class="callout"><h3>للاستخدام المريح</h3>
 <p>في مرض الكلى أو تضيق الأمعاء يجب تخصيص الحصة والسائل.</p>
 </aside>
 <h2 id="sub-16">الوصفة البديلة أو العالمية</h2>
-<h2 id="sub-17">الوصفة: عصيدة الشوفان بالتمر والجوز</h2>
+<div class="meal"><div class="meal-copy"><h2 id="sub-17">الوصفة: عصيدة الشوفان بالتمر والجوز</h2>
 <p><strong>المكوّنات:</strong> شوفان، حليب أو بديل مدعم، تمر مفروم قليل، جوز، قرفة.</p>
 <p><strong>طريقة التحضير:</strong> يطهى الشوفان بالحليب ويضاف التمر والجوز بعد رفع الحرارة.</p>
 <p><strong>التحليل الكيميائي والغذائي:</strong> بيتا-غلوكان الشوفان ألياف لزجة، والجوز دهون غير مشبعة، لكن التمر سكر مركز.</p>
-<p><strong>التعديل الصحي:</strong> للسكري يحذف التمر أو يقتصر على قطعة صغيرة ويحسب ضمن الكربوهيدرات.</p>
+<p><strong>التعديل الصحي:</strong> للسكري يحذف التمر أو يقتصر على قطعة صغيرة ويحسب ضمن الكربوهيدرات.</p></div><figure class="meal-photo"><a href="./public/recipes/sub-17.webp" aria-label="تكبير صورة عصيدة الشوفان بالتمر والجوز"><img src="./public/recipes/sub-17.webp" loading="lazy" decoding="async" width="472" height="352" alt="عصيدة الشوفان بالتمر والجوز"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v8M6 10h8m1 1 6 6"/></svg></a><figcaption>صورة توضيحية مولّدة بالذكاء الاصطناعي</figcaption></figure></div>
 <aside class="callout"><h3>للاستخدام المريح</h3>
 <p>لا تُستخدم كميات كبيرة من الجوز أو التمر في CKD دون مراجعة البوتاسيوم والفوسفور.</p>
 </aside>
@@ -619,20 +638,20 @@ h1,h2,h3,.stat strong,.brand strong,.card-main strong,.btn,.sidebar h3{font-fami
 <p>إذا كان المرض في هجمة، أو ترافق مع حمل أو مرض كلوي أو قصور قلب أو علاج مضاد للتخثر، فالوصفة تحتاج تخصيصًا. لا تُستخدم هذه الصفحة لتعديل الدواء.</p>
 </aside>
 <h2 id="sub-24">الوصفة الشرقية الرئيسية</h2>
-<h2 id="sub-25">الوصفة: سمك بالفرن بالزعتر وسلطة الرمان</h2>
+<div class="meal"><div class="meal-copy"><h2 id="sub-25">الوصفة: سمك بالفرن بالزعتر وسلطة الرمان</h2>
 <p><strong>المكوّنات:</strong> سمك منخفض الزئبق، زعتر، زيت زيتون، بقدونس، خيار، رمان وليمون.</p>
 <p><strong>طريقة التحضير:</strong> يخبز السمك ويقدم مع سلطة صغيرة قليلة الملح.</p>
 <p><strong>التحليل الكيميائي والغذائي:</strong> EPA وDHA في السمك، ودهون أحادية من الزيت، وبوليفينولات من الأعشاب والرمان.</p>
-<p><strong>التعديل الصحي:</strong> يُستبدل الرمان أو الليمون إن سببا أعراضًا، ويختار سمك مناسب للحمل.</p>
+<p><strong>التعديل الصحي:</strong> يُستبدل الرمان أو الليمون إن سببا أعراضًا، ويختار سمك مناسب للحمل.</p></div><figure class="meal-photo"><a href="./public/recipes/sub-25.webp" aria-label="تكبير صورة سمك بالفرن بالزعتر وسلطة الرمان"><img src="./public/recipes/sub-25.webp" loading="lazy" decoding="async" width="472" height="352" alt="سمك بالفرن بالزعتر وسلطة الرمان"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v8M6 10h8m1 1 6 6"/></svg></a><figcaption>صورة توضيحية مولّدة بالذكاء الاصطناعي</figcaption></figure></div>
 <aside class="callout"><h3>للاستخدام المريح</h3>
 <p>المكملات المركزة من أوميغا-3 أو الأعشاب تحتاج مراجعة مع مضادات التخثر.</p>
 </aside>
 <h2 id="sub-26">الوصفة البديلة أو العالمية</h2>
-<h2 id="sub-27">الوصفة: يخنة حمص وباذنجان متوسطية</h2>
+<div class="meal"><div class="meal-copy"><h2 id="sub-27">الوصفة: يخنة حمص وباذنجان متوسطية</h2>
 <p><strong>المكوّنات:</strong> حمص، باذنجان مشوي، طماطم، كزبرة، كمون، زيت زيتون.</p>
 <p><strong>طريقة التحضير:</strong> يشوى الباذنجان ثم يطهى مع الحمص والصلصة حتى تتجانس النكهات.</p>
 <p><strong>التحليل الكيميائي والغذائي:</strong> الألياف والمغنيسيوم والبروتين النباتي ترفع كثافة الغذاء، بينما الشوي يقلل الزيت.</p>
-<p><strong>التعديل الصحي:</strong> للقولون العصبي تستخدم حصة صغيرة من حمص معلب مغسول ويختبر التحمل.</p>
+<p><strong>التعديل الصحي:</strong> للقولون العصبي تستخدم حصة صغيرة من حمص معلب مغسول ويختبر التحمل.</p></div><figure class="meal-photo"><a href="./public/recipes/sub-27.webp" aria-label="تكبير صورة يخنة حمص وباذنجان متوسطية"><img src="./public/recipes/sub-27.webp" loading="lazy" decoding="async" width="472" height="352" alt="يخنة حمص وباذنجان متوسطية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v8M6 10h8m1 1 6 6"/></svg></a><figcaption>صورة توضيحية مولّدة بالذكاء الاصطناعي</figcaption></figure></div>
 <aside class="callout"><h3>للاستخدام المريح</h3>
 <p>مرضى الكلى يراجعون البوتاسيوم والفوسفور والبروتين.</p>
 </aside>
@@ -678,20 +697,20 @@ h1,h2,h3,.stat strong,.brand strong,.card-main strong,.btn,.sidebar h3{font-fami
 <p>إذا كان المرض في هجمة، أو ترافق مع حمل أو مرض كلوي أو قصور قلب أو علاج مضاد للتخثر، فالوصفة تحتاج تخصيصًا. لا تُستخدم هذه الصفحة لتعديل الدواء.</p>
 </aside>
 <h2 id="sub-34">الوصفة الشرقية الرئيسية</h2>
-<h2 id="sub-35">الوصفة: ملوخية بدجاج ومرق منزلي</h2>
+<div class="meal"><div class="meal-copy"><h2 id="sub-35">الوصفة: ملوخية بدجاج ومرق منزلي</h2>
 <p><strong>المكوّنات:</strong> ملوخية، دجاج منزوع الجلد، ثوم وكزبرة اختياريان، زيت قليل، ليمون اختياري.</p>
 <p><strong>طريقة التحضير:</strong> يطبخ الدجاج بمرق منزلي غير مملح، ثم تضاف الملوخية والتقلية الخفيفة.</p>
 <p><strong>التحليل الكيميائي والغذائي:</strong> الخضار الورقية تضيف أليافًا وفولات ومركبات نباتية، وتخفيض المرق المكعب يقلل الصوديوم.</p>
-<p><strong>التعديل الصحي:</strong> يستخدم السماق والنعناع بدل الملح، ويقدم الأرز بحصة صغيرة.</p>
+<p><strong>التعديل الصحي:</strong> يستخدم السماق والنعناع بدل الملح، ويقدم الأرز بحصة صغيرة.</p></div><figure class="meal-photo"><a href="./public/recipes/sub-35.webp" aria-label="تكبير صورة ملوخية بدجاج ومرق منزلي"><img src="./public/recipes/sub-35.webp" loading="lazy" decoding="async" width="472" height="352" alt="ملوخية بدجاج ومرق منزلي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v8M6 10h8m1 1 6 6"/></svg></a><figcaption>صورة توضيحية مولّدة بالذكاء الاصطناعي</figcaption></figure></div>
 <aside class="callout"><h3>للاستخدام المريح</h3>
 <p>تثبت كمية الخضار لمن يتناول الوارفارين، ويضبط البوتاسيوم في CKD.</p>
 </aside>
 <h2 id="sub-36">الوصفة البديلة أو العالمية</h2>
-<h2 id="sub-37">الوصفة: سلطة فتوش مخففة الصوديوم</h2>
+<div class="meal"><div class="meal-copy"><h2 id="sub-37">الوصفة: سلطة فتوش مخففة الصوديوم</h2>
 <p><strong>المكوّنات:</strong> خس، خيار، فجل، بقدونس، خبز كامل محمص، سماق، زيت زيتون وليمون.</p>
 <p><strong>طريقة التحضير:</strong> يحمص الخبز بدل قليه وتضاف الصلصة عند التقديم.</p>
 <p><strong>التحليل الكيميائي والغذائي:</strong> الألياف والماء والبوتاسيوم والبوليفينولات تدعم نمط DASH، بينما السماق والليمون يرفعان النكهة.</p>
-<p><strong>التعديل الصحي:</strong> تحذف المخللات والجبن المالح، ويقل الليمون عند GERD.</p>
+<p><strong>التعديل الصحي:</strong> تحذف المخللات والجبن المالح، ويقل الليمون عند GERD.</p></div><figure class="meal-photo"><a href="./public/recipes/sub-37.webp" aria-label="تكبير صورة سلطة فتوش مخففة الصوديوم"><img src="./public/recipes/sub-37.webp" loading="lazy" decoding="async" width="472" height="352" alt="سلطة فتوش مخففة الصوديوم"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v8M6 10h8m1 1 6 6"/></svg></a><figcaption>صورة توضيحية مولّدة بالذكاء الاصطناعي</figcaption></figure></div>
 <aside class="callout"><h3>للاستخدام المريح</h3>
 <p>بديل الملح المحتوي على البوتاسيوم ليس مناسبًا للجميع.</p>
 </aside>
@@ -737,20 +756,20 @@ h1,h2,h3,.stat strong,.brand strong,.card-main strong,.btn,.sidebar h3{font-fami
 <p>إذا كان المرض في هجمة، أو ترافق مع حمل أو مرض كلوي أو قصور قلب أو علاج مضاد للتخثر، فالوصفة تحتاج تخصيصًا. لا تُستخدم هذه الصفحة لتعديل الدواء.</p>
 </aside>
 <h2 id="sub-44">الوصفة الشرقية الرئيسية</h2>
-<h2 id="sub-45">الوصفة: طاجن خضار وحمص دون سكر</h2>
+<div class="meal"><div class="meal-copy"><h2 id="sub-45">الوصفة: طاجن خضار وحمص دون سكر</h2>
 <p><strong>المكوّنات:</strong> حمص، كوسا، باذنجان، فلفل، جزر، طماطم، كزبرة وملعقة زيت.</p>
 <p><strong>طريقة التحضير:</strong> تخبز الخضار ثم تضاف إلى الحمص والصلصة دون سكر أو شراب.</p>
 <p><strong>التحليل الكيميائي والغذائي:</strong> ألياف وبروتين نباتي ودهون غير مشبعة، مع كثافة طاقة أقل من طاجن مقلي.</p>
-<p><strong>التعديل الصحي:</strong> تضبط حصة الحمص والزيت، وتستبدل الطماطم إن سببت ارتجاعًا.</p>
+<p><strong>التعديل الصحي:</strong> تضبط حصة الحمص والزيت، وتستبدل الطماطم إن سببت ارتجاعًا.</p></div><figure class="meal-photo"><a href="./public/recipes/sub-45.webp" aria-label="تكبير صورة طاجن خضار وحمص دون سكر"><img src="./public/recipes/sub-45.webp" loading="lazy" decoding="async" width="472" height="352" alt="طاجن خضار وحمص دون سكر"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v8M6 10h8m1 1 6 6"/></svg></a><figcaption>صورة توضيحية مولّدة بالذكاء الاصطناعي</figcaption></figure></div>
 <aside class="callout"><h3>للاستخدام المريح</h3>
 <p>الكحول والمكملات الكبدية غير الموثوقة قد تزيد الخطر.</p>
 </aside>
 <h2 id="sub-46">الوصفة البديلة أو العالمية</h2>
-<h2 id="sub-47">الوصفة: تبولة بالبرغل وخضار مشوية</h2>
+<div class="meal"><div class="meal-copy"><h2 id="sub-47">الوصفة: تبولة بالبرغل وخضار مشوية</h2>
 <p><strong>المكوّنات:</strong> برغل، بقدونس، نعناع، خيار، طماطم، خضار مشوية، زيت زيتون قليل.</p>
 <p><strong>طريقة التحضير:</strong> ينقع البرغل ويخلط بالخضار وتضاف الخضار المشوية.</p>
 <p><strong>التحليل الكيميائي والغذائي:</strong> البرغل والأعشاب يقدمان أليافًا، والحمضيات تضيف نكهة دون سكر.</p>
-<p><strong>التعديل الصحي:</strong> تستخدم حصة برغل محسوبة للسكري، وتقلل الطماطم للارتجاع.</p>
+<p><strong>التعديل الصحي:</strong> تستخدم حصة برغل محسوبة للسكري، وتقلل الطماطم للارتجاع.</p></div><figure class="meal-photo"><a href="./public/recipes/sub-47.webp" aria-label="تكبير صورة تبولة بالبرغل وخضار مشوية"><img src="./public/recipes/sub-47.webp" loading="lazy" decoding="async" width="472" height="352" alt="تبولة بالبرغل وخضار مشوية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v8M6 10h8m1 1 6 6"/></svg></a><figcaption>صورة توضيحية مولّدة بالذكاء الاصطناعي</figcaption></figure></div>
 <aside class="callout"><h3>للاستخدام المريح</h3>
 <p>فقدان الوزن السريع أو الصيام القاسي ليس هدفًا آمنًا.</p>
 </aside>
@@ -796,20 +815,20 @@ h1,h2,h3,.stat strong,.brand strong,.card-main strong,.btn,.sidebar h3{font-fami
 <p>إذا كان المرض في هجمة، أو ترافق مع حمل أو مرض كلوي أو قصور قلب أو علاج مضاد للتخثر، فالوصفة تحتاج تخصيصًا. لا تُستخدم هذه الصفحة لتعديل الدواء.</p>
 </aside>
 <h2 id="sub-54">الوصفة الشرقية الرئيسية</h2>
-<h2 id="sub-55">الوصفة: صيادية سمك مخبوزة بالبرغل</h2>
+<div class="meal"><div class="meal-copy"><h2 id="sub-55">الوصفة: صيادية سمك مخبوزة بالبرغل</h2>
 <p><strong>المكوّنات:</strong> فيليه سمك، برغل، بصل مخبوز، كمون، كزبرة، زيت زيتون، سلطة.</p>
 <p><strong>طريقة التحضير:</strong> يخبز السمك والبصل ويقدم مع البرغل بدل الأرز المقلي.</p>
 <p><strong>التحليل الكيميائي والغذائي:</strong> بروتين وEPA/DHA محتملان وألياف أقل معالجة، مع تقليل القلي.</p>
-<p><strong>التعديل الصحي:</strong> يختار سمك منخفض الزئبق ويضبط الصوديوم.</p>
+<p><strong>التعديل الصحي:</strong> يختار سمك منخفض الزئبق ويضبط الصوديوم.</p></div><figure class="meal-photo"><a href="./public/recipes/sub-55.webp" aria-label="تكبير صورة صيادية سمك مخبوزة بالبرغل"><img src="./public/recipes/sub-55.webp" loading="lazy" decoding="async" width="472" height="352" alt="صيادية سمك مخبوزة بالبرغل"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v8M6 10h8m1 1 6 6"/></svg></a><figcaption>صورة توضيحية مولّدة بالذكاء الاصطناعي</figcaption></figure></div>
 <aside class="callout"><h3>للاستخدام المريح</h3>
 <p>لا تستبدل الوصفة الستاتين أو مضاد الصفائح.</p>
 </aside>
 <h2 id="sub-56">الوصفة البديلة أو العالمية</h2>
-<h2 id="sub-57">الوصفة: حمص بالطحينة وسلطة جرجير</h2>
+<div class="meal"><div class="meal-copy"><h2 id="sub-57">الوصفة: حمص بالطحينة وسلطة جرجير</h2>
 <p><strong>المكوّنات:</strong> حمص، طحينة قليلة، جرجير، خيار، طماطم، ليمون.</p>
 <p><strong>طريقة التحضير:</strong> يخلط الحمص بالطحينة المخففة ويقدم مع السلطة.</p>
 <p><strong>التحليل الكيميائي والغذائي:</strong> ألياف وبروتين ودهون غير مشبعة، لكن الطحينة كثيفة الطاقة.</p>
-<p><strong>التعديل الصحي:</strong> تقلل الطحينة ويستبدل الخبز الأبيض بخبز كامل صغير.</p>
+<p><strong>التعديل الصحي:</strong> تقلل الطحينة ويستبدل الخبز الأبيض بخبز كامل صغير.</p></div><figure class="meal-photo"><a href="./public/recipes/sub-57.webp" aria-label="تكبير صورة حمص بالطحينة وسلطة جرجير"><img src="./public/recipes/sub-57.webp" loading="lazy" decoding="async" width="472" height="352" alt="حمص بالطحينة وسلطة جرجير"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v8M6 10h8m1 1 6 6"/></svg></a><figcaption>صورة توضيحية مولّدة بالذكاء الاصطناعي</figcaption></figure></div>
 <aside class="callout"><h3>للاستخدام المريح</h3>
 <p>مضادات التخثر والحساسية والكلية تحتاج تخصيصًا.</p>
 </aside>
@@ -855,20 +874,20 @@ h1,h2,h3,.stat strong,.brand strong,.card-main strong,.btn,.sidebar h3{font-fami
 <p>إذا كان المرض في هجمة، أو ترافق مع حمل أو مرض كلوي أو قصور قلب أو علاج مضاد للتخثر، فالوصفة تحتاج تخصيصًا. لا تُستخدم هذه الصفحة لتعديل الدواء.</p>
 </aside>
 <h2 id="sub-64">الوصفة الشرقية الرئيسية</h2>
-<h2 id="sub-65">الوصفة: شوربة دجاج وأرز وجزر</h2>
+<div class="meal"><div class="meal-copy"><h2 id="sub-65">الوصفة: شوربة دجاج وأرز وجزر</h2>
 <p><strong>المكوّنات:</strong> دجاج، أرز أبيض، جزر مطهو، كوسا مقشرة، مرق منزلي.</p>
 <p><strong>طريقة التحضير:</strong> تطهى المكونات حتى اللين وتقدم صغيرة متكررة.</p>
 <p><strong>التحليل الكيميائي والغذائي:</strong> بروتين وطاقة وقوام لين، مع تقليل البذور والقشور مؤقتًا عند عدم التحمل.</p>
-<p><strong>التعديل الصحي:</strong> في الهدأة تعاد الخضار والحبوب الكاملة تدريجيًا، وفي الغسيل أو CKD يراجع البروتين.</p>
+<p><strong>التعديل الصحي:</strong> في الهدأة تعاد الخضار والحبوب الكاملة تدريجيًا، وفي الغسيل أو CKD يراجع البروتين.</p></div><figure class="meal-photo"><a href="./public/recipes/sub-65.webp" aria-label="تكبير صورة شوربة دجاج وأرز وجزر"><img src="./public/recipes/sub-65.webp" loading="lazy" decoding="async" width="472" height="352" alt="شوربة دجاج وأرز وجزر"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v8M6 10h8m1 1 6 6"/></svg></a><figcaption>صورة توضيحية مولّدة بالذكاء الاصطناعي</figcaption></figure></div>
 <aside class="callout"><h3>للاستخدام المريح</h3>
 <p>دم أو جفاف أو حرارة يستلزم الطبيب.</p>
 </aside>
 <h2 id="sub-66">الوصفة البديلة أو العالمية</h2>
-<h2 id="sub-67">الوصفة: طاجن خضار وحبوب في الهدأة</h2>
+<div class="meal"><div class="meal-copy"><h2 id="sub-67">الوصفة: طاجن خضار وحبوب في الهدأة</h2>
 <p><strong>المكوّنات:</strong> برغل أو كينوا، كوسا، جزر، سبانخ مطهية، دجاج أو حمص حسب التحمل.</p>
 <p><strong>طريقة التحضير:</strong> تطهى الخضار وتخلط بحبوب مطهوة وبروتين.</p>
 <p><strong>التحليل الكيميائي والغذائي:</strong> يعيد التنوع والألياف بالتدريج عندما تهدأ الأعراض.</p>
-<p><strong>التعديل الصحي:</strong> يبدأ بمكوّن واحد جديد كل مرة لتحديد التحمل.</p>
+<p><strong>التعديل الصحي:</strong> يبدأ بمكوّن واحد جديد كل مرة لتحديد التحمل.</p></div><figure class="meal-photo"><a href="./public/recipes/sub-67.webp" aria-label="تكبير صورة طاجن خضار وحبوب في الهدأة"><img src="./public/recipes/sub-67.webp" loading="lazy" decoding="async" width="472" height="352" alt="طاجن خضار وحبوب في الهدأة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v8M6 10h8m1 1 6 6"/></svg></a><figcaption>صورة توضيحية مولّدة بالذكاء الاصطناعي</figcaption></figure></div>
 <aside class="callout"><h3>للاستخدام المريح</h3>
 <p>لا تطبق Low-FODMAP أو الحمية المقيدة طويلًا دون اختصاصي.</p>
 </aside>
@@ -914,20 +933,20 @@ h1,h2,h3,.stat strong,.brand strong,.card-main strong,.btn,.sidebar h3{font-fami
 <p>إذا كان المرض في هجمة، أو ترافق مع حمل أو مرض كلوي أو قصور قلب أو علاج مضاد للتخثر، فالوصفة تحتاج تخصيصًا. لا تُستخدم هذه الصفحة لتعديل الدواء.</p>
 </aside>
 <h2 id="sub-74">الوصفة الشرقية الرئيسية</h2>
-<h2 id="sub-75">الوصفة: شوربة خضار مهروسة باللبن</h2>
+<div class="meal"><div class="meal-copy"><h2 id="sub-75">الوصفة: شوربة خضار مهروسة باللبن</h2>
 <p><strong>المكوّنات:</strong> كوسا، جزر، بطاطا أو قرع، لبن مبستر، شبت.</p>
 <p><strong>طريقة التحضير:</strong> تطهى الخضار وتهرس ويضاف اللبن بعد خفض الحرارة.</p>
 <p><strong>التحليل الكيميائي والغذائي:</strong> الماء والقوام الناعم والبروتين والفيتامينات تسهّل الأكل.</p>
-<p><strong>التعديل الصحي:</strong> تستخدم مرقة غير مالحة ويخفض السكر.</p>
+<p><strong>التعديل الصحي:</strong> تستخدم مرقة غير مالحة ويخفض السكر.</p></div><figure class="meal-photo"><a href="./public/recipes/sub-75.webp" aria-label="تكبير صورة شوربة خضار مهروسة باللبن"><img src="./public/recipes/sub-75.webp" loading="lazy" decoding="async" width="472" height="352" alt="شوربة خضار مهروسة باللبن"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v8M6 10h8m1 1 6 6"/></svg></a><figcaption>صورة توضيحية مولّدة بالذكاء الاصطناعي</figcaption></figure></div>
 <aside class="callout"><h3>للاستخدام المريح</h3>
 <p>مرضى CKD أو قصور القلب يلتزمون بحد السوائل.</p>
 </aside>
 <h2 id="sub-76">الوصفة البديلة أو العالمية</h2>
-<h2 id="sub-77">الوصفة: مهلبية الشوفان بالقرفة دون سكر</h2>
+<div class="meal"><div class="meal-copy"><h2 id="sub-77">الوصفة: مهلبية الشوفان بالقرفة دون سكر</h2>
 <p><strong>المكوّنات:</strong> شوفان ناعم، حليب أو بديل مدعم، قرفة، فاكهة مهروسة قليلة.</p>
 <p><strong>طريقة التحضير:</strong> يطهى حتى يصبح لينًا ويقدم فاترًا.</p>
 <p><strong>التحليل الكيميائي والغذائي:</strong> بيتا-غلوكان وقوام رطب، مع ضبط السكر لحماية الأسنان.</p>
-<p><strong>التعديل الصحي:</strong> تستخدم فاكهة بدل السكر المضاف.</p>
+<p><strong>التعديل الصحي:</strong> تستخدم فاكهة بدل السكر المضاف.</p></div><figure class="meal-photo"><a href="./public/recipes/sub-77.webp" aria-label="تكبير صورة مهلبية الشوفان بالقرفة دون سكر"><img src="./public/recipes/sub-77.webp" loading="lazy" decoding="async" width="472" height="352" alt="مهلبية الشوفان بالقرفة دون سكر"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v8M6 10h8m1 1 6 6"/></svg></a><figcaption>صورة توضيحية مولّدة بالذكاء الاصطناعي</figcaption></figure></div>
 <aside class="callout"><h3>للاستخدام المريح</h3>
 <p>الاختناق أو صعوبة البلع تحتاج تقييم أخصائي بلع.</p>
 </aside>
@@ -973,20 +992,20 @@ h1,h2,h3,.stat strong,.brand strong,.card-main strong,.btn,.sidebar h3{font-fami
 <p>إذا كان المرض في هجمة، أو ترافق مع حمل أو مرض كلوي أو قصور قلب أو علاج مضاد للتخثر، فالوصفة تحتاج تخصيصًا. لا تُستخدم هذه الصفحة لتعديل الدواء.</p>
 </aside>
 <h2 id="sub-84">الوصفة الشرقية الرئيسية</h2>
-<h2 id="sub-85">الوصفة: يخنة كوسا بالدجاج</h2>
+<div class="meal"><div class="meal-copy"><h2 id="sub-85">الوصفة: يخنة كوسا بالدجاج</h2>
 <p><strong>المكوّنات:</strong> كوسا، دجاج، أرز أو برغل، كزبرة، ليمون اختياري.</p>
 <p><strong>طريقة التحضير:</strong> تطهى دون مرق مكعب وبزيت قليل.</p>
 <p><strong>التحليل الكيميائي والغذائي:</strong> ترطيب وطعام قليل التصنيع، مع إمكانية ضبط الملح.</p>
-<p><strong>التعديل الصحي:</strong> تحدد كمية البروتين والليمون والسوائل حسب نوع الحصاة.</p>
+<p><strong>التعديل الصحي:</strong> تحدد كمية البروتين والليمون والسوائل حسب نوع الحصاة.</p></div><figure class="meal-photo"><a href="./public/recipes/sub-85.webp" aria-label="تكبير صورة يخنة كوسا بالدجاج"><img src="./public/recipes/sub-85.webp" loading="lazy" decoding="async" width="472" height="352" alt="يخنة كوسا بالدجاج"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v8M6 10h8m1 1 6 6"/></svg></a><figcaption>صورة توضيحية مولّدة بالذكاء الاصطناعي</figcaption></figure></div>
 <aside class="callout"><h3>للاستخدام المريح</h3>
 <p>ألم مع حمى أو قلة بول حالة عاجلة.</p>
 </aside>
 <h2 id="sub-86">الوصفة البديلة أو العالمية</h2>
-<h2 id="sub-87">الوصفة: سلطة خيار ولبن مع خبز كامل</h2>
+<div class="meal"><div class="meal-copy"><h2 id="sub-87">الوصفة: سلطة خيار ولبن مع خبز كامل</h2>
 <p><strong>المكوّنات:</strong> خيار، لبن، نعناع، خبز كامل قليل، زيت زيتون.</p>
 <p><strong>طريقة التحضير:</strong> تقدم باردة دون ملح زائد.</p>
 <p><strong>التحليل الكيميائي والغذائي:</strong> سوائل وكالسيوم غذائي وبروتين، لكن اللبن قد لا يناسب بعض مرضى الكلى.</p>
-<p><strong>التعديل الصحي:</strong> يحدد الكالسيوم والأوكسالات وفق التحاليل.</p>
+<p><strong>التعديل الصحي:</strong> يحدد الكالسيوم والأوكسالات وفق التحاليل.</p></div><figure class="meal-photo"><a href="./public/recipes/sub-87.webp" aria-label="تكبير صورة سلطة خيار ولبن مع خبز كامل"><img src="./public/recipes/sub-87.webp" loading="lazy" decoding="async" width="472" height="352" alt="سلطة خيار ولبن مع خبز كامل"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v8M6 10h8m1 1 6 6"/></svg></a><figcaption>صورة توضيحية مولّدة بالذكاء الاصطناعي</figcaption></figure></div>
 <aside class="callout"><h3>للاستخدام المريح</h3>
 <p>لا تكثر من الماء قسرًا عند انسداد أو قصور قلب.</p>
 </aside>
@@ -1032,20 +1051,20 @@ h1,h2,h3,.stat strong,.brand strong,.card-main strong,.btn,.sidebar h3{font-fami
 <p>إذا كان المرض في هجمة، أو ترافق مع حمل أو مرض كلوي أو قصور قلب أو علاج مضاد للتخثر، فالوصفة تحتاج تخصيصًا. لا تُستخدم هذه الصفحة لتعديل الدواء.</p>
 </aside>
 <h2 id="sub-94">الوصفة الشرقية الرئيسية</h2>
-<h2 id="sub-95">الوصفة: محشي ورق عنب خالٍ من الغلوتين</h2>
+<div class="meal"><div class="meal-copy"><h2 id="sub-95">الوصفة: محشي ورق عنب خالٍ من الغلوتين</h2>
 <p><strong>المكوّنات:</strong> ورق عنب موثوق، أرز، لحم أو عدس، بقدونس، نعناع، ليمون.</p>
 <p><strong>طريقة التحضير:</strong> تستخدم أدوات نظيفة ومرق غير ملوث ويطهى حتى النضج.</p>
 <p><strong>التحليل الكيميائي والغذائي:</strong> الأرز خالٍ طبيعيًا من الغلوتين، والأعشاب تضيف مركبات نباتية.</p>
-<p><strong>التعديل الصحي:</strong> يستبدل الخبز الجانبي بالبطاطا أو الأرز حسب الخطة.</p>
+<p><strong>التعديل الصحي:</strong> يستبدل الخبز الجانبي بالبطاطا أو الأرز حسب الخطة.</p></div><figure class="meal-photo"><a href="./public/recipes/sub-95.webp" aria-label="تكبير صورة محشي ورق عنب خالٍ من الغلوتين"><img src="./public/recipes/sub-95.webp" loading="lazy" decoding="async" width="472" height="352" alt="محشي ورق عنب خالٍ من الغلوتين"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v8M6 10h8m1 1 6 6"/></svg></a><figcaption>صورة توضيحية مولّدة بالذكاء الاصطناعي</figcaption></figure></div>
 <aside class="callout"><h3>للاستخدام المريح</h3>
 <p>التلوث من المصفاة أو لوح التقطيع قد يكفي لإيذاء المصاب.</p>
 </aside>
 <h2 id="sub-96">الوصفة البديلة أو العالمية</h2>
-<h2 id="sub-97">الوصفة: كبة بالكينوا بدل البرغل</h2>
+<div class="meal"><div class="meal-copy"><h2 id="sub-97">الوصفة: كبة بالكينوا بدل البرغل</h2>
 <p><strong>المكوّنات:</strong> كينوا مغسولة، لحم قليل الدهن أو عدس، بصل أخضر، بهارات.</p>
 <p><strong>طريقة التحضير:</strong> تطهى الكينوا وتشكل وتخبز بدل القلي.</p>
 <p><strong>التحليل الكيميائي والغذائي:</strong> الكينوا تضيف بروتينًا وأليافًا ولا تحتوي غلوتينًا طبيعيًا.</p>
-<p><strong>التعديل الصحي:</strong> تتحقق الشهادة الخالية من الغلوتين عند الحساسية الشديدة.</p>
+<p><strong>التعديل الصحي:</strong> تتحقق الشهادة الخالية من الغلوتين عند الحساسية الشديدة.</p></div><figure class="meal-photo"><a href="./public/recipes/sub-97.webp" aria-label="تكبير صورة كبة بالكينوا بدل البرغل"><img src="./public/recipes/sub-97.webp" loading="lazy" decoding="async" width="472" height="352" alt="كبة بالكينوا بدل البرغل"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v8M6 10h8m1 1 6 6"/></svg></a><figcaption>صورة توضيحية مولّدة بالذكاء الاصطناعي</figcaption></figure></div>
 <aside class="callout"><h3>للاستخدام المريح</h3>
 <p>الكينوا قد تحمل تلوثًا في التعبئة.</p>
 </aside>
@@ -1091,20 +1110,20 @@ h1,h2,h3,.stat strong,.brand strong,.card-main strong,.btn,.sidebar h3{font-fami
 <p>إذا كان المرض في هجمة، أو ترافق مع حمل أو مرض كلوي أو قصور قلب أو علاج مضاد للتخثر، فالوصفة تحتاج تخصيصًا. لا تُستخدم هذه الصفحة لتعديل الدواء.</p>
 </aside>
 <h2 id="sub-104">الوصفة الشرقية الرئيسية</h2>
-<h2 id="sub-105">الوصفة: شوربة كوسا وشوفان غير حارة</h2>
+<div class="meal"><div class="meal-copy"><h2 id="sub-105">الوصفة: شوربة كوسا وشوفان غير حارة</h2>
 <p><strong>المكوّنات:</strong> كوسا، شوفان، شبت، لبن قليل الدسم اختياري.</p>
 <p><strong>طريقة التحضير:</strong> تطهى حتى اللين وتقدم فاترة.</p>
 <p><strong>التحليل الكيميائي والغذائي:</strong> بيتا-غلوكان وقوام رطب مع دهون قليلة.</p>
-<p><strong>التعديل الصحي:</strong> تحذف الطماطم والليمون والنعناع إن سببت أعراضًا.</p>
+<p><strong>التعديل الصحي:</strong> تحذف الطماطم والليمون والنعناع إن سببت أعراضًا.</p></div><figure class="meal-photo"><a href="./public/recipes/sub-105.webp" aria-label="تكبير صورة شوربة كوسا وشوفان غير حارة"><img src="./public/recipes/sub-105.webp" loading="lazy" decoding="async" width="472" height="352" alt="شوربة كوسا وشوفان غير حارة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v8M6 10h8m1 1 6 6"/></svg></a><figcaption>صورة توضيحية مولّدة بالذكاء الاصطناعي</figcaption></figure></div>
 <aside class="callout"><h3>للاستخدام المريح</h3>
 <p>صعوبة البلع أو نزف أو نقص وزن يستلزم تقييمًا.</p>
 </aside>
 <h2 id="sub-106">الوصفة البديلة أو العالمية</h2>
-<h2 id="sub-107">الوصفة: أرز بالدجاج والخضار المطهوة</h2>
+<div class="meal"><div class="meal-copy"><h2 id="sub-107">الوصفة: أرز بالدجاج والخضار المطهوة</h2>
 <p><strong>المكوّنات:</strong> أرز، دجاج منزوع الجلد، جزر وكوسا، أعشاب غير حارة.</p>
 <p><strong>طريقة التحضير:</strong> تطهى الخضار جيدًا ويقدم طبق صغير مبكرًا قبل النوم.</p>
 <p><strong>التحليل الكيميائي والغذائي:</strong> قوام سهل ودهون أقل من المقالي.</p>
-<p><strong>التعديل الصحي:</strong> تحدد الحصة ويترك وقت كافٍ قبل الاستلقاء.</p>
+<p><strong>التعديل الصحي:</strong> تحدد الحصة ويترك وقت كافٍ قبل الاستلقاء.</p></div><figure class="meal-photo"><a href="./public/recipes/sub-107.webp" aria-label="تكبير صورة أرز بالدجاج والخضار المطهوة"><img src="./public/recipes/sub-107.webp" loading="lazy" decoding="async" width="472" height="352" alt="أرز بالدجاج والخضار المطهوة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v8M6 10h8m1 1 6 6"/></svg></a><figcaption>صورة توضيحية مولّدة بالذكاء الاصطناعي</figcaption></figure></div>
 <aside class="callout"><h3>للاستخدام المريح</h3>
 <p>لا توقف مثبط الحمض دون الطبيب.</p>
 </aside>
@@ -1150,20 +1169,20 @@ h1,h2,h3,.stat strong,.brand strong,.card-main strong,.btn,.sidebar h3{font-fami
 <p>إذا كان المرض في هجمة، أو ترافق مع حمل أو مرض كلوي أو قصور قلب أو علاج مضاد للتخثر، فالوصفة تحتاج تخصيصًا. لا تُستخدم هذه الصفحة لتعديل الدواء.</p>
 </aside>
 <h2 id="sub-114">الوصفة الشرقية الرئيسية</h2>
-<h2 id="sub-115">الوصفة: سمك مشوي مع برغل وخضار</h2>
+<div class="meal"><div class="meal-copy"><h2 id="sub-115">الوصفة: سمك مشوي مع برغل وخضار</h2>
 <p><strong>المكوّنات:</strong> سمك، برغل، كوسا وفلفل، زيت زيتون، ليمون اختياري.</p>
 <p><strong>طريقة التحضير:</strong> يخبز السمك ويقدم مع حبوب وخضار.</p>
 <p><strong>التحليل الكيميائي والغذائي:</strong> بروتين وB12 وسيلينيوم محتملان وألياف.</p>
-<p><strong>التعديل الصحي:</strong> يبقى الدواء منفصلًا عن الوجبة بحسب التعليمات.</p>
+<p><strong>التعديل الصحي:</strong> يبقى الدواء منفصلًا عن الوجبة بحسب التعليمات.</p></div><figure class="meal-photo"><a href="./public/recipes/sub-115.webp" aria-label="تكبير صورة سمك مشوي مع برغل وخضار"><img src="./public/recipes/sub-115.webp" loading="lazy" decoding="async" width="472" height="352" alt="سمك مشوي مع برغل وخضار"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v8M6 10h8m1 1 6 6"/></svg></a><figcaption>صورة توضيحية مولّدة بالذكاء الاصطناعي</figcaption></figure></div>
 <aside class="callout"><h3>للاستخدام المريح</h3>
 <p>لا تستخدم مكملات اليود أو الأعشاب البحرية عشوائيًا.</p>
 </aside>
 <h2 id="sub-116">الوصفة البديلة أو العالمية</h2>
-<h2 id="sub-117">الوصفة: شكشوكة خفيفة</h2>
+<div class="meal"><div class="meal-copy"><h2 id="sub-117">الوصفة: شكشوكة خفيفة</h2>
 <p><strong>المكوّنات:</strong> بيض، طماطم، فلفل حلو، بقدونس، زيت قليل.</p>
 <p><strong>طريقة التحضير:</strong> تطهى الخضار ثم يضاف البيض حتى تمام النضج.</p>
 <p><strong>التحليل الكيميائي والغذائي:</strong> بروتين وكولين وB12، مع ليكوبين من الطماطم.</p>
-<p><strong>التعديل الصحي:</strong> تقلل الطماطم عند GERD ويضبط الزيت.</p>
+<p><strong>التعديل الصحي:</strong> تقلل الطماطم عند GERD ويضبط الزيت.</p></div><figure class="meal-photo"><a href="./public/recipes/sub-117.webp" aria-label="تكبير صورة شكشوكة خفيفة"><img src="./public/recipes/sub-117.webp" loading="lazy" decoding="async" width="472" height="352" alt="شكشوكة خفيفة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v8M6 10h8m1 1 6 6"/></svg></a><figcaption>صورة توضيحية مولّدة بالذكاء الاصطناعي</figcaption></figure></div>
 <aside class="callout"><h3>للاستخدام المريح</h3>
 <p>البيوتين والمكملات قد تؤثر في اختبارات الدرق.</p>
 </aside>
@@ -1209,20 +1228,20 @@ h1,h2,h3,.stat strong,.brand strong,.card-main strong,.btn,.sidebar h3{font-fami
 <p>إذا كان المرض في هجمة، أو ترافق مع حمل أو مرض كلوي أو قصور قلب أو علاج مضاد للتخثر، فالوصفة تحتاج تخصيصًا. لا تُستخدم هذه الصفحة لتعديل الدواء.</p>
 </aside>
 <h2 id="sub-124">الوصفة الشرقية الرئيسية</h2>
-<h2 id="sub-125">الوصفة: مقلوبة القرنبيط والحمص بنصف الأرز</h2>
+<div class="meal"><div class="meal-copy"><h2 id="sub-125">الوصفة: مقلوبة القرنبيط والحمص بنصف الأرز</h2>
 <p><strong>المكوّنات:</strong> قرنبيط مشوي، حمص، أرز بكمية محدودة، باذنجان مشوي، دجاج اختياري.</p>
 <p><strong>طريقة التحضير:</strong> تخبز الخضار ويبنى الطبق بطبقات دون قلي.</p>
 <p><strong>التحليل الكيميائي والغذائي:</strong> الخضار والألياف تقلل كثافة الطاقة، لكن الأرز والحمص كربوهيدرات يجب حسابها.</p>
-<p><strong>التعديل الصحي:</strong> توزع الحصة مع سلطة وبروتين وتراقب قراءة ما بعد الوجبة.</p>
+<p><strong>التعديل الصحي:</strong> توزع الحصة مع سلطة وبروتين وتراقب قراءة ما بعد الوجبة.</p></div><figure class="meal-photo"><a href="./public/recipes/sub-125.webp" aria-label="تكبير صورة مقلوبة القرنبيط والحمص بنصف الأرز"><img src="./public/recipes/sub-125.webp" loading="lazy" decoding="async" width="472" height="352" alt="مقلوبة القرنبيط والحمص بنصف الأرز"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v8M6 10h8m1 1 6 6"/></svg></a><figcaption>صورة توضيحية مولّدة بالذكاء الاصطناعي</figcaption></figure></div>
 <aside class="callout"><h3>للاستخدام المريح</h3>
 <p>خطر نقص السكر مع بعض الأدوية عند تقليل الطعام فجأة.</p>
 </aside>
 <h2 id="sub-126">الوصفة البديلة أو العالمية</h2>
-<h2 id="sub-127">الوصفة: كفتة سمك مع تبولة</h2>
+<div class="meal"><div class="meal-copy"><h2 id="sub-127">الوصفة: كفتة سمك مع تبولة</h2>
 <p><strong>المكوّنات:</strong> سمك، بقدونس، برغل قليل، خيار وطماطم، زيت زيتون.</p>
 <p><strong>طريقة التحضير:</strong> تشكل الكفتة وتخبز وتقدم مع تبولة.</p>
 <p><strong>التحليل الكيميائي والغذائي:</strong> بروتين وألياف ودهون غير مشبعة، مع كربوهيدرات قابلة للقياس.</p>
-<p><strong>التعديل الصحي:</strong> تقلل البرغل للـlow-carb دون إلغاء الخضار.</p>
+<p><strong>التعديل الصحي:</strong> تقلل البرغل للـlow-carb دون إلغاء الخضار.</p></div><figure class="meal-photo"><a href="./public/recipes/sub-127.webp" aria-label="تكبير صورة كفتة سمك مع تبولة"><img src="./public/recipes/sub-127.webp" loading="lazy" decoding="async" width="472" height="352" alt="كفتة سمك مع تبولة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v8M6 10h8m1 1 6 6"/></svg></a><figcaption>صورة توضيحية مولّدة بالذكاء الاصطناعي</figcaption></figure></div>
 <aside class="callout"><h3>للاستخدام المريح</h3>
 <p>لا تعدل جرعات الإنسولين ذاتيًا.</p>
 </aside>
@@ -1268,20 +1287,20 @@ h1,h2,h3,.stat strong,.brand strong,.card-main strong,.btn,.sidebar h3{font-fami
 <p>إذا كان المرض في هجمة، أو ترافق مع حمل أو مرض كلوي أو قصور قلب أو علاج مضاد للتخثر، فالوصفة تحتاج تخصيصًا. لا تُستخدم هذه الصفحة لتعديل الدواء.</p>
 </aside>
 <h2 id="sub-134">الوصفة الشرقية الرئيسية</h2>
-<h2 id="sub-135">الوصفة: مجدرة خضراء بحصة معتدلة</h2>
+<div class="meal"><div class="meal-copy"><h2 id="sub-135">الوصفة: مجدرة خضراء بحصة معتدلة</h2>
 <p><strong>المكوّنات:</strong> عدس، برغل، بصل مخبوز، بقدونس، سلطة ولبن قليل الدسم.</p>
 <p><strong>طريقة التحضير:</strong> يطهى العدس والبرغل وتقدم حصة صغيرة مع خضار.</p>
 <p><strong>التحليل الكيميائي والغذائي:</strong> ألياف وبروتين نباتي دون كحول أو سكر سائل.</p>
-<p><strong>التعديل الصحي:</strong> تستخدم حصة معتدلة وتراقب الاستجابة والحمض.</p>
+<p><strong>التعديل الصحي:</strong> تستخدم حصة معتدلة وتراقب الاستجابة والحمض.</p></div><figure class="meal-photo"><a href="./public/recipes/sub-135.webp" aria-label="تكبير صورة مجدرة خضراء بحصة معتدلة"><img src="./public/recipes/sub-135.webp" loading="lazy" decoding="async" width="472" height="352" alt="مجدرة خضراء بحصة معتدلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v8M6 10h8m1 1 6 6"/></svg></a><figcaption>صورة توضيحية مولّدة بالذكاء الاصطناعي</figcaption></figure></div>
 <aside class="callout"><h3>للاستخدام المريح</h3>
 <p>لا توقف خافض اليورات، وتراعى CKD.</p>
 </aside>
 <h2 id="sub-136">الوصفة البديلة أو العالمية</h2>
-<h2 id="sub-137">الوصفة: يخنة كوسا مع دجاج قليل</h2>
+<div class="meal"><div class="meal-copy"><h2 id="sub-137">الوصفة: يخنة كوسا مع دجاج قليل</h2>
 <p><strong>المكوّنات:</strong> كوسا، دجاج منزوع الجلد، طماطم، كزبرة، أرز قليل.</p>
 <p><strong>طريقة التحضير:</strong> تطبخ دون مرق مركز أو أحشاء.</p>
 <p><strong>التحليل الكيميائي والغذائي:</strong> بروتين معتدل وخضار وماء أقل صوديومًا.</p>
-<p><strong>التعديل الصحي:</strong> تقلل الطماطم عند GERD وتضبط الحصة.</p>
+<p><strong>التعديل الصحي:</strong> تقلل الطماطم عند GERD وتضبط الحصة.</p></div><figure class="meal-photo"><a href="./public/recipes/sub-137.webp" aria-label="تكبير صورة يخنة كوسا مع دجاج قليل"><img src="./public/recipes/sub-137.webp" loading="lazy" decoding="async" width="472" height="352" alt="يخنة كوسا مع دجاج قليل"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v8M6 10h8m1 1 6 6"/></svg></a><figcaption>صورة توضيحية مولّدة بالذكاء الاصطناعي</figcaption></figure></div>
 <aside class="callout"><h3>للاستخدام المريح</h3>
 <p>المفصل الأحمر الساخن مع حمى يحتاج تقييمًا.</p>
 </aside>
@@ -1327,20 +1346,20 @@ h1,h2,h3,.stat strong,.brand strong,.card-main strong,.btn,.sidebar h3{font-fami
 <p>إذا كان المرض في هجمة، أو ترافق مع حمل أو مرض كلوي أو قصور قلب أو علاج مضاد للتخثر، فالوصفة تحتاج تخصيصًا. لا تُستخدم هذه الصفحة لتعديل الدواء.</p>
 </aside>
 <h2 id="sub-144">الوصفة الشرقية الرئيسية</h2>
-<h2 id="sub-145">الوصفة: أرز بالدجاج والكوسا أثناء الهجمة</h2>
+<div class="meal"><div class="meal-copy"><h2 id="sub-145">الوصفة: أرز بالدجاج والكوسا أثناء الهجمة</h2>
 <p><strong>المكوّنات:</strong> أرز أبيض، دجاج، كوسا مقشرة، جزر مطهو، زيت قليل.</p>
 <p><strong>طريقة التحضير:</strong> تطهى المكونات حتى اللين وتقدم وجبات صغيرة.</p>
 <p><strong>التحليل الكيميائي والغذائي:</strong> قوام منخفض الخشونة وبروتين وطاقة.</p>
-<p><strong>التعديل الصحي:</strong> في الهدأة تعاد الحبوب الكاملة تدريجيًا.</p>
+<p><strong>التعديل الصحي:</strong> في الهدأة تعاد الحبوب الكاملة تدريجيًا.</p></div><figure class="meal-photo"><a href="./public/recipes/sub-145.webp" aria-label="تكبير صورة أرز بالدجاج والكوسا أثناء الهجمة"><img src="./public/recipes/sub-145.webp" loading="lazy" decoding="async" width="472" height="352" alt="أرز بالدجاج والكوسا أثناء الهجمة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v8M6 10h8m1 1 6 6"/></svg></a><figcaption>صورة توضيحية مولّدة بالذكاء الاصطناعي</figcaption></figure></div>
 <aside class="callout"><h3>للاستخدام المريح</h3>
 <p>التضيق أو القيء يستلزم خطة اختصاصي.</p>
 </aside>
 <h2 id="sub-146">الوصفة البديلة أو العالمية</h2>
-<h2 id="sub-147">الوصفة: وعاء متوسطي في الهدأة</h2>
+<div class="meal"><div class="meal-copy"><h2 id="sub-147">الوصفة: وعاء متوسطي في الهدأة</h2>
 <p><strong>المكوّنات:</strong> كينوا أو برغل، سمك أو دجاج، خضار مطهوة، زيت زيتون.</p>
 <p><strong>طريقة التحضير:</strong> تضاف المكونات تدريجيًا ويُسجل التحمل.</p>
 <p><strong>التحليل الكيميائي والغذائي:</strong> يعيد الألياف والدهون غير المشبعة عند الاستقرار.</p>
-<p><strong>التعديل الصحي:</strong> يُختبر مكوّن واحد جديد كل مرة.</p>
+<p><strong>التعديل الصحي:</strong> يُختبر مكوّن واحد جديد كل مرة.</p></div><figure class="meal-photo"><a href="./public/recipes/sub-147.webp" aria-label="تكبير صورة وعاء متوسطي في الهدأة"><img src="./public/recipes/sub-147.webp" loading="lazy" decoding="async" width="472" height="352" alt="وعاء متوسطي في الهدأة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v8M6 10h8m1 1 6 6"/></svg></a><figcaption>صورة توضيحية مولّدة بالذكاء الاصطناعي</figcaption></figure></div>
 <aside class="callout"><h3>للاستخدام المريح</h3>
 <p>الدم والجفاف وفقدان الوزن يحتاج علاجًا.</p>
 </aside>
@@ -1386,20 +1405,20 @@ h1,h2,h3,.stat strong,.brand strong,.card-main strong,.btn,.sidebar h3{font-fami
 <p>إذا كان المرض في هجمة، أو ترافق مع حمل أو مرض كلوي أو قصور قلب أو علاج مضاد للتخثر، فالوصفة تحتاج تخصيصًا. لا تُستخدم هذه الصفحة لتعديل الدواء.</p>
 </aside>
 <h2 id="sub-154">الوصفة الشرقية الرئيسية</h2>
-<h2 id="sub-155">الوصفة: شوربة دجاج وخضار مع طحينة مخففة</h2>
+<div class="meal"><div class="meal-copy"><h2 id="sub-155">الوصفة: شوربة دجاج وخضار مع طحينة مخففة</h2>
 <p><strong>المكوّنات:</strong> دجاج، كوسا، جزر، أرز قليل، طحينة صغيرة، بقدونس.</p>
 <p><strong>طريقة التحضير:</strong> تطهى حتى اللين وتقدم في وعاء صغير.</p>
 <p><strong>التحليل الكيميائي والغذائي:</strong> بروتين وطاقة وقوام مريح.</p>
-<p><strong>التعديل الصحي:</strong> تزاد الكثافة الغذائية عند فقدان الوزن دون زيادة الحجم.</p>
+<p><strong>التعديل الصحي:</strong> تزاد الكثافة الغذائية عند فقدان الوزن دون زيادة الحجم.</p></div><figure class="meal-photo"><a href="./public/recipes/sub-155.webp" aria-label="تكبير صورة شوربة دجاج وخضار مع طحينة مخففة"><img src="./public/recipes/sub-155.webp" loading="lazy" decoding="async" width="472" height="352" alt="شوربة دجاج وخضار مع طحينة مخففة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v8M6 10h8m1 1 6 6"/></svg></a><figcaption>صورة توضيحية مولّدة بالذكاء الاصطناعي</figcaption></figure></div>
 <aside class="callout"><h3>للاستخدام المريح</h3>
 <p>السوائل والصوديوم بحسب القلب والكلى.</p>
 </aside>
 <h2 id="sub-156">الوصفة البديلة أو العالمية</h2>
-<h2 id="sub-157">الوصفة: بيض بالسبانخ والخبز الكامل</h2>
+<div class="meal"><div class="meal-copy"><h2 id="sub-157">الوصفة: بيض بالسبانخ والخبز الكامل</h2>
 <p><strong>المكوّنات:</strong> بيض، سبانخ مطهية، خبز كامل صغير، زيت زيتون.</p>
 <p><strong>طريقة التحضير:</strong> تطهى السبانخ ثم يضاف البيض حتى ينضج.</p>
 <p><strong>التحليل الكيميائي والغذائي:</strong> بروتين وحديد وفولات، مع ألياف معتدلة.</p>
-<p><strong>التعديل الصحي:</strong> تضبط الدهون عند السمنة.</p>
+<p><strong>التعديل الصحي:</strong> تضبط الدهون عند السمنة.</p></div><figure class="meal-photo"><a href="./public/recipes/sub-157.webp" aria-label="تكبير صورة بيض بالسبانخ والخبز الكامل"><img src="./public/recipes/sub-157.webp" loading="lazy" decoding="async" width="472" height="352" alt="بيض بالسبانخ والخبز الكامل"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v8M6 10h8m1 1 6 6"/></svg></a><figcaption>صورة توضيحية مولّدة بالذكاء الاصطناعي</figcaption></figure></div>
 <aside class="callout"><h3>للاستخدام المريح</h3>
 <p>ضيق النفس الشديد أو زرقة حالة إسعافية.</p>
 </aside>
@@ -1445,20 +1464,20 @@ h1,h2,h3,.stat strong,.brand strong,.card-main strong,.btn,.sidebar h3{font-fami
 <p>إذا كان المرض في هجمة، أو ترافق مع حمل أو مرض كلوي أو قصور قلب أو علاج مضاد للتخثر، فالوصفة تحتاج تخصيصًا. لا تُستخدم هذه الصفحة لتعديل الدواء.</p>
 </aside>
 <h2 id="sub-164">الوصفة الشرقية الرئيسية</h2>
-<h2 id="sub-165">الوصفة: سمك وخضار متوسطية</h2>
+<div class="meal"><div class="meal-copy"><h2 id="sub-165">الوصفة: سمك وخضار متوسطية</h2>
 <p><strong>المكوّنات:</strong> سمك، كوسا، فلفل، بقدونس، زيت زيتون قليل.</p>
 <p><strong>طريقة التحضير:</strong> يخبز السمك والخضار.</p>
 <p><strong>التحليل الكيميائي والغذائي:</strong> بروتين ودهون غير مشبعة ومركبات نباتية.</p>
-<p><strong>التعديل الصحي:</strong> تستبعد المكونات التي ثبتت حساسية الفرد لها.</p>
+<p><strong>التعديل الصحي:</strong> تستبعد المكونات التي ثبتت حساسية الفرد لها.</p></div><figure class="meal-photo"><a href="./public/recipes/sub-165.webp" aria-label="تكبير صورة سمك وخضار متوسطية"><img src="./public/recipes/sub-165.webp" loading="lazy" decoding="async" width="472" height="352" alt="سمك وخضار متوسطية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v8M6 10h8m1 1 6 6"/></svg></a><figcaption>صورة توضيحية مولّدة بالذكاء الاصطناعي</figcaption></figure></div>
 <aside class="callout"><h3>للاستخدام المريح</h3>
 <p>ضيق النفس الحاد يستدعي خطة الإسعاف.</p>
 </aside>
 <h2 id="sub-166">الوصفة البديلة أو العالمية</h2>
-<h2 id="sub-167">الوصفة: شوربة عدس دون مهيجات</h2>
+<div class="meal"><div class="meal-copy"><h2 id="sub-167">الوصفة: شوربة عدس دون مهيجات</h2>
 <p><strong>المكوّنات:</strong> عدس، جزر، كوسا، كمون، ماء.</p>
 <p><strong>طريقة التحضير:</strong> تطهى وتهرس جزئيًا.</p>
 <p><strong>التحليل الكيميائي والغذائي:</strong> ألياف وبروتين وفولات.</p>
-<p><strong>التعديل الصحي:</strong> تقلل البقول إن سببت انتفاخًا يضخم صعوبة التنفس.</p>
+<p><strong>التعديل الصحي:</strong> تقلل البقول إن سببت انتفاخًا يضخم صعوبة التنفس.</p></div><figure class="meal-photo"><a href="./public/recipes/sub-167.webp" aria-label="تكبير صورة شوربة عدس دون مهيجات"><img src="./public/recipes/sub-167.webp" loading="lazy" decoding="async" width="472" height="352" alt="شوربة عدس دون مهيجات"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v8M6 10h8m1 1 6 6"/></svg></a><figcaption>صورة توضيحية مولّدة بالذكاء الاصطناعي</figcaption></figure></div>
 <aside class="callout"><h3>للاستخدام المريح</h3>
 <p>الحساسية من البقول أو التوابل تعني المنع.</p>
 </aside>
@@ -1504,20 +1523,20 @@ h1,h2,h3,.stat strong,.brand strong,.card-main strong,.btn,.sidebar h3{font-fami
 <p>إذا كان المرض في هجمة، أو ترافق مع حمل أو مرض كلوي أو قصور قلب أو علاج مضاد للتخثر، فالوصفة تحتاج تخصيصًا. لا تُستخدم هذه الصفحة لتعديل الدواء.</p>
 </aside>
 <h2 id="sub-174">الوصفة الشرقية الرئيسية</h2>
-<h2 id="sub-175">الوصفة: فتة باذنجان مشوي باللبن</h2>
+<div class="meal"><div class="meal-copy"><h2 id="sub-175">الوصفة: فتة باذنجان مشوي باللبن</h2>
 <p><strong>المكوّنات:</strong> باذنجان مشوي، حمص، لبن، طحينة قليلة، خبز كامل محمص، بقدونس.</p>
 <p><strong>طريقة التحضير:</strong> يشوى الباذنجان ويستخدم خبز قليل والصلصة مخففة.</p>
 <p><strong>التحليل الكيميائي والغذائي:</strong> تقليل القلي يخفض الطاقة، والحمص واللبن يضيفان بروتينًا وأليافًا.</p>
-<p><strong>التعديل الصحي:</strong> توزن الحصة ويضاف خضار أكثر.</p>
+<p><strong>التعديل الصحي:</strong> توزن الحصة ويضاف خضار أكثر.</p></div><figure class="meal-photo"><a href="./public/recipes/sub-175.webp" aria-label="تكبير صورة فتة باذنجان مشوي باللبن"><img src="./public/recipes/sub-175.webp" loading="lazy" decoding="async" width="472" height="352" alt="فتة باذنجان مشوي باللبن"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v8M6 10h8m1 1 6 6"/></svg></a><figcaption>صورة توضيحية مولّدة بالذكاء الاصطناعي</figcaption></figure></div>
 <aside class="callout"><h3>للاستخدام المريح</h3>
 <p>لا تستخدم وصفات قاسية مع الحمل أو اضطرابات الأكل.</p>
 </aside>
 <h2 id="sub-176">الوصفة البديلة أو العالمية</h2>
-<h2 id="sub-177">الوصفة: مقلوبة خضار مصغرة</h2>
+<div class="meal"><div class="meal-copy"><h2 id="sub-177">الوصفة: مقلوبة خضار مصغرة</h2>
 <p><strong>المكوّنات:</strong> قرنبيط، كوسا، باذنجان مشوي، أرز قليل، دجاج أو حمص.</p>
 <p><strong>طريقة التحضير:</strong> تبنى في قالب صغير وتخبز.</p>
 <p><strong>التحليل الكيميائي والغذائي:</strong> الخضار تزيد الحجم مقابل الطاقة، والحصة تحدد الكربوهيدرات.</p>
-<p><strong>التعديل الصحي:</strong> تقدم حصة فردية لا قدرًا مفتوحًا.</p>
+<p><strong>التعديل الصحي:</strong> تقدم حصة فردية لا قدرًا مفتوحًا.</p></div><figure class="meal-photo"><a href="./public/recipes/sub-177.webp" aria-label="تكبير صورة مقلوبة خضار مصغرة"><img src="./public/recipes/sub-177.webp" loading="lazy" decoding="async" width="472" height="352" alt="مقلوبة خضار مصغرة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v8M6 10h8m1 1 6 6"/></svg></a><figcaption>صورة توضيحية مولّدة بالذكاء الاصطناعي</figcaption></figure></div>
 <aside class="callout"><h3>للاستخدام المريح</h3>
 <p>الهدف علاج مستمر بإشراف لا فقدان سريع.</p>
 </aside>
@@ -1563,20 +1582,20 @@ h1,h2,h3,.stat strong,.brand strong,.card-main strong,.btn,.sidebar h3{font-fami
 <p>إذا كان المرض في هجمة، أو ترافق مع حمل أو مرض كلوي أو قصور قلب أو علاج مضاد للتخثر، فالوصفة تحتاج تخصيصًا. لا تُستخدم هذه الصفحة لتعديل الدواء.</p>
 </aside>
 <h2 id="sub-184">الوصفة الشرقية الرئيسية</h2>
-<h2 id="sub-185">الوصفة: حمص بالطحينة مع برغل وخضار</h2>
+<div class="meal"><div class="meal-copy"><h2 id="sub-185">الوصفة: حمص بالطحينة مع برغل وخضار</h2>
 <p><strong>المكوّنات:</strong> حمص، طحينة قليلة، برغل، خيار، جرجير، طماطم.</p>
 <p><strong>طريقة التحضير:</strong> تقدم الطحينة مخففة والخبز أو البرغل بحصة واضحة.</p>
 <p><strong>التحليل الكيميائي والغذائي:</strong> ألياف وبروتين ودهون غير مشبعة، مع تقليل الدهون الحيوانية.</p>
-<p><strong>التعديل الصحي:</strong> تضاف خضار وتقل الطحينة عند السمنة.</p>
+<p><strong>التعديل الصحي:</strong> تضاف خضار وتقل الطحينة عند السمنة.</p></div><figure class="meal-photo"><a href="./public/recipes/sub-185.webp" aria-label="تكبير صورة حمص بالطحينة مع برغل وخضار"><img src="./public/recipes/sub-185.webp" loading="lazy" decoding="async" width="472" height="352" alt="حمص بالطحينة مع برغل وخضار"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v8M6 10h8m1 1 6 6"/></svg></a><figcaption>صورة توضيحية مولّدة بالذكاء الاصطناعي</figcaption></figure></div>
 <aside class="callout"><h3>للاستخدام المريح</h3>
 <p>الجريب فروت قد يتداخل مع بعض الستاتينات؛ افحص الدواء.</p>
 </aside>
 <h2 id="sub-186">الوصفة البديلة أو العالمية</h2>
-<h2 id="sub-187">الوصفة: شوفان مالح بالخضار</h2>
+<div class="meal"><div class="meal-copy"><h2 id="sub-187">الوصفة: شوفان مالح بالخضار</h2>
 <p><strong>المكوّنات:</strong> شوفان، فطر أو كوسا، لبن قليل الدسم، أعشاب.</p>
 <p><strong>طريقة التحضير:</strong> يطهى الشوفان وتضاف الخضار واللبن.</p>
 <p><strong>التحليل الكيميائي والغذائي:</strong> بيتا-غلوكان وألياف لزجة، مع دهون قليلة.</p>
-<p><strong>التعديل الصحي:</strong> يختار شوفان خالٍ من الغلوتين عند الزلاقي.</p>
+<p><strong>التعديل الصحي:</strong> يختار شوفان خالٍ من الغلوتين عند الزلاقي.</p></div><figure class="meal-photo"><a href="./public/recipes/sub-187.webp" aria-label="تكبير صورة شوفان مالح بالخضار"><img src="./public/recipes/sub-187.webp" loading="lazy" decoding="async" width="472" height="352" alt="شوفان مالح بالخضار"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v8M6 10h8m1 1 6 6"/></svg></a><figcaption>صورة توضيحية مولّدة بالذكاء الاصطناعي</figcaption></figure></div>
 <aside class="callout"><h3>للاستخدام المريح</h3>
 <p>الفوسفور والبوتاسيوم مهمان في CKD.</p>
 </aside>
@@ -1622,20 +1641,20 @@ h1,h2,h3,.stat strong,.brand strong,.card-main strong,.btn,.sidebar h3{font-fami
 <p>إذا كان المرض في هجمة، أو ترافق مع حمل أو مرض كلوي أو قصور قلب أو علاج مضاد للتخثر، فالوصفة تحتاج تخصيصًا. لا تُستخدم هذه الصفحة لتعديل الدواء.</p>
 </aside>
 <h2 id="sub-194">الوصفة الشرقية الرئيسية</h2>
-<h2 id="sub-195">الوصفة: شوربة عدس خفيفة بالزنجبيل</h2>
+<div class="meal"><div class="meal-copy"><h2 id="sub-195">الوصفة: شوربة عدس خفيفة بالزنجبيل</h2>
 <p><strong>المكوّنات:</strong> عدس، جزر، كوسا، زنجبيل قليل، كمون.</p>
 <p><strong>طريقة التحضير:</strong> تطهى وتهرس جزئيًا.</p>
 <p><strong>التحليل الكيميائي والغذائي:</strong> وجبة منتظمة توفر سوائل وكربوهيدرات وألياف.</p>
-<p><strong>التعديل الصحي:</strong> يحذف الزنجبيل إذا كان محفزًا ويضبط الكافيين.</p>
+<p><strong>التعديل الصحي:</strong> يحذف الزنجبيل إذا كان محفزًا ويضبط الكافيين.</p></div><figure class="meal-photo"><a href="./public/recipes/sub-195.webp" aria-label="تكبير صورة شوربة عدس خفيفة بالزنجبيل"><img src="./public/recipes/sub-195.webp" loading="lazy" decoding="async" width="472" height="352" alt="شوربة عدس خفيفة بالزنجبيل"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v8M6 10h8m1 1 6 6"/></svg></a><figcaption>صورة توضيحية مولّدة بالذكاء الاصطناعي</figcaption></figure></div>
 <aside class="callout"><h3>للاستخدام المريح</h3>
 <p>صداع مفاجئ أسوأ في الحياة أو ضعف يستلزم إسعافًا.</p>
 </aside>
 <h2 id="sub-196">الوصفة البديلة أو العالمية</h2>
-<h2 id="sub-197">الوصفة: سمك مشوي مع بطاطا وسلطة</h2>
+<div class="meal"><div class="meal-copy"><h2 id="sub-197">الوصفة: سمك مشوي مع بطاطا وسلطة</h2>
 <p><strong>المكوّنات:</strong> سمك، بطاطا مشوية، خيار، بقدونس.</p>
 <p><strong>طريقة التحضير:</strong> يخبز ويقدم بعدم تأخير الوجبات.</p>
 <p><strong>التحليل الكيميائي والغذائي:</strong> بروتين وكربوهيدرات معقدة نسبيًا وسوائل.</p>
-<p><strong>التعديل الصحي:</strong> يسجل المريض استجابته بدل منع السمك أو البطاطا عمومًا.</p>
+<p><strong>التعديل الصحي:</strong> يسجل المريض استجابته بدل منع السمك أو البطاطا عمومًا.</p></div><figure class="meal-photo"><a href="./public/recipes/sub-197.webp" aria-label="تكبير صورة سمك مشوي مع بطاطا وسلطة"><img src="./public/recipes/sub-197.webp" loading="lazy" decoding="async" width="472" height="352" alt="سمك مشوي مع بطاطا وسلطة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v8M6 10h8m1 1 6 6"/></svg></a><figcaption>صورة توضيحية مولّدة بالذكاء الاصطناعي</figcaption></figure></div>
 <aside class="callout"><h3>للاستخدام المريح</h3>
 <p>لا تستخدم مكملات المغنيسيوم دون مراجعة.</p>
 </aside>
@@ -1681,20 +1700,20 @@ h1,h2,h3,.stat strong,.brand strong,.card-main strong,.btn,.sidebar h3{font-fami
 <p>إذا كان المرض في هجمة، أو ترافق مع حمل أو مرض كلوي أو قصور قلب أو علاج مضاد للتخثر، فالوصفة تحتاج تخصيصًا. لا تُستخدم هذه الصفحة لتعديل الدواء.</p>
 </aside>
 <h2 id="sub-204">الوصفة الشرقية الرئيسية</h2>
-<h2 id="sub-205">الوصفة: يخنة خضار وسمك</h2>
+<div class="meal"><div class="meal-copy"><h2 id="sub-205">الوصفة: يخنة خضار وسمك</h2>
 <p><strong>المكوّنات:</strong> سمك، كوسا، باذنجان، طماطم، زيت زيتون، أعشاب.</p>
 <p><strong>طريقة التحضير:</strong> يخبز السمك وتطهى الخضار.</p>
 <p><strong>التحليل الكيميائي والغذائي:</strong> بروتين ودهون غير مشبعة وبوليفينولات.</p>
-<p><strong>التعديل الصحي:</strong> تقلل الطماطم عند الارتجاع.</p>
+<p><strong>التعديل الصحي:</strong> تقلل الطماطم عند الارتجاع.</p></div><figure class="meal-photo"><a href="./public/recipes/sub-205.webp" aria-label="تكبير صورة يخنة خضار وسمك"><img src="./public/recipes/sub-205.webp" loading="lazy" decoding="async" width="472" height="352" alt="يخنة خضار وسمك"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v8M6 10h8m1 1 6 6"/></svg></a><figcaption>صورة توضيحية مولّدة بالذكاء الاصطناعي</figcaption></figure></div>
 <aside class="callout"><h3>للاستخدام المريح</h3>
 <p>لا توقف العلاج الجلدي بسبب وصفة.</p>
 </aside>
 <h2 id="sub-206">الوصفة البديلة أو العالمية</h2>
-<h2 id="sub-207">الوصفة: سلطة حمص ورمان</h2>
+<div class="meal"><div class="meal-copy"><h2 id="sub-207">الوصفة: سلطة حمص ورمان</h2>
 <p><strong>المكوّنات:</strong> حمص، خيار، بقدونس، رمان قليل، زيت زيتون.</p>
 <p><strong>طريقة التحضير:</strong> تخلط وتقدم مع خبز كامل صغير.</p>
 <p><strong>التحليل الكيميائي والغذائي:</strong> ألياف وبروتين وبوليفينولات.</p>
-<p><strong>التعديل الصحي:</strong> تقلل الحصة عند CKD أو IBS.</p>
+<p><strong>التعديل الصحي:</strong> تقلل الحصة عند CKD أو IBS.</p></div><figure class="meal-photo"><a href="./public/recipes/sub-207.webp" aria-label="تكبير صورة سلطة حمص ورمان"><img src="./public/recipes/sub-207.webp" loading="lazy" decoding="async" width="472" height="352" alt="سلطة حمص ورمان"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v8M6 10h8m1 1 6 6"/></svg></a><figcaption>صورة توضيحية مولّدة بالذكاء الاصطناعي</figcaption></figure></div>
 <aside class="callout"><h3>للاستخدام المريح</h3>
 <p>الرمان قد يتداخل مع بعض الأدوية؛ افحصها.</p>
 </aside>
@@ -1740,20 +1759,20 @@ h1,h2,h3,.stat strong,.brand strong,.card-main strong,.btn,.sidebar h3{font-fami
 <p>إذا كان المرض في هجمة، أو ترافق مع حمل أو مرض كلوي أو قصور قلب أو علاج مضاد للتخثر، فالوصفة تحتاج تخصيصًا. لا تُستخدم هذه الصفحة لتعديل الدواء.</p>
 </aside>
 <h2 id="sub-214">الوصفة الشرقية الرئيسية</h2>
-<h2 id="sub-215">الوصفة: أرز وخضار مطهوة مع دجاج</h2>
+<div class="meal"><div class="meal-copy"><h2 id="sub-215">الوصفة: أرز وخضار مطهوة مع دجاج</h2>
 <p><strong>المكوّنات:</strong> أرز، دجاج، كوسا، جزر، شبت.</p>
 <p><strong>طريقة التحضير:</strong> تطهى المكونات حتى اللين وتقدم صغيرة.</p>
 <p><strong>التحليل الكيميائي والغذائي:</strong> قوام بسيط ودهون منخفضة.</p>
-<p><strong>التعديل الصحي:</strong> تجرب البهارات واحدة واحدة.</p>
+<p><strong>التعديل الصحي:</strong> تجرب البهارات واحدة واحدة.</p></div><figure class="meal-photo"><a href="./public/recipes/sub-215.webp" aria-label="تكبير صورة أرز وخضار مطهوة مع دجاج"><img src="./public/recipes/sub-215.webp" loading="lazy" decoding="async" width="472" height="352" alt="أرز وخضار مطهوة مع دجاج"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v8M6 10h8m1 1 6 6"/></svg></a><figcaption>صورة توضيحية مولّدة بالذكاء الاصطناعي</figcaption></figure></div>
 <aside class="callout"><h3>للاستخدام المريح</h3>
 <p>قيء مستمر أو فقر دم يحتاج تقييمًا.</p>
 </aside>
 <h2 id="sub-216">الوصفة البديلة أو العالمية</h2>
-<h2 id="sub-217">الوصفة: شوربة قرع بالزنجبيل الخفيف</h2>
+<div class="meal"><div class="meal-copy"><h2 id="sub-217">الوصفة: شوربة قرع بالزنجبيل الخفيف</h2>
 <p><strong>المكوّنات:</strong> قرع، جزر، زنجبيل قليل، ماء، لبن اختياري.</p>
 <p><strong>طريقة التحضير:</strong> تطهى وتهرس وتقدم فاترة.</p>
 <p><strong>التحليل الكيميائي والغذائي:</strong> قوام سهل وكاروتينات وسوائل.</p>
-<p><strong>التعديل الصحي:</strong> يحذف الزنجبيل أو اللبن حسب التحمل.</p>
+<p><strong>التعديل الصحي:</strong> يحذف الزنجبيل أو اللبن حسب التحمل.</p></div><figure class="meal-photo"><a href="./public/recipes/sub-217.webp" aria-label="تكبير صورة شوربة قرع بالزنجبيل الخفيف"><img src="./public/recipes/sub-217.webp" loading="lazy" decoding="async" width="472" height="352" alt="شوربة قرع بالزنجبيل الخفيف"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v8M6 10h8m1 1 6 6"/></svg></a><figcaption>صورة توضيحية مولّدة بالذكاء الاصطناعي</figcaption></figure></div>
 <aside class="callout"><h3>للاستخدام المريح</h3>
 <p>لا تستخدم الوصفة لتأخير تنظير عند متى نستشير الطبيب بهدوء؟.</p>
 </aside>
@@ -1799,20 +1818,20 @@ h1,h2,h3,.stat strong,.brand strong,.card-main strong,.btn,.sidebar h3{font-fami
 <p>إذا كان المرض في هجمة، أو ترافق مع حمل أو مرض كلوي أو قصور قلب أو علاج مضاد للتخثر، فالوصفة تحتاج تخصيصًا. لا تُستخدم هذه الصفحة لتعديل الدواء.</p>
 </aside>
 <h2 id="sub-224">الوصفة الشرقية الرئيسية</h2>
-<h2 id="sub-225">الوصفة: كفتة سمك مشوية مع تبولة</h2>
+<div class="meal"><div class="meal-copy"><h2 id="sub-225">الوصفة: كفتة سمك مشوية مع تبولة</h2>
 <p><strong>المكوّنات:</strong> سمك مفروم، بقدونس، برغل قليل، خيار، طماطم، زيت زيتون.</p>
 <p><strong>طريقة التحضير:</strong> تشكل وتخبز وتقدم مع السلطة.</p>
 <p><strong>التحليل الكيميائي والغذائي:</strong> بروتين ودهون غير مشبعة وألياف.</p>
-<p><strong>التعديل الصحي:</strong> تضبط البرغل والزيت للوزن.</p>
+<p><strong>التعديل الصحي:</strong> تضبط البرغل والزيت للوزن.</p></div><figure class="meal-photo"><a href="./public/recipes/sub-225.webp" aria-label="تكبير صورة كفتة سمك مشوية مع تبولة"><img src="./public/recipes/sub-225.webp" loading="lazy" decoding="async" width="472" height="352" alt="كفتة سمك مشوية مع تبولة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v8M6 10h8m1 1 6 6"/></svg></a><figcaption>صورة توضيحية مولّدة بالذكاء الاصطناعي</figcaption></figure></div>
 <aside class="callout"><h3>للاستخدام المريح</h3>
 <p>تراعى الحساسية والدواء.</p>
 </aside>
 <h2 id="sub-226">الوصفة البديلة أو العالمية</h2>
-<h2 id="sub-227">الوصفة: فاصوليا بيضاء بالخضار</h2>
+<div class="meal"><div class="meal-copy"><h2 id="sub-227">الوصفة: فاصوليا بيضاء بالخضار</h2>
 <p><strong>المكوّنات:</strong> فاصوليا، كوسا، جزر، طماطم، كمون، زيت قليل.</p>
 <p><strong>طريقة التحضير:</strong> تطهى حتى اللين دون قلي.</p>
 <p><strong>التحليل الكيميائي والغذائي:</strong> ألياف وبروتين ومغنيسيوم.</p>
-<p><strong>التعديل الصحي:</strong> تقلل الفاصوليا في IBS أو CKD.</p>
+<p><strong>التعديل الصحي:</strong> تقلل الفاصوليا في IBS أو CKD.</p></div><figure class="meal-photo"><a href="./public/recipes/sub-227.webp" aria-label="تكبير صورة فاصوليا بيضاء بالخضار"><img src="./public/recipes/sub-227.webp" loading="lazy" decoding="async" width="472" height="352" alt="فاصوليا بيضاء بالخضار"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v8M6 10h8m1 1 6 6"/></svg></a><figcaption>صورة توضيحية مولّدة بالذكاء الاصطناعي</figcaption></figure></div>
 <aside class="callout"><h3>للاستخدام المريح</h3>
 <p>المكملات المضادة للالتهاب قد تتداخل.</p>
 </aside>
@@ -1858,20 +1877,20 @@ h1,h2,h3,.stat strong,.brand strong,.card-main strong,.btn,.sidebar h3{font-fami
 <p>إذا كان المرض في هجمة، أو ترافق مع حمل أو مرض كلوي أو قصور قلب أو علاج مضاد للتخثر، فالوصفة تحتاج تخصيصًا. لا تُستخدم هذه الصفحة لتعديل الدواء.</p>
 </aside>
 <h2 id="sub-234">الوصفة الشرقية الرئيسية</h2>
-<h2 id="sub-235">الوصفة: عدس بالفلفل والليمون</h2>
+<div class="meal"><div class="meal-copy"><h2 id="sub-235">الوصفة: عدس بالفلفل والليمون</h2>
 <p><strong>المكوّنات:</strong> عدس، فلفل أحمر، طماطم، بقدونس، ليمون، كمون.</p>
 <p><strong>طريقة التحضير:</strong> يطهى العدس وتضاف المكونات الحمضية بعد الطهي.</p>
 <p><strong>التحليل الكيميائي والغذائي:</strong> حديد غير هيمي مع فيتامين C وفولات وألياف.</p>
-<p><strong>التعديل الصحي:</strong> يبعد الشاي والقهوة عن الوجبة، ويحسب البوتاسيوم في CKD.</p>
+<p><strong>التعديل الصحي:</strong> يبعد الشاي والقهوة عن الوجبة، ويحسب البوتاسيوم في CKD.</p></div><figure class="meal-photo"><a href="./public/recipes/sub-235.webp" aria-label="تكبير صورة عدس بالفلفل والليمون"><img src="./public/recipes/sub-235.webp" loading="lazy" decoding="async" width="472" height="352" alt="عدس بالفلفل والليمون"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v8M6 10h8m1 1 6 6"/></svg></a><figcaption>صورة توضيحية مولّدة بالذكاء الاصطناعي</figcaption></figure></div>
 <aside class="callout"><h3>للاستخدام المريح</h3>
 <p>فقر الدم يحتاج تحليل فيريتين وصورة دم وتحديد السبب.</p>
 </aside>
 <h2 id="sub-236">الوصفة البديلة أو العالمية</h2>
-<h2 id="sub-237">الوصفة: كبدة قليلة الدهن مع بقدونس</h2>
+<div class="meal"><div class="meal-copy"><h2 id="sub-237">الوصفة: كبدة قليلة الدهن مع بقدونس</h2>
 <p><strong>المكوّنات:</strong> كبدة بكمية صغيرة، بقدونس، فلفل، بصل اختياري، خبز كامل صغير.</p>
 <p><strong>طريقة التحضير:</strong> تطهى جيدًا دون إفراط في الزيت.</p>
 <p><strong>التحليل الكيميائي والغذائي:</strong> حديد هيمي وB12 وفولات، لكن الكبدة غنية بفيتامين A.</p>
-<p><strong>التعديل الصحي:</strong> تتجنب في الحمل بكميات كبيرة، ويختار بديل لحم قليل الدهن.</p>
+<p><strong>التعديل الصحي:</strong> تتجنب في الحمل بكميات كبيرة، ويختار بديل لحم قليل الدهن.</p></div><figure class="meal-photo"><a href="./public/recipes/sub-237.webp" aria-label="تكبير صورة كبدة قليلة الدهن مع بقدونس"><img src="./public/recipes/sub-237.webp" loading="lazy" decoding="async" width="472" height="352" alt="كبدة قليلة الدهن مع بقدونس"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v8M6 10h8m1 1 6 6"/></svg></a><figcaption>صورة توضيحية مولّدة بالذكاء الاصطناعي</figcaption></figure></div>
 <aside class="callout"><h3>للاستخدام المريح</h3>
 <p>لا تستخدم الكبدة لعلاج ذاتي دون فحوص.</p>
 </aside>
@@ -1917,20 +1936,20 @@ h1,h2,h3,.stat strong,.brand strong,.card-main strong,.btn,.sidebar h3{font-fami
 <p>إذا كان المرض في هجمة، أو ترافق مع حمل أو مرض كلوي أو قصور قلب أو علاج مضاد للتخثر، فالوصفة تحتاج تخصيصًا. لا تُستخدم هذه الصفحة لتعديل الدواء.</p>
 </aside>
 <h2 id="sub-244">الوصفة الشرقية الرئيسية</h2>
-<h2 id="sub-245">الوصفة: دجاج وخضار وحبوب كاملة</h2>
+<div class="meal"><div class="meal-copy"><h2 id="sub-245">الوصفة: دجاج وخضار وحبوب كاملة</h2>
 <p><strong>المكوّنات:</strong> دجاج، كوسا، جزر، برغل، زيت زيتون، أعشاب.</p>
 <p><strong>طريقة التحضير:</strong> يخبز الدجاج وتطهى الخضار.</p>
 <p><strong>التحليل الكيميائي والغذائي:</strong> بروتين وطاقة وألياف.</p>
-<p><strong>التعديل الصحي:</strong> يزاد حجم الحصة إن كان الوزن ينخفض، بعد تقدير الطبيب.</p>
+<p><strong>التعديل الصحي:</strong> يزاد حجم الحصة إن كان الوزن ينخفض، بعد تقدير الطبيب.</p></div><figure class="meal-photo"><a href="./public/recipes/sub-245.webp" aria-label="تكبير صورة دجاج وخضار وحبوب كاملة"><img src="./public/recipes/sub-245.webp" loading="lazy" decoding="async" width="472" height="352" alt="دجاج وخضار وحبوب كاملة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v8M6 10h8m1 1 6 6"/></svg></a><figcaption>صورة توضيحية مولّدة بالذكاء الاصطناعي</figcaption></figure></div>
 <aside class="callout"><h3>للاستخدام المريح</h3>
 <p>الخفقان أو ألم الصدر يحتاج تقييمًا.</p>
 </aside>
 <h2 id="sub-246">الوصفة البديلة أو العالمية</h2>
-<h2 id="sub-247">الوصفة: لبن بالسمسم والفاكهة</h2>
+<div class="meal"><div class="meal-copy"><h2 id="sub-247">الوصفة: لبن بالسمسم والفاكهة</h2>
 <p><strong>المكوّنات:</strong> لبن مبستر، سمسم قليل، فاكهة، شوفان.</p>
 <p><strong>طريقة التحضير:</strong> يخلط ويقدم دون سكر زائد.</p>
 <p><strong>التحليل الكيميائي والغذائي:</strong> كالسيوم وبروتين وطاقة.</p>
-<p><strong>التعديل الصحي:</strong> تراعى السكريات والبوتاسيوم.</p>
+<p><strong>التعديل الصحي:</strong> تراعى السكريات والبوتاسيوم.</p></div><figure class="meal-photo"><a href="./public/recipes/sub-247.webp" aria-label="تكبير صورة لبن بالسمسم والفاكهة"><img src="./public/recipes/sub-247.webp" loading="lazy" decoding="async" width="472" height="352" alt="لبن بالسمسم والفاكهة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v8M6 10h8m1 1 6 6"/></svg></a><figcaption>صورة توضيحية مولّدة بالذكاء الاصطناعي</figcaption></figure></div>
 <aside class="callout"><h3>للاستخدام المريح</h3>
 <p>لا تستخدم الأعشاب البحرية المركزة.</p>
 </aside>
@@ -1976,20 +1995,20 @@ h1,h2,h3,.stat strong,.brand strong,.card-main strong,.btn,.sidebar h3{font-fami
 <p>إذا كان المرض في هجمة، أو ترافق مع حمل أو مرض كلوي أو قصور قلب أو علاج مضاد للتخثر، فالوصفة تحتاج تخصيصًا. لا تُستخدم هذه الصفحة لتعديل الدواء.</p>
 </aside>
 <h2 id="sub-254">الوصفة الشرقية الرئيسية</h2>
-<h2 id="sub-255">الوصفة: يخنة خضار ودجاج بلا مكعب مرق</h2>
+<div class="meal"><div class="meal-copy"><h2 id="sub-255">الوصفة: يخنة خضار ودجاج بلا مكعب مرق</h2>
 <p><strong>المكوّنات:</strong> دجاج، كوسا، جزر، قرع، أعشاب، ماء مضبوط.</p>
 <p><strong>طريقة التحضير:</strong> تطبخ دون مرق جاهز وتوزع الحصة.</p>
 <p><strong>التحليل الكيميائي والغذائي:</strong> بروتين وخضار مع خفض الصوديوم.</p>
-<p><strong>التعديل الصحي:</strong> يستخدم السماق والزعتر بدل الملح.</p>
+<p><strong>التعديل الصحي:</strong> يستخدم السماق والزعتر بدل الملح.</p></div><figure class="meal-photo"><a href="./public/recipes/sub-255.webp" aria-label="تكبير صورة يخنة خضار ودجاج بلا مكعب مرق"><img src="./public/recipes/sub-255.webp" loading="lazy" decoding="async" width="472" height="352" alt="يخنة خضار ودجاج بلا مكعب مرق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v8M6 10h8m1 1 6 6"/></svg></a><figcaption>صورة توضيحية مولّدة بالذكاء الاصطناعي</figcaption></figure></div>
 <aside class="callout"><h3>للاستخدام المريح</h3>
 <p>السائل والبوتاسيوم يحددهما فريق القلب.</p>
 </aside>
 <h2 id="sub-256">الوصفة البديلة أو العالمية</h2>
-<h2 id="sub-257">الوصفة: سمك مشوي مع سلطة</h2>
+<div class="meal"><div class="meal-copy"><h2 id="sub-257">الوصفة: سمك مشوي مع سلطة</h2>
 <p><strong>المكوّنات:</strong> سمك، خيار، خس، بقدونس، زيت قليل، خبز صغير.</p>
 <p><strong>طريقة التحضير:</strong> يخبز السمك وتقدم سلطة دون صلصات جاهزة.</p>
 <p><strong>التحليل الكيميائي والغذائي:</strong> بروتين ودهون غير مشبعة وألياف.</p>
-<p><strong>التعديل الصحي:</strong> يضبط السائل والملح.</p>
+<p><strong>التعديل الصحي:</strong> يضبط السائل والملح.</p></div><figure class="meal-photo"><a href="./public/recipes/sub-257.webp" aria-label="تكبير صورة سمك مشوي مع سلطة"><img src="./public/recipes/sub-257.webp" loading="lazy" decoding="async" width="472" height="352" alt="سمك مشوي مع سلطة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v8M6 10h8m1 1 6 6"/></svg></a><figcaption>صورة توضيحية مولّدة بالذكاء الاصطناعي</figcaption></figure></div>
 <aside class="callout"><h3>للاستخدام المريح</h3>
 <p>زيادة الوزن اليومية أو ضيق النفس تستلزم اتصالًا بالطبيب.</p>
 </aside>
@@ -2035,20 +2054,20 @@ h1,h2,h3,.stat strong,.brand strong,.card-main strong,.btn,.sidebar h3{font-fami
 <p>إذا كان المرض في هجمة، أو ترافق مع حمل أو مرض كلوي أو قصور قلب أو علاج مضاد للتخثر، فالوصفة تحتاج تخصيصًا. لا تُستخدم هذه الصفحة لتعديل الدواء.</p>
 </aside>
 <h2 id="sub-264">الوصفة الشرقية الرئيسية</h2>
-<h2 id="sub-265">الوصفة: شوربة بطاطا وكوسا غير حارة</h2>
+<div class="meal"><div class="meal-copy"><h2 id="sub-265">الوصفة: شوربة بطاطا وكوسا غير حارة</h2>
 <p><strong>المكوّنات:</strong> بطاطا، كوسا، جزر، شبت، ماء أو مرق غير مملح.</p>
 <p><strong>طريقة التحضير:</strong> تطهى وتهرس جزئيًا.</p>
 <p><strong>التحليل الكيميائي والغذائي:</strong> قوام لطيف ودهون قليلة.</p>
-<p><strong>التعديل الصحي:</strong> تخفض البطاطا في السكري وCKD حسب التحاليل.</p>
+<p><strong>التعديل الصحي:</strong> تخفض البطاطا في السكري وCKD حسب التحاليل.</p></div><figure class="meal-photo"><a href="./public/recipes/sub-265.webp" aria-label="تكبير صورة شوربة بطاطا وكوسا غير حارة"><img src="./public/recipes/sub-265.webp" loading="lazy" decoding="async" width="472" height="352" alt="شوربة بطاطا وكوسا غير حارة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v8M6 10h8m1 1 6 6"/></svg></a><figcaption>صورة توضيحية مولّدة بالذكاء الاصطناعي</figcaption></figure></div>
 <aside class="callout"><h3>للاستخدام المريح</h3>
 <p>براز أسود أو قيء دموي إسعافي.</p>
 </aside>
 <h2 id="sub-266">الوصفة البديلة أو العالمية</h2>
-<h2 id="sub-267">الوصفة: أرز بالدجاج واللبن</h2>
+<div class="meal"><div class="meal-copy"><h2 id="sub-267">الوصفة: أرز بالدجاج واللبن</h2>
 <p><strong>المكوّنات:</strong> أرز، دجاج، لبن مبستر، نعناع غير مركز.</p>
 <p><strong>طريقة التحضير:</strong> يقدم اللبن منفصلًا ويختبر التحمل.</p>
 <p><strong>التحليل الكيميائي والغذائي:</strong> بروتين وكربوهيدرات سهلة نسبيًا.</p>
-<p><strong>التعديل الصحي:</strong> يقلل اللبن عند عدم التحمل.</p>
+<p><strong>التعديل الصحي:</strong> يقلل اللبن عند عدم التحمل.</p></div><figure class="meal-photo"><a href="./public/recipes/sub-267.webp" aria-label="تكبير صورة أرز بالدجاج واللبن"><img src="./public/recipes/sub-267.webp" loading="lazy" decoding="async" width="472" height="352" alt="أرز بالدجاج واللبن"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v8M6 10h8m1 1 6 6"/></svg></a><figcaption>صورة توضيحية مولّدة بالذكاء الاصطناعي</figcaption></figure></div>
 <aside class="callout"><h3>للاستخدام المريح</h3>
 <p>لا توقف مثبط الحمض دون الطبيب.</p>
 </aside>
@@ -2094,20 +2113,20 @@ h1,h2,h3,.stat strong,.brand strong,.card-main strong,.btn,.sidebar h3{font-fami
 <p>إذا كان المرض في هجمة، أو ترافق مع حمل أو مرض كلوي أو قصور قلب أو علاج مضاد للتخثر، فالوصفة تحتاج تخصيصًا. لا تُستخدم هذه الصفحة لتعديل الدواء.</p>
 </aside>
 <h2 id="sub-274">الوصفة الشرقية الرئيسية</h2>
-<h2 id="sub-275">الوصفة: فتة أرز بالدجاج دون بصل وثوم</h2>
+<div class="meal"><div class="meal-copy"><h2 id="sub-275">الوصفة: فتة أرز بالدجاج دون بصل وثوم</h2>
 <p><strong>المكوّنات:</strong> أرز، دجاج، لبن اختياري، بقدونس، زيت منقوع بالثوم إن تحمل.</p>
 <p><strong>طريقة التحضير:</strong> يستخدم زيت منقوع لإضفاء النكهة دون قطع الثوم، وتقدم حصة صغيرة.</p>
 <p><strong>التحليل الكيميائي والغذائي:</strong> خفض مؤقت لمصادر FODMAP مع بروتين وقوام بسيط.</p>
-<p><strong>التعديل الصحي:</strong> يعاد إدخال البصل والثوم لاحقًا تحت خطة.</p>
+<p><strong>التعديل الصحي:</strong> يعاد إدخال البصل والثوم لاحقًا تحت خطة.</p></div><figure class="meal-photo"><a href="./public/recipes/sub-275.webp" aria-label="تكبير صورة فتة أرز بالدجاج دون بصل وثوم"><img src="./public/recipes/sub-275.webp" loading="lazy" decoding="async" width="472" height="352" alt="فتة أرز بالدجاج دون بصل وثوم"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v8M6 10h8m1 1 6 6"/></svg></a><figcaption>صورة توضيحية مولّدة بالذكاء الاصطناعي</figcaption></figure></div>
 <aside class="callout"><h3>للاستخدام المريح</h3>
 <p>لا تستمر حمية مقيدة دون أخصائي.</p>
 </aside>
 <h2 id="sub-276">الوصفة البديلة أو العالمية</h2>
-<h2 id="sub-277">الوصفة: شوفان بالزبادي والموز غير شديد النضج</h2>
+<div class="meal"><div class="meal-copy"><h2 id="sub-277">الوصفة: شوفان بالزبادي والموز غير شديد النضج</h2>
 <p><strong>المكوّنات:</strong> شوفان، زبادي خالٍ من اللاكتوز، موز، قرفة.</p>
 <p><strong>طريقة التحضير:</strong> يخلط ويقدم بدرجة حرارة مناسبة.</p>
 <p><strong>التحليل الكيميائي والغذائي:</strong> ألياف ذائبة وبيتا-غلوكان وقوام سهل.</p>
-<p><strong>التعديل الصحي:</strong> تعدّل الفاكهة حسب التحمل.</p>
+<p><strong>التعديل الصحي:</strong> تعدّل الفاكهة حسب التحمل.</p></div><figure class="meal-photo"><a href="./public/recipes/sub-277.webp" aria-label="تكبير صورة شوفان بالزبادي والموز غير شديد النضج"><img src="./public/recipes/sub-277.webp" loading="lazy" decoding="async" width="472" height="352" alt="شوفان بالزبادي والموز غير شديد النضج"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v8M6 10h8m1 1 6 6"/></svg></a><figcaption>صورة توضيحية مولّدة بالذكاء الاصطناعي</figcaption></figure></div>
 <aside class="callout"><h3>للاستخدام المريح</h3>
 <p>دم أو حمى أو نقص وزن ليس IBS حتى يثبت العكس.</p>
 </aside>
@@ -2153,20 +2172,20 @@ h1,h2,h3,.stat strong,.brand strong,.card-main strong,.btn,.sidebar h3{font-fami
 <p>إذا كان المرض في هجمة، أو ترافق مع حمل أو مرض كلوي أو قصور قلب أو علاج مضاد للتخثر، فالوصفة تحتاج تخصيصًا. لا تُستخدم هذه الصفحة لتعديل الدواء.</p>
 </aside>
 <h2 id="sub-284">الوصفة الشرقية الرئيسية</h2>
-<h2 id="sub-285">الوصفة: أرز ودجاج وخضار بالطريقة الكلوية</h2>
+<div class="meal"><div class="meal-copy"><h2 id="sub-285">الوصفة: أرز ودجاج وخضار بالطريقة الكلوية</h2>
 <p><strong>المكوّنات:</strong> أرز، دجاج، كوسا أو فاصوليا خضراء، أعشاب، ماء مضبوط.</p>
 <p><strong>طريقة التحضير:</strong> تُختار الخضار ويُستخدم الغلي أو النقع عند توصية المختص، ويغسل المعلب.</p>
 <p><strong>التحليل الكيميائي والغذائي:</strong> تقليل الصوديوم مع ضبط البوتاسيوم والبروتين حسب التحاليل.</p>
-<p><strong>التعديل الصحي:</strong> قد يلزم تقليل الطماطم والبطاطا والحمص واللبن.</p>
+<p><strong>التعديل الصحي:</strong> قد يلزم تقليل الطماطم والبطاطا والحمص واللبن.</p></div><figure class="meal-photo"><a href="./public/recipes/sub-285.webp" aria-label="تكبير صورة أرز ودجاج وخضار بالطريقة الكلوية"><img src="./public/recipes/sub-285.webp" loading="lazy" decoding="async" width="472" height="352" alt="أرز ودجاج وخضار بالطريقة الكلوية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v8M6 10h8m1 1 6 6"/></svg></a><figcaption>صورة توضيحية مولّدة بالذكاء الاصطناعي</figcaption></figure></div>
 <aside class="callout"><h3>للاستخدام المريح</h3>
 <p>لا تستخدم بديل ملح بوتاسيوم دون موافقة.</p>
 </aside>
 <h2 id="sub-286">الوصفة البديلة أو العالمية</h2>
-<h2 id="sub-287">الوصفة: سلطة خيار وملفوف بصلصة أعشاب</h2>
+<div class="meal"><div class="meal-copy"><h2 id="sub-287">الوصفة: سلطة خيار وملفوف بصلصة أعشاب</h2>
 <p><strong>المكوّنات:</strong> خيار، ملفوف، بقدونس بكمية ثابتة، زيت قليل، خل مناسب.</p>
 <p><strong>طريقة التحضير:</strong> تقدم دون صلصات جاهزة أو ملح زائد.</p>
 <p><strong>التحليل الكيميائي والغذائي:</strong> خضار منخفضة التصنيع وألياف، مع قابلية تعديل الحصة.</p>
-<p><strong>التعديل الصحي:</strong> تتغير الخضار حسب البوتاسيوم والفوسفور.</p>
+<p><strong>التعديل الصحي:</strong> تتغير الخضار حسب البوتاسيوم والفوسفور.</p></div><figure class="meal-photo"><a href="./public/recipes/sub-287.webp" aria-label="تكبير صورة سلطة خيار وملفوف بصلصة أعشاب"><img src="./public/recipes/sub-287.webp" loading="lazy" decoding="async" width="472" height="352" alt="سلطة خيار وملفوف بصلصة أعشاب"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v8M6 10h8m1 1 6 6"/></svg></a><figcaption>صورة توضيحية مولّدة بالذكاء الاصطناعي</figcaption></figure></div>
 <aside class="callout"><h3>للاستخدام المريح</h3>
 <p>الغسيل يغير احتياج البروتين.</p>
 </aside>
@@ -2212,20 +2231,20 @@ h1,h2,h3,.stat strong,.brand strong,.card-main strong,.btn,.sidebar h3{font-fami
 <p>إذا كان المرض في هجمة، أو ترافق مع حمل أو مرض كلوي أو قصور قلب أو علاج مضاد للتخثر، فالوصفة تحتاج تخصيصًا. لا تُستخدم هذه الصفحة لتعديل الدواء.</p>
 </aside>
 <h2 id="sub-294">الوصفة الشرقية الرئيسية</h2>
-<h2 id="sub-295">الوصفة: سلطة فتوش بالحمص</h2>
+<div class="meal"><div class="meal-copy"><h2 id="sub-295">الوصفة: سلطة فتوش بالحمص</h2>
 <p><strong>المكوّنات:</strong> خضار، حمص، خبز كامل محمص، سماق، زيت قليل.</p>
 <p><strong>طريقة التحضير:</strong> تحمص الخبز وتضبط الحصة.</p>
 <p><strong>التحليل الكيميائي والغذائي:</strong> ألياف وبروتين وحجم كبير نسبيًا مع طاقة محسوبة.</p>
-<p><strong>التعديل الصحي:</strong> تحذف المخللات وتضبط الحمص للسكري.</p>
+<p><strong>التعديل الصحي:</strong> تحذف المخللات وتضبط الحمص للسكري.</p></div><figure class="meal-photo"><a href="./public/recipes/sub-295.webp" aria-label="تكبير صورة سلطة فتوش بالحمص"><img src="./public/recipes/sub-295.webp" loading="lazy" decoding="async" width="472" height="352" alt="سلطة فتوش بالحمص"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v8M6 10h8m1 1 6 6"/></svg></a><figcaption>صورة توضيحية مولّدة بالذكاء الاصطناعي</figcaption></figure></div>
 <aside class="callout"><h3>للاستخدام المريح</h3>
 <p>البوتاسيوم والفوسفور مهمان في CKD.</p>
 </aside>
 <h2 id="sub-296">الوصفة البديلة أو العالمية</h2>
-<h2 id="sub-297">الوصفة: صينية سمك وخضار</h2>
+<div class="meal"><div class="meal-copy"><h2 id="sub-297">الوصفة: صينية سمك وخضار</h2>
 <p><strong>المكوّنات:</strong> سمك، بروكلي أو كوسا، فلفل، زيت زيتون، أعشاب.</p>
 <p><strong>طريقة التحضير:</strong> تخبز في صينية واحدة.</p>
 <p><strong>التحليل الكيميائي والغذائي:</strong> بروتين ودهون غير مشبعة وخضار متنوعة.</p>
-<p><strong>التعديل الصحي:</strong> يقدم الأرز أو الخبز بحصة واضحة.</p>
+<p><strong>التعديل الصحي:</strong> يقدم الأرز أو الخبز بحصة واضحة.</p></div><figure class="meal-photo"><a href="./public/recipes/sub-297.webp" aria-label="تكبير صورة صينية سمك وخضار"><img src="./public/recipes/sub-297.webp" loading="lazy" decoding="async" width="472" height="352" alt="صينية سمك وخضار"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v8M6 10h8m1 1 6 6"/></svg></a><figcaption>صورة توضيحية مولّدة بالذكاء الاصطناعي</figcaption></figure></div>
 <aside class="callout"><h3>للاستخدام المريح</h3>
 <p>الحساسية والدواء يحتاجان تخصيصًا.</p>
 </aside>
@@ -2271,20 +2290,20 @@ h1,h2,h3,.stat strong,.brand strong,.card-main strong,.btn,.sidebar h3{font-fami
 <p>إذا كان المرض في هجمة، أو ترافق مع حمل أو مرض كلوي أو قصور قلب أو علاج مضاد للتخثر، فالوصفة تحتاج تخصيصًا. لا تُستخدم هذه الصفحة لتعديل الدواء.</p>
 </aside>
 <h2 id="sub-304">الوصفة الشرقية الرئيسية</h2>
-<h2 id="sub-305">الوصفة: سمك مع لبن وسمسم</h2>
+<div class="meal"><div class="meal-copy"><h2 id="sub-305">الوصفة: سمك مع لبن وسمسم</h2>
 <p><strong>المكوّنات:</strong> سردين أو سمك، لبن، طحينة صغيرة، سلطة خضراء.</p>
 <p><strong>طريقة التحضير:</strong> يخبز السمك ويقدم اللبن والطحينة في كميات مناسبة.</p>
 <p><strong>التحليل الكيميائي والغذائي:</strong> كالسيوم وبروتين وD وB12 بحسب النوع.</p>
-<p><strong>التعديل الصحي:</strong> تخفض الطحينة واللبن أو يختار بديل مدعم عند CKD.</p>
+<p><strong>التعديل الصحي:</strong> تخفض الطحينة واللبن أو يختار بديل مدعم عند CKD.</p></div><figure class="meal-photo"><a href="./public/recipes/sub-305.webp" aria-label="تكبير صورة سمك مع لبن وسمسم"><img src="./public/recipes/sub-305.webp" loading="lazy" decoding="async" width="472" height="352" alt="سمك مع لبن وسمسم"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v8M6 10h8m1 1 6 6"/></svg></a><figcaption>صورة توضيحية مولّدة بالذكاء الاصطناعي</figcaption></figure></div>
 <aside class="callout"><h3>للاستخدام المريح</h3>
 <p>لا تستبدل علاج الهشاشة بالمكملات العشوائية.</p>
 </aside>
 <h2 id="sub-306">الوصفة البديلة أو العالمية</h2>
-<h2 id="sub-307">الوصفة: بيض بالسبانخ وخبز كامل</h2>
+<div class="meal"><div class="meal-copy"><h2 id="sub-307">الوصفة: بيض بالسبانخ وخبز كامل</h2>
 <p><strong>المكوّنات:</strong> بيض، سبانخ، خبز كامل، لبن اختياري.</p>
 <p><strong>طريقة التحضير:</strong> تطهى السبانخ ويضاف البيض.</p>
 <p><strong>التحليل الكيميائي والغذائي:</strong> بروتين وكالسيوم وفولات وK، مع كثافة غذائية جيدة.</p>
-<p><strong>التعديل الصحي:</strong> ثبات الخضار الورقية مع الوارفارين.</p>
+<p><strong>التعديل الصحي:</strong> ثبات الخضار الورقية مع الوارفارين.</p></div><figure class="meal-photo"><a href="./public/recipes/sub-307.webp" aria-label="تكبير صورة بيض بالسبانخ وخبز كامل"><img src="./public/recipes/sub-307.webp" loading="lazy" decoding="async" width="472" height="352" alt="بيض بالسبانخ وخبز كامل"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v8M6 10h8m1 1 6 6"/></svg></a><figcaption>صورة توضيحية مولّدة بالذكاء الاصطناعي</figcaption></figure></div>
 <aside class="callout"><h3>للاستخدام المريح</h3>
 <p>السقوط أو كسر بعد إصابة بسيطة يحتاج تقييمًا.</p>
 </aside>
@@ -2330,20 +2349,20 @@ h1,h2,h3,.stat strong,.brand strong,.card-main strong,.btn,.sidebar h3{font-fami
 <p>إذا كان المرض في هجمة، أو ترافق مع حمل أو مرض كلوي أو قصور قلب أو علاج مضاد للتخثر، فالوصفة تحتاج تخصيصًا. لا تُستخدم هذه الصفحة لتعديل الدواء.</p>
 </aside>
 <h2 id="sub-314">الوصفة الشرقية الرئيسية</h2>
-<h2 id="sub-315">الوصفة: شكشوكة بالبيض واللبن</h2>
+<div class="meal"><div class="meal-copy"><h2 id="sub-315">الوصفة: شكشوكة بالبيض واللبن</h2>
 <p><strong>المكوّنات:</strong> بيض، طماطم، فلفل، بقدونس، لبن مبستر.</p>
 <p><strong>طريقة التحضير:</strong> تطهى الخضار ويضاف البيض.</p>
 <p><strong>التحليل الكيميائي والغذائي:</strong> بيض ولبن يقدمان B12 وبروتينًا.</p>
-<p><strong>التعديل الصحي:</strong> تختار نسخة مدعمة للنباتيين.</p>
+<p><strong>التعديل الصحي:</strong> تختار نسخة مدعمة للنباتيين.</p></div><figure class="meal-photo"><a href="./public/recipes/sub-315.webp" aria-label="تكبير صورة شكشوكة بالبيض واللبن"><img src="./public/recipes/sub-315.webp" loading="lazy" decoding="async" width="472" height="352" alt="شكشوكة بالبيض واللبن"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v8M6 10h8m1 1 6 6"/></svg></a><figcaption>صورة توضيحية مولّدة بالذكاء الاصطناعي</figcaption></figure></div>
 <aside class="callout"><h3>للاستخدام المريح</h3>
 <p>لا تؤخر العلاج عند تنميل أو ضعف.</p>
 </aside>
 <h2 id="sub-316">الوصفة البديلة أو العالمية</h2>
-<h2 id="sub-317">الوصفة: سمك بالفرن مع برغل</h2>
+<div class="meal"><div class="meal-copy"><h2 id="sub-317">الوصفة: سمك بالفرن مع برغل</h2>
 <p><strong>المكوّنات:</strong> سمك، برغل، خضار، زيت زيتون.</p>
 <p><strong>طريقة التحضير:</strong> يخبز السمك ويقدم مع الحبوب.</p>
 <p><strong>التحليل الكيميائي والغذائي:</strong> B12 وبروتين وسيلينيوم وألياف.</p>
-<p><strong>التعديل الصحي:</strong> يختار سمكًا منخفض الزئبق.</p>
+<p><strong>التعديل الصحي:</strong> يختار سمكًا منخفض الزئبق.</p></div><figure class="meal-photo"><a href="./public/recipes/sub-317.webp" aria-label="تكبير صورة سمك بالفرن مع برغل"><img src="./public/recipes/sub-317.webp" loading="lazy" decoding="async" width="472" height="352" alt="سمك بالفرن مع برغل"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v8M6 10h8m1 1 6 6"/></svg></a><figcaption>صورة توضيحية مولّدة بالذكاء الاصطناعي</figcaption></figure></div>
 <aside class="callout"><h3>للاستخدام المريح</h3>
 <p>المكملات تحددها التحاليل.</p>
 </aside>
@@ -2389,20 +2408,20 @@ h1,h2,h3,.stat strong,.brand strong,.card-main strong,.btn,.sidebar h3{font-fami
 <p>إذا كان المرض في هجمة، أو ترافق مع حمل أو مرض كلوي أو قصور قلب أو علاج مضاد للتخثر، فالوصفة تحتاج تخصيصًا. لا تُستخدم هذه الصفحة لتعديل الدواء.</p>
 </aside>
 <h2 id="sub-324">الوصفة الشرقية الرئيسية</h2>
-<h2 id="sub-325">الوصفة: سردين مخبوز مع لبن</h2>
+<div class="meal"><div class="meal-copy"><h2 id="sub-325">الوصفة: سردين مخبوز مع لبن</h2>
 <p><strong>المكوّنات:</strong> سردين منخفض الصوديوم، لبن مدعم، سلطة، خبز كامل.</p>
 <p><strong>طريقة التحضير:</strong> يخبز ويقدم مع اللبن.</p>
 <p><strong>التحليل الكيميائي والغذائي:</strong> سمك ولبن قد يوفران D وكالسيوم وB12.</p>
-<p><strong>التعديل الصحي:</strong> يخفض الصوديوم ويضبط الفوسفور في CKD.</p>
+<p><strong>التعديل الصحي:</strong> يخفض الصوديوم ويضبط الفوسفور في CKD.</p></div><figure class="meal-photo"><a href="./public/recipes/sub-325.webp" aria-label="تكبير صورة سردين مخبوز مع لبن"><img src="./public/recipes/sub-325.webp" loading="lazy" decoding="async" width="472" height="352" alt="سردين مخبوز مع لبن"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v8M6 10h8m1 1 6 6"/></svg></a><figcaption>صورة توضيحية مولّدة بالذكاء الاصطناعي</figcaption></figure></div>
 <aside class="callout"><h3>للاستخدام المريح</h3>
 <p>المكملات الزائدة تسبب فرط كالسيوم.</p>
 </aside>
 <h2 id="sub-326">الوصفة البديلة أو العالمية</h2>
-<h2 id="sub-327">الوصفة: سلمون مع خضار مشوية</h2>
+<div class="meal"><div class="meal-copy"><h2 id="sub-327">الوصفة: سلمون مع خضار مشوية</h2>
 <p><strong>المكوّنات:</strong> سلمون، كوسا، فلفل، زيت زيتون، أعشاب.</p>
 <p><strong>طريقة التحضير:</strong> يخبز السلمون والخضار.</p>
 <p><strong>التحليل الكيميائي والغذائي:</strong> سمك دهني غني بـD وEPA/DHA بحسب النوع.</p>
-<p><strong>التعديل الصحي:</strong> تراعى الحصة والزئبق والحمل.</p>
+<p><strong>التعديل الصحي:</strong> تراعى الحصة والزئبق والحمل.</p></div><figure class="meal-photo"><a href="./public/recipes/sub-327.webp" aria-label="تكبير صورة سلمون مع خضار مشوية"><img src="./public/recipes/sub-327.webp" loading="lazy" decoding="async" width="472" height="352" alt="سلمون مع خضار مشوية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v8M6 10h8m1 1 6 6"/></svg></a><figcaption>صورة توضيحية مولّدة بالذكاء الاصطناعي</figcaption></figure></div>
 <aside class="callout"><h3>للاستخدام المريح</h3>
 <p>لا يساوي الطبق جرعة علاجية.</p>
 </aside>
@@ -2448,20 +2467,20 @@ h1,h2,h3,.stat strong,.brand strong,.card-main strong,.btn,.sidebar h3{font-fami
 <p>إذا كان المرض في هجمة، أو ترافق مع حمل أو مرض كلوي أو قصور قلب أو علاج مضاد للتخثر، فالوصفة تحتاج تخصيصًا. لا تُستخدم هذه الصفحة لتعديل الدواء.</p>
 </aside>
 <h2 id="sub-334">الوصفة الشرقية الرئيسية</h2>
-<h2 id="sub-335">الوصفة: طاجن خضار ولحم قليل الدهن</h2>
+<div class="meal"><div class="meal-copy"><h2 id="sub-335">الوصفة: طاجن خضار ولحم قليل الدهن</h2>
 <p><strong>المكوّنات:</strong> كوسا، جزر، باذنجان، لحم قليل، أعشاب، زيت قليل.</p>
 <p><strong>طريقة التحضير:</strong> تطهى الخضار واللحم دون صلصات كحولية أو مكعبات.</p>
 <p><strong>التحليل الكيميائي والغذائي:</strong> بروتين وألياف ودهون غير مشبعة في وجبة غير مصنعة.</p>
-<p><strong>التعديل الصحي:</strong> تضبط البروتين والملح عند الاستسقاء أو التليف.</p>
+<p><strong>التعديل الصحي:</strong> تضبط البروتين والملح عند الاستسقاء أو التليف.</p></div><figure class="meal-photo"><a href="./public/recipes/sub-335.webp" aria-label="تكبير صورة طاجن خضار ولحم قليل الدهن"><img src="./public/recipes/sub-335.webp" loading="lazy" decoding="async" width="472" height="352" alt="طاجن خضار ولحم قليل الدهن"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v8M6 10h8m1 1 6 6"/></svg></a><figcaption>صورة توضيحية مولّدة بالذكاء الاصطناعي</figcaption></figure></div>
 <aside class="callout"><h3>للاستخدام المريح</h3>
 <p>تجنب الكحول والمكملات العشبية غير المراجعة.</p>
 </aside>
 <h2 id="sub-336">الوصفة البديلة أو العالمية</h2>
-<h2 id="sub-337">الوصفة: شوربة عدس مع سلطة</h2>
+<div class="meal"><div class="meal-copy"><h2 id="sub-337">الوصفة: شوربة عدس مع سلطة</h2>
 <p><strong>المكوّنات:</strong> عدس، جزر، كوسا، بقدونس، سلطة قليلة الملح.</p>
 <p><strong>طريقة التحضير:</strong> تطهى وتهرس جزئيًا.</p>
 <p><strong>التحليل الكيميائي والغذائي:</strong> ألياف وفولات وبروتين نباتي.</p>
-<p><strong>التعديل الصحي:</strong> تخصص البروتين والصوديوم حسب الكبد والكلى.</p>
+<p><strong>التعديل الصحي:</strong> تخصص البروتين والصوديوم حسب الكبد والكلى.</p></div><figure class="meal-photo"><a href="./public/recipes/sub-337.webp" aria-label="تكبير صورة شوربة عدس مع سلطة"><img src="./public/recipes/sub-337.webp" loading="lazy" decoding="async" width="472" height="352" alt="شوربة عدس مع سلطة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v8M6 10h8m1 1 6 6"/></svg></a><figcaption>صورة توضيحية مولّدة بالذكاء الاصطناعي</figcaption></figure></div>
 <aside class="callout"><h3>للاستخدام المريح</h3>
 <p>قيء دموي أو يرقان أو ارتباك حالة عاجلة.</p>
 </aside>
@@ -2507,20 +2526,20 @@ h1,h2,h3,.stat strong,.brand strong,.card-main strong,.btn,.sidebar h3{font-fami
 <p>إذا كان المرض في هجمة، أو ترافق مع حمل أو مرض كلوي أو قصور قلب أو علاج مضاد للتخثر، فالوصفة تحتاج تخصيصًا. لا تُستخدم هذه الصفحة لتعديل الدواء.</p>
 </aside>
 <h2 id="sub-344">الوصفة الشرقية الرئيسية</h2>
-<h2 id="sub-345">الوصفة: برغل بالخضار والحمص</h2>
+<div class="meal"><div class="meal-copy"><h2 id="sub-345">الوصفة: برغل بالخضار والحمص</h2>
 <p><strong>المكوّنات:</strong> برغل، حمص، كوسا، فلفل، بقدونس، زيت زيتون قليل.</p>
 <p><strong>طريقة التحضير:</strong> تطهى الخضار ويخلط البرغل بالحمص في حصة واضحة.</p>
 <p><strong>التحليل الكيميائي والغذائي:</strong> ألياف وبروتين نباتي وحبوب أقل تصنيعًا من الخبز الأبيض.</p>
-<p><strong>التعديل الصحي:</strong> يقلل البرغل أو الحمص عند الحاجة ويضاف بروتين مناسب.</p>
+<p><strong>التعديل الصحي:</strong> يقلل البرغل أو الحمص عند الحاجة ويضاف بروتين مناسب.</p></div><figure class="meal-photo"><a href="./public/recipes/sub-345.webp" aria-label="تكبير صورة برغل بالخضار والحمص"><img src="./public/recipes/sub-345.webp" loading="lazy" decoding="async" width="472" height="352" alt="برغل بالخضار والحمص"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v8M6 10h8m1 1 6 6"/></svg></a><figcaption>صورة توضيحية مولّدة بالذكاء الاصطناعي</figcaption></figure></div>
 <aside class="callout"><h3>للاستخدام المريح</h3>
 <p>الوصفة داعمة وليست بديلًا عن فحص السكر والمتابعة.</p>
 </aside>
 <h2 id="sub-346">الوصفة البديلة أو العالمية</h2>
-<h2 id="sub-347">الوصفة: بيض مع سبانخ وخبز كامل</h2>
+<div class="meal"><div class="meal-copy"><h2 id="sub-347">الوصفة: بيض مع سبانخ وخبز كامل</h2>
 <p><strong>المكوّنات:</strong> بيض، سبانخ، طماطم اختيارية، خبز كامل صغير.</p>
 <p><strong>طريقة التحضير:</strong> تطهى السبانخ ويضاف البيض حتى ينضج.</p>
 <p><strong>التحليل الكيميائي والغذائي:</strong> بروتين وفولات وألياف مع كربوهيدرات محسوبة.</p>
-<p><strong>التعديل الصحي:</strong> تؤكل الفاكهة كاملة بدل العصير.</p>
+<p><strong>التعديل الصحي:</strong> تؤكل الفاكهة كاملة بدل العصير.</p></div><figure class="meal-photo"><a href="./public/recipes/sub-347.webp" aria-label="تكبير صورة بيض مع سبانخ وخبز كامل"><img src="./public/recipes/sub-347.webp" loading="lazy" decoding="async" width="472" height="352" alt="بيض مع سبانخ وخبز كامل"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v8M6 10h8m1 1 6 6"/></svg></a><figcaption>صورة توضيحية مولّدة بالذكاء الاصطناعي</figcaption></figure></div>
 <aside class="callout"><h3>للاستخدام المريح</h3>
 <p>تراقب الاستجابة عند تغيير الحصة.</p>
 </aside>
@@ -2566,20 +2585,20 @@ h1,h2,h3,.stat strong,.brand strong,.card-main strong,.btn,.sidebar h3{font-fami
 <p>إذا كان المرض في هجمة، أو ترافق مع حمل أو مرض كلوي أو قصور قلب أو علاج مضاد للتخثر، فالوصفة تحتاج تخصيصًا. لا تُستخدم هذه الصفحة لتعديل الدواء.</p>
 </aside>
 <h2 id="sub-354">الوصفة الشرقية الرئيسية</h2>
-<h2 id="sub-355">الوصفة: مجدرة ملونة بالخضار</h2>
+<div class="meal"><div class="meal-copy"><h2 id="sub-355">الوصفة: مجدرة ملونة بالخضار</h2>
 <p><strong>المكوّنات:</strong> عدس، برغل أو أرز بكمية صغيرة، باذنجان مشوي، بقدونس، لبن.</p>
 <p><strong>طريقة التحضير:</strong> تخبز الخضار ويقدم العدس والحبوب بحصة موزونة.</p>
 <p><strong>التحليل الكيميائي والغذائي:</strong> ألياف وبروتين ومغنيسيوم مع دهون أقل من القلي.</p>
-<p><strong>التعديل الصحي:</strong> تراعى الشهية والاحتياجات ولا تستخدم حمية تجويع.</p>
+<p><strong>التعديل الصحي:</strong> تراعى الشهية والاحتياجات ولا تستخدم حمية تجويع.</p></div><figure class="meal-photo"><a href="./public/recipes/sub-355.webp" aria-label="تكبير صورة مجدرة ملونة بالخضار"><img src="./public/recipes/sub-355.webp" loading="lazy" decoding="async" width="472" height="352" alt="مجدرة ملونة بالخضار"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v8M6 10h8m1 1 6 6"/></svg></a><figcaption>صورة توضيحية مولّدة بالذكاء الاصطناعي</figcaption></figure></div>
 <aside class="callout"><h3>للاستخدام المريح</h3>
 <p>الدواء والخصوبة وخطة الحمل تحتاج متابعة.</p>
 </aside>
 <h2 id="sub-356">الوصفة البديلة أو العالمية</h2>
-<h2 id="sub-357">الوصفة: سلطة حمص وبيض</h2>
+<div class="meal"><div class="meal-copy"><h2 id="sub-357">الوصفة: سلطة حمص وبيض</h2>
 <p><strong>المكوّنات:</strong> حمص، بيض، خيار، جرجير، فلفل، زيت زيتون قليل.</p>
 <p><strong>طريقة التحضير:</strong> تسلق البيوض وتخلط المكونات.</p>
 <p><strong>التحليل الكيميائي والغذائي:</strong> بروتين وألياف ودهون غير مشبعة في طبق مشبع.</p>
-<p><strong>التعديل الصحي:</strong> تضبط الحصة عند ارتفاع السكر.</p>
+<p><strong>التعديل الصحي:</strong> تضبط الحصة عند ارتفاع السكر.</p></div><figure class="meal-photo"><a href="./public/recipes/sub-357.webp" aria-label="تكبير صورة سلطة حمص وبيض"><img src="./public/recipes/sub-357.webp" loading="lazy" decoding="async" width="472" height="352" alt="سلطة حمص وبيض"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v8M6 10h8m1 1 6 6"/></svg></a><figcaption>صورة توضيحية مولّدة بالذكاء الاصطناعي</figcaption></figure></div>
 <aside class="callout"><h3>للاستخدام المريح</h3>
 <p>الحمل المخطط يستلزم مناقشة المكملات والنظام.</p>
 </aside>
@@ -2625,20 +2644,20 @@ h1,h2,h3,.stat strong,.brand strong,.card-main strong,.btn,.sidebar h3{font-fami
 <p>إذا كان المرض في هجمة، أو ترافق مع حمل أو مرض كلوي أو قصور قلب أو علاج مضاد للتخثر، فالوصفة تحتاج تخصيصًا. لا تُستخدم هذه الصفحة لتعديل الدواء.</p>
 </aside>
 <h2 id="sub-364">الوصفة الشرقية الرئيسية</h2>
-<h2 id="sub-365">الوصفة: صيادية سمك وخضار مخبوزة</h2>
+<div class="meal"><div class="meal-copy"><h2 id="sub-365">الوصفة: صيادية سمك وخضار مخبوزة</h2>
 <p><strong>المكوّنات:</strong> سمك، برغل، بصل مخبوز، فلفل، بقدونس، زيت قليل.</p>
 <p><strong>طريقة التحضير:</strong> يخبز السمك والخضار ويقدم البرغل بحصة صغيرة.</p>
 <p><strong>التحليل الكيميائي والغذائي:</strong> بروتين ودهون بحرية محتملة وألياف دون سكر سائل.</p>
-<p><strong>التعديل الصحي:</strong> يقلل البرغل عند الحاجة ويمنع القلي.</p>
+<p><strong>التعديل الصحي:</strong> يقلل البرغل عند الحاجة ويمنع القلي.</p></div><figure class="meal-photo"><a href="./public/recipes/sub-365.webp" aria-label="تكبير صورة صيادية سمك وخضار مخبوزة"><img src="./public/recipes/sub-365.webp" loading="lazy" decoding="async" width="472" height="352" alt="صيادية سمك وخضار مخبوزة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v8M6 10h8m1 1 6 6"/></svg></a><figcaption>صورة توضيحية مولّدة بالذكاء الاصطناعي</figcaption></figure></div>
 <aside class="callout"><h3>للاستخدام المريح</h3>
 <p>السمك المعلب قد يكون مالحًا.</p>
 </aside>
 <h2 id="sub-366">الوصفة البديلة أو العالمية</h2>
-<h2 id="sub-367">الوصفة: لبن بالخيار والشوفان المالح</h2>
+<div class="meal"><div class="meal-copy"><h2 id="sub-367">الوصفة: لبن بالخيار والشوفان المالح</h2>
 <p><strong>المكوّنات:</strong> لبن، خيار، شوفان محمص قليل، نعناع، جوز صغير.</p>
 <p><strong>طريقة التحضير:</strong> يخلط اللبن بالخيار ويضاف الشوفان والجوز.</p>
 <p><strong>التحليل الكيميائي والغذائي:</strong> بروتين وألياف ودهون غير مشبعة.</p>
-<p><strong>التعديل الصحي:</strong> تضبط كمية الجوز واللبن.</p>
+<p><strong>التعديل الصحي:</strong> تضبط كمية الجوز واللبن.</p></div><figure class="meal-photo"><a href="./public/recipes/sub-367.webp" aria-label="تكبير صورة لبن بالخيار والشوفان المالح"><img src="./public/recipes/sub-367.webp" loading="lazy" decoding="async" width="472" height="352" alt="لبن بالخيار والشوفان المالح"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v8M6 10h8m1 1 6 6"/></svg></a><figcaption>صورة توضيحية مولّدة بالذكاء الاصطناعي</figcaption></figure></div>
 <aside class="callout"><h3>للاستخدام المريح</h3>
 <p>ارتفاع شديد جدًا قد يحتاج تقييمًا عاجلًا وليس وصفة.</p>
 </aside>
@@ -2684,20 +2703,20 @@ h1,h2,h3,.stat strong,.brand strong,.card-main strong,.btn,.sidebar h3{font-fami
 <p>إذا كان المرض في هجمة، أو ترافق مع حمل أو مرض كلوي أو قصور قلب أو علاج مضاد للتخثر، فالوصفة تحتاج تخصيصًا. لا تُستخدم هذه الصفحة لتعديل الدواء.</p>
 </aside>
 <h2 id="sub-374">الوصفة الشرقية الرئيسية</h2>
-<h2 id="sub-375">الوصفة: سلمون أو سردين مع تبولة</h2>
+<div class="meal"><div class="meal-copy"><h2 id="sub-375">الوصفة: سلمون أو سردين مع تبولة</h2>
 <p><strong>المكوّنات:</strong> سمك، بقدونس، برغل، خيار، طماطم، لبن اختياري.</p>
 <p><strong>طريقة التحضير:</strong> يخبز السمك وتخلط التبولة بحصة معتدلة.</p>
 <p><strong>التحليل الكيميائي والغذائي:</strong> بروتين وD وB12 وأوميغا-3 محتملة وكالسيوم بحسب اللبن.</p>
-<p><strong>التعديل الصحي:</strong> يضبط الصوديوم ويختار السمك المناسب.</p>
+<p><strong>التعديل الصحي:</strong> يضبط الصوديوم ويختار السمك المناسب.</p></div><figure class="meal-photo"><a href="./public/recipes/sub-375.webp" aria-label="تكبير صورة سلمون أو سردين مع تبولة"><img src="./public/recipes/sub-375.webp" loading="lazy" decoding="async" width="472" height="352" alt="سلمون أو سردين مع تبولة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v8M6 10h8m1 1 6 6"/></svg></a><figcaption>صورة توضيحية مولّدة بالذكاء الاصطناعي</figcaption></figure></div>
 <aside class="callout"><h3>للاستخدام المريح</h3>
 <p>الأعراض الجديدة أو النزف بعد انقطاع الطمث تحتاج تقييمًا.</p>
 </aside>
 <h2 id="sub-376">الوصفة البديلة أو العالمية</h2>
-<h2 id="sub-377">الوصفة: شوربة عدس بالسبانخ</h2>
+<div class="meal"><div class="meal-copy"><h2 id="sub-377">الوصفة: شوربة عدس بالسبانخ</h2>
 <p><strong>المكوّنات:</strong> عدس، سبانخ، جزر، كمون، زيت زيتون قليل.</p>
 <p><strong>طريقة التحضير:</strong> تطهى المكونات وتهرس جزئيًا.</p>
 <p><strong>التحليل الكيميائي والغذائي:</strong> ألياف وحديد وفولات ومغنيسيوم.</p>
-<p><strong>التعديل الصحي:</strong> يضاف فيتامين C من فلفل أو ليمون عند التحمل.</p>
+<p><strong>التعديل الصحي:</strong> يضاف فيتامين C من فلفل أو ليمون عند التحمل.</p></div><figure class="meal-photo"><a href="./public/recipes/sub-377.webp" aria-label="تكبير صورة شوربة عدس بالسبانخ"><img src="./public/recipes/sub-377.webp" loading="lazy" decoding="async" width="472" height="352" alt="شوربة عدس بالسبانخ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v8M6 10h8m1 1 6 6"/></svg></a><figcaption>صورة توضيحية مولّدة بالذكاء الاصطناعي</figcaption></figure></div>
 <aside class="callout"><h3>للاستخدام المريح</h3>
 <p>المكملات الهرمونية لا تستبدل بوصفة.</p>
 </aside>
@@ -2743,20 +2762,20 @@ h1,h2,h3,.stat strong,.brand strong,.card-main strong,.btn,.sidebar h3{font-fami
 <p>إذا كان المرض في هجمة، أو ترافق مع حمل أو مرض كلوي أو قصور قلب أو علاج مضاد للتخثر، فالوصفة تحتاج تخصيصًا. لا تُستخدم هذه الصفحة لتعديل الدواء.</p>
 </aside>
 <h2 id="sub-384">الوصفة الشرقية الرئيسية</h2>
-<h2 id="sub-385">الوصفة: لبن خالٍ من اللاكتوز بالخيار والنعناع</h2>
+<div class="meal"><div class="meal-copy"><h2 id="sub-385">الوصفة: لبن خالٍ من اللاكتوز بالخيار والنعناع</h2>
 <p><strong>المكوّنات:</strong> لبن خالٍ من اللاكتوز، خيار، نعناع، شوفان محمص قليل.</p>
 <p><strong>طريقة التحضير:</strong> يخلط ويقدم باردًا.</p>
 <p><strong>التحليل الكيميائي والغذائي:</strong> كالسيوم وبروتين وقوام رطب دون حمل لاكتوز كبير.</p>
-<p><strong>التعديل الصحي:</strong> يختبر الشخص الكمية المناسبة.</p>
+<p><strong>التعديل الصحي:</strong> يختبر الشخص الكمية المناسبة.</p></div><figure class="meal-photo"><a href="./public/recipes/sub-385.webp" aria-label="تكبير صورة لبن خالٍ من اللاكتوز بالخيار والنعناع"><img src="./public/recipes/sub-385.webp" loading="lazy" decoding="async" width="472" height="352" alt="لبن خالٍ من اللاكتوز بالخيار والنعناع"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v8M6 10h8m1 1 6 6"/></svg></a><figcaption>صورة توضيحية مولّدة بالذكاء الاصطناعي</figcaption></figure></div>
 <aside class="callout"><h3>للاستخدام المريح</h3>
 <p>الحساسية من بروتين الحليب مختلفة وتحتاج منعًا طبيًا.</p>
 </aside>
 <h2 id="sub-386">الوصفة البديلة أو العالمية</h2>
-<h2 id="sub-387">الوصفة: شوربة خضار بحليب نباتي مدعم</h2>
+<div class="meal"><div class="meal-copy"><h2 id="sub-387">الوصفة: شوربة خضار بحليب نباتي مدعم</h2>
 <p><strong>المكوّنات:</strong> كوسا، جزر، حليب نباتي مدعم بالكالسيوم، شوفان.</p>
 <p><strong>طريقة التحضير:</strong> تطهى الخضار وتهرس مع الحليب المدعم.</p>
 <p><strong>التحليل الكيميائي والغذائي:</strong> ألياف وسوائل وكالسيوم محتمل.</p>
-<p><strong>التعديل الصحي:</strong> تقرأ بطاقة السكر والبروتين والكالسيوم.</p>
+<p><strong>التعديل الصحي:</strong> تقرأ بطاقة السكر والبروتين والكالسيوم.</p></div><figure class="meal-photo"><a href="./public/recipes/sub-387.webp" aria-label="تكبير صورة شوربة خضار بحليب نباتي مدعم"><img src="./public/recipes/sub-387.webp" loading="lazy" decoding="async" width="472" height="352" alt="شوربة خضار بحليب نباتي مدعم"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v8M6 10h8m1 1 6 6"/></svg></a><figcaption>صورة توضيحية مولّدة بالذكاء الاصطناعي</figcaption></figure></div>
 <aside class="callout"><h3>للاستخدام المريح</h3>
 <p>لا يحذف الحليب من الطفل دون بديل غذائي.</p>
 </aside>
@@ -2802,20 +2821,20 @@ h1,h2,h3,.stat strong,.brand strong,.card-main strong,.btn,.sidebar h3{font-fami
 <p>إذا كان المرض في هجمة، أو ترافق مع حمل أو مرض كلوي أو قصور قلب أو علاج مضاد للتخثر، فالوصفة تحتاج تخصيصًا. لا تُستخدم هذه الصفحة لتعديل الدواء.</p>
 </aside>
 <h2 id="sub-394">الوصفة الشرقية الرئيسية</h2>
-<h2 id="sub-395">الوصفة: تبولة بالبرغل والحمص</h2>
+<div class="meal"><div class="meal-copy"><h2 id="sub-395">الوصفة: تبولة بالبرغل والحمص</h2>
 <p><strong>المكوّنات:</strong> برغل، بقدونس، خيار، طماطم، حمص، ليمون، زيت قليل.</p>
 <p><strong>طريقة التحضير:</strong> ينقع البرغل ويخلط بالخضار والحمص.</p>
 <p><strong>التحليل الكيميائي والغذائي:</strong> ألياف من الحبوب والبقول والخضار.</p>
-<p><strong>التعديل الصحي:</strong> تزداد الألياف ببطء وتراعى الهجمة.</p>
+<p><strong>التعديل الصحي:</strong> تزداد الألياف ببطء وتراعى الهجمة.</p></div><figure class="meal-photo"><a href="./public/recipes/sub-395.webp" aria-label="تكبير صورة تبولة بالبرغل والحمص"><img src="./public/recipes/sub-395.webp" loading="lazy" decoding="async" width="472" height="352" alt="تبولة بالبرغل والحمص"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v8M6 10h8m1 1 6 6"/></svg></a><figcaption>صورة توضيحية مولّدة بالذكاء الاصطناعي</figcaption></figure></div>
 <aside class="callout"><h3>للاستخدام المريح</h3>
 <p>ألم شديد وحمى لا ينتظران تجربة ألياف.</p>
 </aside>
 <h2 id="sub-396">الوصفة البديلة أو العالمية</h2>
-<h2 id="sub-397">الوصفة: شوربة خضار وفاصوليا</h2>
+<div class="meal"><div class="meal-copy"><h2 id="sub-397">الوصفة: شوربة خضار وفاصوليا</h2>
 <p><strong>المكوّنات:</strong> فاصوليا، كوسا، جزر، شوفان أو شعير، أعشاب.</p>
 <p><strong>طريقة التحضير:</strong> تطهى حتى اللين.</p>
 <p><strong>التحليل الكيميائي والغذائي:</strong> ماء وألياف وبروتين نباتي.</p>
-<p><strong>التعديل الصحي:</strong> تقلل الحصة عند الغازات أو IBS.</p>
+<p><strong>التعديل الصحي:</strong> تقلل الحصة عند الغازات أو IBS.</p></div><figure class="meal-photo"><a href="./public/recipes/sub-397.webp" aria-label="تكبير صورة شوربة خضار وفاصوليا"><img src="./public/recipes/sub-397.webp" loading="lazy" decoding="async" width="472" height="352" alt="شوربة خضار وفاصوليا"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v8M6 10h8m1 1 6 6"/></svg></a><figcaption>صورة توضيحية مولّدة بالذكاء الاصطناعي</figcaption></figure></div>
 <aside class="callout"><h3>للاستخدام المريح</h3>
 <p>تحدد الألياف بعد التهاب حاد.</p>
 </aside>
@@ -2861,20 +2880,20 @@ h1,h2,h3,.stat strong,.brand strong,.card-main strong,.btn,.sidebar h3{font-fami
 <p>إذا كان المرض في هجمة، أو ترافق مع حمل أو مرض كلوي أو قصور قلب أو علاج مضاد للتخثر، فالوصفة تحتاج تخصيصًا. لا تُستخدم هذه الصفحة لتعديل الدواء.</p>
 </aside>
 <h2 id="sub-404">الوصفة الشرقية الرئيسية</h2>
-<h2 id="sub-405">الوصفة: طاجن كوسا ودجاج</h2>
+<div class="meal"><div class="meal-copy"><h2 id="sub-405">الوصفة: طاجن كوسا ودجاج</h2>
 <p><strong>المكوّنات:</strong> كوسا، دجاج منزوع الجلد، جزر، أرز قليل، أعشاب.</p>
 <p><strong>طريقة التحضير:</strong> يخبز أو يطهى دون قلي.</p>
 <p><strong>التحليل الكيميائي والغذائي:</strong> بروتين وخضار مع دهون محدودة.</p>
-<p><strong>التعديل الصحي:</strong> توزع الدهون على اليوم بدل وجبة ضخمة.</p>
+<p><strong>التعديل الصحي:</strong> توزع الدهون على اليوم بدل وجبة ضخمة.</p></div><figure class="meal-photo"><a href="./public/recipes/sub-405.webp" aria-label="تكبير صورة طاجن كوسا ودجاج"><img src="./public/recipes/sub-405.webp" loading="lazy" decoding="async" width="472" height="352" alt="طاجن كوسا ودجاج"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v8M6 10h8m1 1 6 6"/></svg></a><figcaption>صورة توضيحية مولّدة بالذكاء الاصطناعي</figcaption></figure></div>
 <aside class="callout"><h3>للاستخدام المريح</h3>
 <p>ألم شديد في الربع العلوي أو اصفرار يحتاج تقييمًا.</p>
 </aside>
 <h2 id="sub-406">الوصفة البديلة أو العالمية</h2>
-<h2 id="sub-407">الوصفة: سمك مشوي مع بطاطا وخضار</h2>
+<div class="meal"><div class="meal-copy"><h2 id="sub-407">الوصفة: سمك مشوي مع بطاطا وخضار</h2>
 <p><strong>المكوّنات:</strong> سمك، بطاطا مشوية، فاصوليا خضراء، زيت قليل.</p>
 <p><strong>طريقة التحضير:</strong> يخبز السمك والخضار.</p>
 <p><strong>التحليل الكيميائي والغذائي:</strong> بروتين ودهون قليلة وألياف.</p>
-<p><strong>التعديل الصحي:</strong> تضبط البطاطا في السكري.</p>
+<p><strong>التعديل الصحي:</strong> تضبط البطاطا في السكري.</p></div><figure class="meal-photo"><a href="./public/recipes/sub-407.webp" aria-label="تكبير صورة سمك مشوي مع بطاطا وخضار"><img src="./public/recipes/sub-407.webp" loading="lazy" decoding="async" width="472" height="352" alt="سمك مشوي مع بطاطا وخضار"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v8M6 10h8m1 1 6 6"/></svg></a><figcaption>صورة توضيحية مولّدة بالذكاء الاصطناعي</figcaption></figure></div>
 <aside class="callout"><h3>للاستخدام المريح</h3>
 <p>الإنقاص السريع للوزن قد يزيد الحصوات.</p>
 </aside>
@@ -2920,20 +2939,20 @@ h1,h2,h3,.stat strong,.brand strong,.card-main strong,.btn,.sidebar h3{font-fami
 <p>إذا كان المرض في هجمة، أو ترافق مع حمل أو مرض كلوي أو قصور قلب أو علاج مضاد للتخثر، فالوصفة تحتاج تخصيصًا. لا تُستخدم هذه الصفحة لتعديل الدواء.</p>
 </aside>
 <h2 id="sub-414">الوصفة الشرقية الرئيسية</h2>
-<h2 id="sub-415">الوصفة: شوربة قرع وشوفان</h2>
+<div class="meal"><div class="meal-copy"><h2 id="sub-415">الوصفة: شوربة قرع وشوفان</h2>
 <p><strong>المكوّنات:</strong> قرع، شوفان، جزر، شبت، ماء أو مرق منزلي.</p>
 <p><strong>طريقة التحضير:</strong> تطهى وتهرس جزئيًا.</p>
 <p><strong>التحليل الكيميائي والغذائي:</strong> قوام لين وبيتا-غلوكان وكاروتينات.</p>
-<p><strong>التعديل الصحي:</strong> تحذف الحمضيات والحار إن أزعجا.</p>
+<p><strong>التعديل الصحي:</strong> تحذف الحمضيات والحار إن أزعجا.</p></div><figure class="meal-photo"><a href="./public/recipes/sub-415.webp" aria-label="تكبير صورة شوربة قرع وشوفان"><img src="./public/recipes/sub-415.webp" loading="lazy" decoding="async" width="472" height="352" alt="شوربة قرع وشوفان"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v8M6 10h8m1 1 6 6"/></svg></a><figcaption>صورة توضيحية مولّدة بالذكاء الاصطناعي</figcaption></figure></div>
 <aside class="callout"><h3>للاستخدام المريح</h3>
 <p>البراز الأسود أو القيء الدموي يحتاج رعاية.</p>
 </aside>
 <h2 id="sub-416">الوصفة البديلة أو العالمية</h2>
-<h2 id="sub-417">الوصفة: أرز بالدجاج واللبن</h2>
+<div class="meal"><div class="meal-copy"><h2 id="sub-417">الوصفة: أرز بالدجاج واللبن</h2>
 <p><strong>المكوّنات:</strong> أرز، دجاج، لبن مبستر، خيار، نعناع اختياري.</p>
 <p><strong>طريقة التحضير:</strong> تقدم وجبة صغيرة غير دهنية.</p>
 <p><strong>التحليل الكيميائي والغذائي:</strong> بروتين وسوائل وقوام لطيف.</p>
-<p><strong>التعديل الصحي:</strong> يجرب اللبن حسب التحمل.</p>
+<p><strong>التعديل الصحي:</strong> يجرب اللبن حسب التحمل.</p></div><figure class="meal-photo"><a href="./public/recipes/sub-417.webp" aria-label="تكبير صورة أرز بالدجاج واللبن"><img src="./public/recipes/sub-417.webp" loading="lazy" decoding="async" width="472" height="352" alt="أرز بالدجاج واللبن"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v8M6 10h8m1 1 6 6"/></svg></a><figcaption>صورة توضيحية مولّدة بالذكاء الاصطناعي</figcaption></figure></div>
 <aside class="callout"><h3>للاستخدام المريح</h3>
 <p>لا توقف الدواء الموصوف.</p>
 </aside>
@@ -2979,20 +2998,20 @@ h1,h2,h3,.stat strong,.brand strong,.card-main strong,.btn,.sidebar h3{font-fami
 <p>إذا كان المرض في هجمة، أو ترافق مع حمل أو مرض كلوي أو قصور قلب أو علاج مضاد للتخثر، فالوصفة تحتاج تخصيصًا. لا تُستخدم هذه الصفحة لتعديل الدواء.</p>
 </aside>
 <h2 id="sub-424">الوصفة الشرقية الرئيسية</h2>
-<h2 id="sub-425">الوصفة: أرز ودجاج وخضار صغيرة</h2>
+<div class="meal"><div class="meal-copy"><h2 id="sub-425">الوصفة: أرز ودجاج وخضار صغيرة</h2>
 <p><strong>المكوّنات:</strong> أرز، دجاج، كوسا، جزر، مرق منزلي، زيت قليل.</p>
 <p><strong>طريقة التحضير:</strong> تطهى وجبات صغيرة موزعة.</p>
 <p><strong>التحليل الكيميائي والغذائي:</strong> طاقة وبروتين وقوام سهل مع دهون معتدلة.</p>
-<p><strong>التعديل الصحي:</strong> تضبط الدهون والإنزيمات مع المختص.</p>
+<p><strong>التعديل الصحي:</strong> تضبط الدهون والإنزيمات مع المختص.</p></div><figure class="meal-photo"><a href="./public/recipes/sub-425.webp" aria-label="تكبير صورة أرز ودجاج وخضار صغيرة"><img src="./public/recipes/sub-425.webp" loading="lazy" decoding="async" width="472" height="352" alt="أرز ودجاج وخضار صغيرة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v8M6 10h8m1 1 6 6"/></svg></a><figcaption>صورة توضيحية مولّدة بالذكاء الاصطناعي</figcaption></figure></div>
 <aside class="callout"><h3>للاستخدام المريح</h3>
 <p>ألم شديد أو قيء أو جفاف يحتاج رعاية.</p>
 </aside>
 <h2 id="sub-426">الوصفة البديلة أو العالمية</h2>
-<h2 id="sub-427">الوصفة: شوربة عدس مهروسة بحصة صغيرة</h2>
+<div class="meal"><div class="meal-copy"><h2 id="sub-427">الوصفة: شوربة عدس مهروسة بحصة صغيرة</h2>
 <p><strong>المكوّنات:</strong> عدس، جزر، كوسا، شوفان، كمون.</p>
 <p><strong>طريقة التحضير:</strong> تطهى وتهرس لاختبار التحمل.</p>
 <p><strong>التحليل الكيميائي والغذائي:</strong> بروتين نباتي وألياف وطاقة.</p>
-<p><strong>التعديل الصحي:</strong> تقلل البقول إذا زاد الانتفاخ.</p>
+<p><strong>التعديل الصحي:</strong> تقلل البقول إذا زاد الانتفاخ.</p></div><figure class="meal-photo"><a href="./public/recipes/sub-427.webp" aria-label="تكبير صورة شوربة عدس مهروسة بحصة صغيرة"><img src="./public/recipes/sub-427.webp" loading="lazy" decoding="async" width="472" height="352" alt="شوربة عدس مهروسة بحصة صغيرة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v8M6 10h8m1 1 6 6"/></svg></a><figcaption>صورة توضيحية مولّدة بالذكاء الاصطناعي</figcaption></figure></div>
 <aside class="callout"><h3>للاستخدام المريح</h3>
 <p>الحمية لا تستبدل إنزيمات البنكرياس.</p>
 </aside>
@@ -3038,20 +3057,20 @@ h1,h2,h3,.stat strong,.brand strong,.card-main strong,.btn,.sidebar h3{font-fami
 <p>إذا كان المرض في هجمة، أو ترافق مع حمل أو مرض كلوي أو قصور قلب أو علاج مضاد للتخثر، فالوصفة تحتاج تخصيصًا. لا تُستخدم هذه الصفحة لتعديل الدواء.</p>
 </aside>
 <h2 id="sub-434">الوصفة الشرقية الرئيسية</h2>
-<h2 id="sub-435">الوصفة: أرز بالدجاج والجزر</h2>
+<div class="meal"><div class="meal-copy"><h2 id="sub-435">الوصفة: أرز بالدجاج والجزر</h2>
 <p><strong>المكوّنات:</strong> أرز، دجاج، جزر، كوسا، مرق منزلي.</p>
 <p><strong>طريقة التحضير:</strong> تطهى المكونات جيدًا وتقدم وجبات صغيرة.</p>
 <p><strong>التحليل الكيميائي والغذائي:</strong> طاقة وبروتين وقوام لين.</p>
-<p><strong>التعديل الصحي:</strong> تضاف الألياف تدريجيًا بعد التحسن.</p>
+<p><strong>التعديل الصحي:</strong> تضاف الألياف تدريجيًا بعد التحسن.</p></div><figure class="meal-photo"><a href="./public/recipes/sub-435.webp" aria-label="تكبير صورة أرز بالدجاج والجزر"><img src="./public/recipes/sub-435.webp" loading="lazy" decoding="async" width="472" height="352" alt="أرز بالدجاج والجزر"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v8M6 10h8m1 1 6 6"/></svg></a><figcaption>صورة توضيحية مولّدة بالذكاء الاصطناعي</figcaption></figure></div>
 <aside class="callout"><h3>للاستخدام المريح</h3>
 <p>دم أو حرارة أو جفاف يحتاج تقييمًا.</p>
 </aside>
 <h2 id="sub-436">الوصفة البديلة أو العالمية</h2>
-<h2 id="sub-437">الوصفة: بطاطا مهروسة مع لبن خالٍ من اللاكتوز</h2>
+<div class="meal"><div class="meal-copy"><h2 id="sub-437">الوصفة: بطاطا مهروسة مع لبن خالٍ من اللاكتوز</h2>
 <p><strong>المكوّنات:</strong> بطاطا، لبن مناسب، زيت قليل، شبت.</p>
 <p><strong>طريقة التحضير:</strong> تهرس وتقدم دافئة.</p>
 <p><strong>التحليل الكيميائي والغذائي:</strong> طاقة وقوام سهل.</p>
-<p><strong>التعديل الصحي:</strong> يحدد البوتاسيوم في CKD.</p>
+<p><strong>التعديل الصحي:</strong> يحدد البوتاسيوم في CKD.</p></div><figure class="meal-photo"><a href="./public/recipes/sub-437.webp" aria-label="تكبير صورة بطاطا مهروسة مع لبن خالٍ من اللاكتوز"><img src="./public/recipes/sub-437.webp" loading="lazy" decoding="async" width="472" height="352" alt="بطاطا مهروسة مع لبن خالٍ من اللاكتوز"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v8M6 10h8m1 1 6 6"/></svg></a><figcaption>صورة توضيحية مولّدة بالذكاء الاصطناعي</figcaption></figure></div>
 <aside class="callout"><h3>للاستخدام المريح</h3>
 <p>لا تستخدم حمية الإقصاء طويلًا دون تشخيص.</p>
 </aside>
@@ -3097,20 +3116,20 @@ h1,h2,h3,.stat strong,.brand strong,.card-main strong,.btn,.sidebar h3{font-fami
 <p>إذا كان المرض في هجمة، أو ترافق مع حمل أو مرض كلوي أو قصور قلب أو علاج مضاد للتخثر، فالوصفة تحتاج تخصيصًا. لا تُستخدم هذه الصفحة لتعديل الدواء.</p>
 </aside>
 <h2 id="sub-444">الوصفة الشرقية الرئيسية</h2>
-<h2 id="sub-445">الوصفة: شوربة عدس خفيفة</h2>
+<div class="meal"><div class="meal-copy"><h2 id="sub-445">الوصفة: شوربة عدس خفيفة</h2>
 <p><strong>المكوّنات:</strong> عدس، جزر، كوسا، كمون، ماء.</p>
 <p><strong>طريقة التحضير:</strong> تطهى وتهرس جزئيًا.</p>
 <p><strong>التحليل الكيميائي والغذائي:</strong> ألياف وبروتين وسوائل.</p>
-<p><strong>التعديل الصحي:</strong> تزاد الألياف ببطء.</p>
+<p><strong>التعديل الصحي:</strong> تزاد الألياف ببطء.</p></div><figure class="meal-photo"><a href="./public/recipes/sub-445.webp" aria-label="تكبير صورة شوربة عدس خفيفة"><img src="./public/recipes/sub-445.webp" loading="lazy" decoding="async" width="472" height="352" alt="شوربة عدس خفيفة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v8M6 10h8m1 1 6 6"/></svg></a><figcaption>صورة توضيحية مولّدة بالذكاء الاصطناعي</figcaption></figure></div>
 <aside class="callout"><h3>للاستخدام المريح</h3>
 <p>النزف المستمر يحتاج فحصًا.</p>
 </aside>
 <h2 id="sub-446">الوصفة البديلة أو العالمية</h2>
-<h2 id="sub-447">الوصفة: زبادي بالشوفان والفاكهة</h2>
+<div class="meal"><div class="meal-copy"><h2 id="sub-447">الوصفة: زبادي بالشوفان والفاكهة</h2>
 <p><strong>المكوّنات:</strong> زبادي، شوفان، فاكهة كاملة، قرفة.</p>
 <p><strong>طريقة التحضير:</strong> يخلط ويقدم.</p>
 <p><strong>التحليل الكيميائي والغذائي:</strong> ألياف ذائبة وسوائل وبروتين.</p>
-<p><strong>التعديل الصحي:</strong> يستخدم خالٍ من اللاكتوز عند الحاجة.</p>
+<p><strong>التعديل الصحي:</strong> يستخدم خالٍ من اللاكتوز عند الحاجة.</p></div><figure class="meal-photo"><a href="./public/recipes/sub-447.webp" aria-label="تكبير صورة زبادي بالشوفان والفاكهة"><img src="./public/recipes/sub-447.webp" loading="lazy" decoding="async" width="472" height="352" alt="زبادي بالشوفان والفاكهة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v8M6 10h8m1 1 6 6"/></svg></a><figcaption>صورة توضيحية مولّدة بالذكاء الاصطناعي</figcaption></figure></div>
 <aside class="callout"><h3>للاستخدام المريح</h3>
 <p>ألم شديد أو كتلة أو نزف غزير يستلزم الطبيب.</p>
 </aside>
@@ -3156,20 +3175,20 @@ h1,h2,h3,.stat strong,.brand strong,.card-main strong,.btn,.sidebar h3{font-fami
 <p>إذا كان المرض في هجمة، أو ترافق مع حمل أو مرض كلوي أو قصور قلب أو علاج مضاد للتخثر، فالوصفة تحتاج تخصيصًا. لا تُستخدم هذه الصفحة لتعديل الدواء.</p>
 </aside>
 <h2 id="sub-454">الوصفة الشرقية الرئيسية</h2>
-<h2 id="sub-455">الوصفة: لبن وفاكهة كاملة ومكسرات</h2>
+<div class="meal"><div class="meal-copy"><h2 id="sub-455">الوصفة: لبن وفاكهة كاملة ومكسرات</h2>
 <p><strong>المكوّنات:</strong> لبن غير محلى، تفاحة أو كمثرى، مكسرات قليلة.</p>
 <p><strong>طريقة التحضير:</strong> تقدم الوجبة دون سكر مضاف.</p>
 <p><strong>التحليل الكيميائي والغذائي:</strong> كالسيوم وبروتين وألياف.</p>
-<p><strong>التعديل الصحي:</strong> يغسل الفم بالماء ولا تكثر الوجبات السكرية.</p>
+<p><strong>التعديل الصحي:</strong> يغسل الفم بالماء ولا تكثر الوجبات السكرية.</p></div><figure class="meal-photo"><a href="./public/recipes/sub-455.webp" aria-label="تكبير صورة لبن وفاكهة كاملة ومكسرات"><img src="./public/recipes/sub-455.webp" loading="lazy" decoding="async" width="472" height="352" alt="لبن وفاكهة كاملة ومكسرات"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v8M6 10h8m1 1 6 6"/></svg></a><figcaption>صورة توضيحية مولّدة بالذكاء الاصطناعي</figcaption></figure></div>
 <aside class="callout"><h3>للاستخدام المريح</h3>
 <p>الحساسية والاختناق خاصة لدى الأطفال.</p>
 </aside>
 <h2 id="sub-456">الوصفة البديلة أو العالمية</h2>
-<h2 id="sub-457">الوصفة: بيض وخضار وخبز كامل</h2>
+<div class="meal"><div class="meal-copy"><h2 id="sub-457">الوصفة: بيض وخضار وخبز كامل</h2>
 <p><strong>المكوّنات:</strong> بيض، خيار، جزر، خبز كامل، لبن غير محلى.</p>
 <p><strong>طريقة التحضير:</strong> تقدم كفطور منظم.</p>
 <p><strong>التحليل الكيميائي والغذائي:</strong> بروتين وألياف ودهون معتدلة.</p>
-<p><strong>التعديل الصحي:</strong> يقل الخبز المحلى والصلصات السكرية.</p>
+<p><strong>التعديل الصحي:</strong> يقل الخبز المحلى والصلصات السكرية.</p></div><figure class="meal-photo"><a href="./public/recipes/sub-457.webp" aria-label="تكبير صورة بيض وخضار وخبز كامل"><img src="./public/recipes/sub-457.webp" loading="lazy" decoding="async" width="472" height="352" alt="بيض وخضار وخبز كامل"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v8M6 10h8m1 1 6 6"/></svg></a><figcaption>صورة توضيحية مولّدة بالذكاء الاصطناعي</figcaption></figure></div>
 <aside class="callout"><h3>للاستخدام المريح</h3>
 <p>الألم أو تورم الوجه يحتاج طبيب أسنان.</p>
 </aside>
@@ -3215,20 +3234,20 @@ h1,h2,h3,.stat strong,.brand strong,.card-main strong,.btn,.sidebar h3{font-fami
 <p>إذا كان المرض في هجمة، أو ترافق مع حمل أو مرض كلوي أو قصور قلب أو علاج مضاد للتخثر، فالوصفة تحتاج تخصيصًا. لا تُستخدم هذه الصفحة لتعديل الدواء.</p>
 </aside>
 <h2 id="sub-464">الوصفة الشرقية الرئيسية</h2>
-<h2 id="sub-465">الوصفة: شوربة خضار مع دجاج</h2>
+<div class="meal"><div class="meal-copy"><h2 id="sub-465">الوصفة: شوربة خضار مع دجاج</h2>
 <p><strong>المكوّنات:</strong> كوسا، جزر، دجاج، شوفان أو أرز، بقدونس.</p>
 <p><strong>طريقة التحضير:</strong> تطهى وتهرس حسب ألم الفم.</p>
 <p><strong>التحليل الكيميائي والغذائي:</strong> بروتين وفيتامينات وقوام لطيف.</p>
-<p><strong>التعديل الصحي:</strong> تقلل الحموضة والحرارة إن أزعجتا.</p>
+<p><strong>التعديل الصحي:</strong> تقلل الحموضة والحرارة إن أزعجتا.</p></div><figure class="meal-photo"><a href="./public/recipes/sub-465.webp" aria-label="تكبير صورة شوربة خضار مع دجاج"><img src="./public/recipes/sub-465.webp" loading="lazy" decoding="async" width="472" height="352" alt="شوربة خضار مع دجاج"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v8M6 10h8m1 1 6 6"/></svg></a><figcaption>صورة توضيحية مولّدة بالذكاء الاصطناعي</figcaption></figure></div>
 <aside class="callout"><h3>للاستخدام المريح</h3>
 <p>نزف اللثة المستمر يحتاج فحصًا.</p>
 </aside>
 <h2 id="sub-466">الوصفة البديلة أو العالمية</h2>
-<h2 id="sub-467">الوصفة: حمص باللبن دون صلصات حارة</h2>
+<div class="meal"><div class="meal-copy"><h2 id="sub-467">الوصفة: حمص باللبن دون صلصات حارة</h2>
 <p><strong>المكوّنات:</strong> حمص، لبن، طحينة قليلة، خيار، خبز لين كامل.</p>
 <p><strong>طريقة التحضير:</strong> يهرس ويقدم بقوام مريح.</p>
 <p><strong>التحليل الكيميائي والغذائي:</strong> بروتين وكالسيوم وألياف.</p>
-<p><strong>التعديل الصحي:</strong> تغسل الأسنان بعد الوجبة ولا يزيد السكر.</p>
+<p><strong>التعديل الصحي:</strong> تغسل الأسنان بعد الوجبة ولا يزيد السكر.</p></div><figure class="meal-photo"><a href="./public/recipes/sub-467.webp" aria-label="تكبير صورة حمص باللبن دون صلصات حارة"><img src="./public/recipes/sub-467.webp" loading="lazy" decoding="async" width="472" height="352" alt="حمص باللبن دون صلصات حارة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v8M6 10h8m1 1 6 6"/></svg></a><figcaption>صورة توضيحية مولّدة بالذكاء الاصطناعي</figcaption></figure></div>
 <aside class="callout"><h3>للاستخدام المريح</h3>
 <p>لا تؤخر تنظيف الأسنان.</p>
 </aside>
@@ -3274,20 +3293,20 @@ h1,h2,h3,.stat strong,.brand strong,.card-main strong,.btn,.sidebar h3{font-fami
 <p>إذا كان المرض في هجمة، أو ترافق مع حمل أو مرض كلوي أو قصور قلب أو علاج مضاد للتخثر، فالوصفة تحتاج تخصيصًا. لا تُستخدم هذه الصفحة لتعديل الدواء.</p>
 </aside>
 <h2 id="sub-474">الوصفة الشرقية الرئيسية</h2>
-<h2 id="sub-475">الوصفة: سمك وخضار مهروسة</h2>
+<div class="meal"><div class="meal-copy"><h2 id="sub-475">الوصفة: سمك وخضار مهروسة</h2>
 <p><strong>المكوّنات:</strong> سمك مخبوز، بطاطا أو قرع، كوسا، زيت قليل، صلصة لبن.</p>
 <p><strong>طريقة التحضير:</strong> يهرس أو يقطع حسب تقييم البلع.</p>
 <p><strong>التحليل الكيميائي والغذائي:</strong> بروتين ودهون غير مشبعة وقوام قابل للتعديل.</p>
-<p><strong>التعديل الصحي:</strong> لا يقدم قوامًا صلبًا عند خطر الشفط دون أخصائي.</p>
+<p><strong>التعديل الصحي:</strong> لا يقدم قوامًا صلبًا عند خطر الشفط دون أخصائي.</p></div><figure class="meal-photo"><a href="./public/recipes/sub-475.webp" aria-label="تكبير صورة سمك وخضار مهروسة"><img src="./public/recipes/sub-475.webp" loading="lazy" decoding="async" width="472" height="352" alt="سمك وخضار مهروسة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v8M6 10h8m1 1 6 6"/></svg></a><figcaption>صورة توضيحية مولّدة بالذكاء الاصطناعي</figcaption></figure></div>
 <aside class="callout"><h3>للاستخدام المريح</h3>
 <p>أعراض السكتة المفاجئة إسعافية.</p>
 </aside>
 <h2 id="sub-476">الوصفة البديلة أو العالمية</h2>
-<h2 id="sub-477">الوصفة: شوربة عدس ناعمة قليلة الملح</h2>
+<div class="meal"><div class="meal-copy"><h2 id="sub-477">الوصفة: شوربة عدس ناعمة قليلة الملح</h2>
 <p><strong>المكوّنات:</strong> عدس، جزر، كوسا، شوفان، كمون.</p>
 <p><strong>طريقة التحضير:</strong> تطهى وتهرس وتقدم بكثافة يحددها أخصائي البلع.</p>
 <p><strong>التحليل الكيميائي والغذائي:</strong> ألياف وبروتين وسوائل.</p>
-<p><strong>التعديل الصحي:</strong> تضبط السوائل عند قصور القلب أو الكلى.</p>
+<p><strong>التعديل الصحي:</strong> تضبط السوائل عند قصور القلب أو الكلى.</p></div><figure class="meal-photo"><a href="./public/recipes/sub-477.webp" aria-label="تكبير صورة شوربة عدس ناعمة قليلة الملح"><img src="./public/recipes/sub-477.webp" loading="lazy" decoding="async" width="472" height="352" alt="شوربة عدس ناعمة قليلة الملح"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v8M6 10h8m1 1 6 6"/></svg></a><figcaption>صورة توضيحية مولّدة بالذكاء الاصطناعي</figcaption></figure></div>
 <aside class="callout"><h3>للاستخدام المريح</h3>
 <p>لا تؤخر الاتصال بالإسعاف.</p>
 </aside>
@@ -3333,20 +3352,20 @@ h1,h2,h3,.stat strong,.brand strong,.card-main strong,.btn,.sidebar h3{font-fami
 <p>إذا كان المرض في هجمة، أو ترافق مع حمل أو مرض كلوي أو قصور قلب أو علاج مضاد للتخثر، فالوصفة تحتاج تخصيصًا. لا تُستخدم هذه الصفحة لتعديل الدواء.</p>
 </aside>
 <h2 id="sub-484">الوصفة الشرقية الرئيسية</h2>
-<h2 id="sub-485">الوصفة: عشاء خضار وسمك مبكر</h2>
+<div class="meal"><div class="meal-copy"><h2 id="sub-485">الوصفة: عشاء خضار وسمك مبكر</h2>
 <p><strong>المكوّنات:</strong> سمك، كوسا، فلفل، برغل قليل، سلطة.</p>
 <p><strong>طريقة التحضير:</strong> يقدم قبل النوم بوقت مناسب.</p>
 <p><strong>التحليل الكيميائي والغذائي:</strong> بروتين وخضار ودهون معتدلة.</p>
-<p><strong>التعديل الصحي:</strong> تضبط الحصة والوقت.</p>
+<p><strong>التعديل الصحي:</strong> تضبط الحصة والوقت.</p></div><figure class="meal-photo"><a href="./public/recipes/sub-485.webp" aria-label="تكبير صورة عشاء خضار وسمك مبكر"><img src="./public/recipes/sub-485.webp" loading="lazy" decoding="async" width="472" height="352" alt="عشاء خضار وسمك مبكر"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v8M6 10h8m1 1 6 6"/></svg></a><figcaption>صورة توضيحية مولّدة بالذكاء الاصطناعي</figcaption></figure></div>
 <aside class="callout"><h3>للاستخدام المريح</h3>
 <p>النعاس أثناء القيادة يحتاج معالجة عاجلة.</p>
 </aside>
 <h2 id="sub-486">الوصفة البديلة أو العالمية</h2>
-<h2 id="sub-487">الوصفة: شوربة عدس صغيرة</h2>
+<div class="meal"><div class="meal-copy"><h2 id="sub-487">الوصفة: شوربة عدس صغيرة</h2>
 <p><strong>المكوّنات:</strong> عدس، جزر، كوسا، كمون.</p>
 <p><strong>طريقة التحضير:</strong> تقدم مبكرًا وبحصة لا تسبب امتلاء.</p>
 <p><strong>التحليل الكيميائي والغذائي:</strong> ألياف وبروتين وشبع.</p>
-<p><strong>التعديل الصحي:</strong> تقلل البقول مساءً إن سببت غازات.</p>
+<p><strong>التعديل الصحي:</strong> تقلل البقول مساءً إن سببت غازات.</p></div><figure class="meal-photo"><a href="./public/recipes/sub-487.webp" aria-label="تكبير صورة شوربة عدس صغيرة"><img src="./public/recipes/sub-487.webp" loading="lazy" decoding="async" width="472" height="352" alt="شوربة عدس صغيرة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v8M6 10h8m1 1 6 6"/></svg></a><figcaption>صورة توضيحية مولّدة بالذكاء الاصطناعي</figcaption></figure></div>
 <aside class="callout"><h3>للاستخدام المريح</h3>
 <p>لا توقف جهاز النوم.</p>
 </aside>
@@ -3392,20 +3411,20 @@ h1,h2,h3,.stat strong,.brand strong,.card-main strong,.btn,.sidebar h3{font-fami
 <p>إذا كان المرض في هجمة، أو ترافق مع حمل أو مرض كلوي أو قصور قلب أو علاج مضاد للتخثر، فالوصفة تحتاج تخصيصًا. لا تُستخدم هذه الصفحة لتعديل الدواء.</p>
 </aside>
 <h2 id="sub-494">الوصفة الشرقية الرئيسية</h2>
-<h2 id="sub-495">الوصفة: لبن بالشوفان والقرفة</h2>
+<div class="meal"><div class="meal-copy"><h2 id="sub-495">الوصفة: لبن بالشوفان والقرفة</h2>
 <p><strong>المكوّنات:</strong> لبن، شوفان، قرفة، فاكهة قليلة.</p>
 <p><strong>طريقة التحضير:</strong> يقدم عشاءً خفيفًا قبل النوم بوقت.</p>
 <p><strong>التحليل الكيميائي والغذائي:</strong> كربوهيدرات وألياف وبروتين دون سكر مضاف.</p>
-<p><strong>التعديل الصحي:</strong> يختبر اللاكتوز والكمية.</p>
+<p><strong>التعديل الصحي:</strong> يختبر اللاكتوز والكمية.</p></div><figure class="meal-photo"><a href="./public/recipes/sub-495.webp" aria-label="تكبير صورة لبن بالشوفان والقرفة"><img src="./public/recipes/sub-495.webp" loading="lazy" decoding="async" width="472" height="352" alt="لبن بالشوفان والقرفة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v8M6 10h8m1 1 6 6"/></svg></a><figcaption>صورة توضيحية مولّدة بالذكاء الاصطناعي</figcaption></figure></div>
 <aside class="callout"><h3>للاستخدام المريح</h3>
 <p>لا تعتمد على مهدئات عشبية مع الأدوية.</p>
 </aside>
 <h2 id="sub-496">الوصفة البديلة أو العالمية</h2>
-<h2 id="sub-497">الوصفة: شوربة خضار مع حمص قليل</h2>
+<div class="meal"><div class="meal-copy"><h2 id="sub-497">الوصفة: شوربة خضار مع حمص قليل</h2>
 <p><strong>المكوّنات:</strong> كوسا، جزر، حمص صغير، شبت.</p>
 <p><strong>طريقة التحضير:</strong> تطهى وتقدم مبكرًا.</p>
 <p><strong>التحليل الكيميائي والغذائي:</strong> ألياف وبروتين وقوام مريح.</p>
-<p><strong>التعديل الصحي:</strong> تحذف البقول إن سببت غازات.</p>
+<p><strong>التعديل الصحي:</strong> تحذف البقول إن سببت غازات.</p></div><figure class="meal-photo"><a href="./public/recipes/sub-497.webp" aria-label="تكبير صورة شوربة خضار مع حمص قليل"><img src="./public/recipes/sub-497.webp" loading="lazy" decoding="async" width="472" height="352" alt="شوربة خضار مع حمص قليل"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v8M6 10h8m1 1 6 6"/></svg></a><figcaption>صورة توضيحية مولّدة بالذكاء الاصطناعي</figcaption></figure></div>
 <aside class="callout"><h3>للاستخدام المريح</h3>
 <p>النعاس النهاري الشديد يستحق تقييمًا.</p>
 </aside>
@@ -3451,20 +3470,20 @@ h1,h2,h3,.stat strong,.brand strong,.card-main strong,.btn,.sidebar h3{font-fami
 <p>إذا كان المرض في هجمة، أو ترافق مع حمل أو مرض كلوي أو قصور قلب أو علاج مضاد للتخثر، فالوصفة تحتاج تخصيصًا. لا تُستخدم هذه الصفحة لتعديل الدواء.</p>
 </aside>
 <h2 id="sub-504">الوصفة الشرقية الرئيسية</h2>
-<h2 id="sub-505">الوصفة: صينية خضار ودجاج عائلية</h2>
+<div class="meal"><div class="meal-copy"><h2 id="sub-505">الوصفة: صينية خضار ودجاج عائلية</h2>
 <p><strong>المكوّنات:</strong> دجاج، كوسا، جزر، بطاطا أو برغل، زيت قليل.</p>
 <p><strong>طريقة التحضير:</strong> تحضر كمية تكفي يومين وتقدم دافئة.</p>
 <p><strong>التحليل الكيميائي والغذائي:</strong> بروتين وطاقة وخضار، وتسهيل الطبخ عند انخفاض الطاقة.</p>
-<p><strong>التعديل الصحي:</strong> يطلب الدعم من الأسرة بدل الطبخ المنفرد دائمًا.</p>
+<p><strong>التعديل الصحي:</strong> يطلب الدعم من الأسرة بدل الطبخ المنفرد دائمًا.</p></div><figure class="meal-photo"><a href="./public/recipes/sub-505.webp" aria-label="تكبير صورة صينية خضار ودجاج عائلية"><img src="./public/recipes/sub-505.webp" loading="lazy" decoding="async" width="472" height="352" alt="صينية خضار ودجاج عائلية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v8M6 10h8m1 1 6 6"/></svg></a><figcaption>صورة توضيحية مولّدة بالذكاء الاصطناعي</figcaption></figure></div>
 <aside class="callout"><h3>للاستخدام المريح</h3>
 <p>تغيرات شديدة في المزاج أو أفكار إيذاء النفس تستلزم مساعدة فورية.</p>
 </aside>
 <h2 id="sub-506">الوصفة البديلة أو العالمية</h2>
-<h2 id="sub-507">الوصفة: شوربة عدس وبقدونس</h2>
+<div class="meal"><div class="meal-copy"><h2 id="sub-507">الوصفة: شوربة عدس وبقدونس</h2>
 <p><strong>المكوّنات:</strong> عدس، جزر، كوسا، بقدونس، خبز كامل صغير.</p>
 <p><strong>طريقة التحضير:</strong> تطهى وتقدم في وعاء سهل.</p>
 <p><strong>التحليل الكيميائي والغذائي:</strong> ألياف وفولات وبروتين نباتي.</p>
-<p><strong>التعديل الصحي:</strong> تراعى الشهية والقولون.</p>
+<p><strong>التعديل الصحي:</strong> تراعى الشهية والقولون.</p></div><figure class="meal-photo"><a href="./public/recipes/sub-507.webp" aria-label="تكبير صورة شوربة عدس وبقدونس"><img src="./public/recipes/sub-507.webp" loading="lazy" decoding="async" width="472" height="352" alt="شوربة عدس وبقدونس"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v8M6 10h8m1 1 6 6"/></svg></a><figcaption>صورة توضيحية مولّدة بالذكاء الاصطناعي</figcaption></figure></div>
 <aside class="callout"><h3>للاستخدام المريح</h3>
 <p>الطعام لا يستبدل العلاج النفسي أو الدوائي.</p>
 </aside>
@@ -3510,20 +3529,20 @@ h1,h2,h3,.stat strong,.brand strong,.card-main strong,.btn,.sidebar h3{font-fami
 <p>إذا كان المرض في هجمة، أو ترافق مع حمل أو مرض كلوي أو قصور قلب أو علاج مضاد للتخثر، فالوصفة تحتاج تخصيصًا. لا تُستخدم هذه الصفحة لتعديل الدواء.</p>
 </aside>
 <h2 id="sub-514">الوصفة الشرقية الرئيسية</h2>
-<h2 id="sub-515">الوصفة: فطور لبن وشوفان وموز</h2>
+<div class="meal"><div class="meal-copy"><h2 id="sub-515">الوصفة: فطور لبن وشوفان وموز</h2>
 <p><strong>المكوّنات:</strong> شوفان، لبن، موز، جوز قليل، قرفة.</p>
 <p><strong>طريقة التحضير:</strong> يجهز مسبقًا ويقدم صباحًا.</p>
 <p><strong>التحليل الكيميائي والغذائي:</strong> ألياف وبروتين وطاقة ثابتة نسبيًا.</p>
-<p><strong>التعديل الصحي:</strong> تضبط الفاكهة واللبن حسب السكري واللاكتوز.</p>
+<p><strong>التعديل الصحي:</strong> تضبط الفاكهة واللبن حسب السكري واللاكتوز.</p></div><figure class="meal-photo"><a href="./public/recipes/sub-515.webp" aria-label="تكبير صورة فطور لبن وشوفان وموز"><img src="./public/recipes/sub-515.webp" loading="lazy" decoding="async" width="472" height="352" alt="فطور لبن وشوفان وموز"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v8M6 10h8m1 1 6 6"/></svg></a><figcaption>صورة توضيحية مولّدة بالذكاء الاصطناعي</figcaption></figure></div>
 <aside class="callout"><h3>للاستخدام المريح</h3>
 <p>الخفقان أو ضيق النفس يحتاج تقييمًا ولا ينسب تلقائيًا للقلق.</p>
 </aside>
 <h2 id="sub-516">الوصفة البديلة أو العالمية</h2>
-<h2 id="sub-517">الوصفة: شوربة خضار وبيض</h2>
+<div class="meal"><div class="meal-copy"><h2 id="sub-517">الوصفة: شوربة خضار وبيض</h2>
 <p><strong>المكوّنات:</strong> بيض، كوسا، جزر، سبانخ، خبز كامل.</p>
 <p><strong>طريقة التحضير:</strong> تطهى في قدر واحد.</p>
 <p><strong>التحليل الكيميائي والغذائي:</strong> بروتين ومغذيات مع طبخ بسيط.</p>
-<p><strong>التعديل الصحي:</strong> تقلل الكافيين والتوابل المنبهة.</p>
+<p><strong>التعديل الصحي:</strong> تقلل الكافيين والتوابل المنبهة.</p></div><figure class="meal-photo"><a href="./public/recipes/sub-517.webp" aria-label="تكبير صورة شوربة خضار وبيض"><img src="./public/recipes/sub-517.webp" loading="lazy" decoding="async" width="472" height="352" alt="شوربة خضار وبيض"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v8M6 10h8m1 1 6 6"/></svg></a><figcaption>صورة توضيحية مولّدة بالذكاء الاصطناعي</figcaption></figure></div>
 <aside class="callout"><h3>للاستخدام المريح</h3>
 <p>لا تستبدل العلاج بمكملات مهدئة.</p>
 </aside>
@@ -3569,20 +3588,20 @@ h1,h2,h3,.stat strong,.brand strong,.card-main strong,.btn,.sidebar h3{font-fami
 <p>إذا كان المرض في هجمة، أو ترافق مع حمل أو مرض كلوي أو قصور قلب أو علاج مضاد للتخثر، فالوصفة تحتاج تخصيصًا. لا تُستخدم هذه الصفحة لتعديل الدواء.</p>
 </aside>
 <h2 id="sub-524">الوصفة الشرقية الرئيسية</h2>
-<h2 id="sub-525">الوصفة: شوربة عدس ناعمة مع دجاج</h2>
+<div class="meal"><div class="meal-copy"><h2 id="sub-525">الوصفة: شوربة عدس ناعمة مع دجاج</h2>
 <p><strong>المكوّنات:</strong> عدس، دجاج، جزر، كوسا، شوفان.</p>
 <p><strong>طريقة التحضير:</strong> تخلط حتى قوام مناسب.</p>
 <p><strong>التحليل الكيميائي والغذائي:</strong> بروتين وألياف وسوائل.</p>
-<p><strong>التعديل الصحي:</strong> يعدل البروتين وتوقيت الوجبة مع الصيدلي.</p>
+<p><strong>التعديل الصحي:</strong> يعدل البروتين وتوقيت الوجبة مع الصيدلي.</p></div><figure class="meal-photo"><a href="./public/recipes/sub-525.webp" aria-label="تكبير صورة شوربة عدس ناعمة مع دجاج"><img src="./public/recipes/sub-525.webp" loading="lazy" decoding="async" width="472" height="352" alt="شوربة عدس ناعمة مع دجاج"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v8M6 10h8m1 1 6 6"/></svg></a><figcaption>صورة توضيحية مولّدة بالذكاء الاصطناعي</figcaption></figure></div>
 <aside class="callout"><h3>للاستخدام المريح</h3>
 <p>خطر الاختناق يحتاج أخصائي بلع.</p>
 </aside>
 <h2 id="sub-526">الوصفة البديلة أو العالمية</h2>
-<h2 id="sub-527">الوصفة: لبن بالشوفان والفاكهة</h2>
+<div class="meal"><div class="meal-copy"><h2 id="sub-527">الوصفة: لبن بالشوفان والفاكهة</h2>
 <p><strong>المكوّنات:</strong> لبن، شوفان، فاكهة، قرفة.</p>
 <p><strong>طريقة التحضير:</strong> يقدم بقوام سهل.</p>
 <p><strong>التحليل الكيميائي والغذائي:</strong> كالسيوم وألياف وطاقة.</p>
-<p><strong>التعديل الصحي:</strong> تراعى القدرة على البلع.</p>
+<p><strong>التعديل الصحي:</strong> تراعى القدرة على البلع.</p></div><figure class="meal-photo"><a href="./public/recipes/sub-527.webp" aria-label="تكبير صورة لبن بالشوفان والفاكهة"><img src="./public/recipes/sub-527.webp" loading="lazy" decoding="async" width="472" height="352" alt="لبن بالشوفان والفاكهة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v8M6 10h8m1 1 6 6"/></svg></a><figcaption>صورة توضيحية مولّدة بالذكاء الاصطناعي</figcaption></figure></div>
 <aside class="callout"><h3>للاستخدام المريح</h3>
 <p>السقوط أو فقدان الوزن يحتاج فريقًا متعدد التخصصات.</p>
 </aside>
@@ -3628,20 +3647,20 @@ h1,h2,h3,.stat strong,.brand strong,.card-main strong,.btn,.sidebar h3{font-fami
 <p>إذا كان المرض في هجمة، أو ترافق مع حمل أو مرض كلوي أو قصور قلب أو علاج مضاد للتخثر، فالوصفة تحتاج تخصيصًا. لا تُستخدم هذه الصفحة لتعديل الدواء.</p>
 </aside>
 <h2 id="sub-534">الوصفة الشرقية الرئيسية</h2>
-<h2 id="sub-535">الوصفة: مقلوبة خضار طرية</h2>
+<div class="meal"><div class="meal-copy"><h2 id="sub-535">الوصفة: مقلوبة خضار طرية</h2>
 <p><strong>المكوّنات:</strong> أرز، قرنبيط، كوسا، دجاج، جزر، زيت قليل.</p>
 <p><strong>طريقة التحضير:</strong> تطهى الخضار جيدًا وتقطع صغيرة.</p>
 <p><strong>التحليل الكيميائي والغذائي:</strong> طاقة وبروتين وخضار في طبق مألوف.</p>
-<p><strong>التعديل الصحي:</strong> تعدل القوام والملح والحصة.</p>
+<p><strong>التعديل الصحي:</strong> تعدل القوام والملح والحصة.</p></div><figure class="meal-photo"><a href="./public/recipes/sub-535.webp" aria-label="تكبير صورة مقلوبة خضار طرية"><img src="./public/recipes/sub-535.webp" loading="lazy" decoding="async" width="472" height="352" alt="مقلوبة خضار طرية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v8M6 10h8m1 1 6 6"/></svg></a><figcaption>صورة توضيحية مولّدة بالذكاء الاصطناعي</figcaption></figure></div>
 <aside class="callout"><h3>للاستخدام المريح</h3>
 <p>السعال أثناء الأكل يحتاج تقييم البلع.</p>
 </aside>
 <h2 id="sub-536">الوصفة البديلة أو العالمية</h2>
-<h2 id="sub-537">الوصفة: مهلبية لبن وشوفان</h2>
+<div class="meal"><div class="meal-copy"><h2 id="sub-537">الوصفة: مهلبية لبن وشوفان</h2>
 <p><strong>المكوّنات:</strong> لبن، شوفان ناعم، قرفة، فاكهة مهروسة.</p>
 <p><strong>طريقة التحضير:</strong> تطهى حتى النعومة وتقدم في طبق ملون.</p>
 <p><strong>التحليل الكيميائي والغذائي:</strong> كالسيوم وبروتين وطاقة وقوام سهل.</p>
-<p><strong>التعديل الصحي:</strong> تجنب المكسرات الكاملة عند خطر الاختناق.</p>
+<p><strong>التعديل الصحي:</strong> تجنب المكسرات الكاملة عند خطر الاختناق.</p></div><figure class="meal-photo"><a href="./public/recipes/sub-537.webp" aria-label="تكبير صورة مهلبية لبن وشوفان"><img src="./public/recipes/sub-537.webp" loading="lazy" decoding="async" width="472" height="352" alt="مهلبية لبن وشوفان"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v8M6 10h8m1 1 6 6"/></svg></a><figcaption>صورة توضيحية مولّدة بالذكاء الاصطناعي</figcaption></figure></div>
 <aside class="callout"><h3>للاستخدام المريح</h3>
 <p>لا تجبر الشخص على الطعام؛ استعن بمقدم رعاية.</p>
 </aside>
@@ -3687,20 +3706,20 @@ h1,h2,h3,.stat strong,.brand strong,.card-main strong,.btn,.sidebar h3{font-fami
 <p>إذا كان المرض في هجمة، أو ترافق مع حمل أو مرض كلوي أو قصور قلب أو علاج مضاد للتخثر، فالوصفة تحتاج تخصيصًا. لا تُستخدم هذه الصفحة لتعديل الدواء.</p>
 </aside>
 <h2 id="sub-544">الوصفة الشرقية الرئيسية</h2>
-<h2 id="sub-545">الوصفة: شوربة عدس مهروسة</h2>
+<div class="meal"><div class="meal-copy"><h2 id="sub-545">الوصفة: شوربة عدس مهروسة</h2>
 <p><strong>المكوّنات:</strong> عدس، جزر، كوسا، شوفان، دجاج اختياري، زيت قليل.</p>
 <p><strong>طريقة التحضير:</strong> تطهى وتهرس وتقدم في كوب أو وعاء صغير.</p>
 <p><strong>التحليل الكيميائي والغذائي:</strong> طاقة وبروتين وألياف حسب المكونات.</p>
-<p><strong>التعديل الصحي:</strong> تعدل القوام والحرارة حسب الفم والغثيان.</p>
+<p><strong>التعديل الصحي:</strong> تعدل القوام والحرارة حسب الفم والغثيان.</p></div><figure class="meal-photo"><a href="./public/recipes/sub-545.webp" aria-label="تكبير صورة شوربة عدس مهروسة"><img src="./public/recipes/sub-545.webp" loading="lazy" decoding="async" width="472" height="352" alt="شوربة عدس مهروسة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v8M6 10h8m1 1 6 6"/></svg></a><figcaption>صورة توضيحية مولّدة بالذكاء الاصطناعي</figcaption></figure></div>
 <aside class="callout"><h3>للاستخدام المريح</h3>
 <p>يسأل المريض فريق الأورام عن القيود الخاصة.</p>
 </aside>
 <h2 id="sub-546">الوصفة البديلة أو العالمية</h2>
-<h2 id="sub-547">الوصفة: أرز بالدجاج والخضار</h2>
+<div class="meal"><div class="meal-copy"><h2 id="sub-547">الوصفة: أرز بالدجاج والخضار</h2>
 <p><strong>المكوّنات:</strong> أرز، دجاج، كوسا، جزر، لبن مبستر اختياري.</p>
 <p><strong>طريقة التحضير:</strong> تطهى المكونات جيدًا وتقدم على دفعات.</p>
 <p><strong>التحليل الكيميائي والغذائي:</strong> قوام وطاقة وبروتين قابلون للتعديل.</p>
-<p><strong>التعديل الصحي:</strong> تراعى سلامة الغذاء ونقص المناعة.</p>
+<p><strong>التعديل الصحي:</strong> تراعى سلامة الغذاء ونقص المناعة.</p></div><figure class="meal-photo"><a href="./public/recipes/sub-547.webp" aria-label="تكبير صورة أرز بالدجاج والخضار"><img src="./public/recipes/sub-547.webp" loading="lazy" decoding="async" width="472" height="352" alt="أرز بالدجاج والخضار"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v8M6 10h8m1 1 6 6"/></svg></a><figcaption>صورة توضيحية مولّدة بالذكاء الاصطناعي</figcaption></figure></div>
 <aside class="callout"><h3>للاستخدام المريح</h3>
 <p>لا تستخدم مكملات مركزة دون موافقة طبيب الأورام.</p>
 </aside>
@@ -3746,20 +3765,20 @@ h1,h2,h3,.stat strong,.brand strong,.card-main strong,.btn,.sidebar h3{font-fami
 <p>إذا كان المرض في هجمة، أو ترافق مع حمل أو مرض كلوي أو قصور قلب أو علاج مضاد للتخثر، فالوصفة تحتاج تخصيصًا. لا تُستخدم هذه الصفحة لتعديل الدواء.</p>
 </aside>
 <h2 id="sub-554">الوصفة الشرقية الرئيسية</h2>
-<h2 id="sub-555">الوصفة: دجاج مع عدس وخضار</h2>
+<div class="meal"><div class="meal-copy"><h2 id="sub-555">الوصفة: دجاج مع عدس وخضار</h2>
 <p><strong>المكوّنات:</strong> دجاج، عدس قليل، فلفل، بقدونس، برغل.</p>
 <p><strong>طريقة التحضير:</strong> يطبخ في قدر واحد بحصة معتدلة.</p>
 <p><strong>التحليل الكيميائي والغذائي:</strong> بروتين وحديد وفولات وفيتامين C.</p>
-<p><strong>التعديل الصحي:</strong> ينتظر التشخيص قبل مكمل الحديد.</p>
+<p><strong>التعديل الصحي:</strong> ينتظر التشخيص قبل مكمل الحديد.</p></div><figure class="meal-photo"><a href="./public/recipes/sub-555.webp" aria-label="تكبير صورة دجاج مع عدس وخضار"><img src="./public/recipes/sub-555.webp" loading="lazy" decoding="async" width="472" height="352" alt="دجاج مع عدس وخضار"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v8M6 10h8m1 1 6 6"/></svg></a><figcaption>صورة توضيحية مولّدة بالذكاء الاصطناعي</figcaption></figure></div>
 <aside class="callout"><h3>للاستخدام المريح</h3>
 <p>ضيق النفس أو ألم الصدر يحتاج مراجعة.</p>
 </aside>
 <h2 id="sub-556">الوصفة البديلة أو العالمية</h2>
-<h2 id="sub-557">الوصفة: سمك مع سلطة وفاكهة</h2>
+<div class="meal"><div class="meal-copy"><h2 id="sub-557">الوصفة: سمك مع سلطة وفاكهة</h2>
 <p><strong>المكوّنات:</strong> سمك، خيار، فلفل، بقدونس، فاكهة كاملة.</p>
 <p><strong>طريقة التحضير:</strong> يخبز السمك وتقدم السلطة.</p>
 <p><strong>التحليل الكيميائي والغذائي:</strong> بروتين وB12 ودهون غير مشبعة.</p>
-<p><strong>التعديل الصحي:</strong> تضبط الفاكهة عند السكري.</p>
+<p><strong>التعديل الصحي:</strong> تضبط الفاكهة عند السكري.</p></div><figure class="meal-photo"><a href="./public/recipes/sub-557.webp" aria-label="تكبير صورة سمك مع سلطة وفاكهة"><img src="./public/recipes/sub-557.webp" loading="lazy" decoding="async" width="472" height="352" alt="سمك مع سلطة وفاكهة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v8M6 10h8m1 1 6 6"/></svg></a><figcaption>صورة توضيحية مولّدة بالذكاء الاصطناعي</figcaption></figure></div>
 <aside class="callout"><h3>للاستخدام المريح</h3>
 <p>لا يفسر كل تعب بفقر الدم.</p>
 </aside>
@@ -3805,20 +3824,20 @@ h1,h2,h3,.stat strong,.brand strong,.card-main strong,.btn,.sidebar h3{font-fami
 <p>إذا كان المرض في هجمة، أو ترافق مع حمل أو مرض كلوي أو قصور قلب أو علاج مضاد للتخثر، فالوصفة تحتاج تخصيصًا. لا تُستخدم هذه الصفحة لتعديل الدواء.</p>
 </aside>
 <h2 id="sub-564">الوصفة الشرقية الرئيسية</h2>
-<h2 id="sub-565">الوصفة: فتة حمص ولبن مقوية</h2>
+<div class="meal"><div class="meal-copy"><h2 id="sub-565">الوصفة: فتة حمص ولبن مقوية</h2>
 <p><strong>المكوّنات:</strong> حمص، لبن، طحينة، خبز كامل لين، دجاج اختياري.</p>
 <p><strong>طريقة التحضير:</strong> تخفف الصلصة ويقدم الطبق دافئًا.</p>
 <p><strong>التحليل الكيميائي والغذائي:</strong> طاقة وبروتين وكالسيوم وألياف.</p>
-<p><strong>التعديل الصحي:</strong> تستخدم مكسرات مطحونة عند أمان البلع.</p>
+<p><strong>التعديل الصحي:</strong> تستخدم مكسرات مطحونة عند أمان البلع.</p></div><figure class="meal-photo"><a href="./public/recipes/sub-565.webp" aria-label="تكبير صورة فتة حمص ولبن مقوية"><img src="./public/recipes/sub-565.webp" loading="lazy" decoding="async" width="472" height="352" alt="فتة حمص ولبن مقوية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v8M6 10h8m1 1 6 6"/></svg></a><figcaption>صورة توضيحية مولّدة بالذكاء الاصطناعي</figcaption></figure></div>
 <aside class="callout"><h3>للاستخدام المريح</h3>
 <p>المرض الكلوي أو قصور القلب يغير الخطة.</p>
 </aside>
 <h2 id="sub-566">الوصفة البديلة أو العالمية</h2>
-<h2 id="sub-567">الوصفة: عصيدة شوفان بالحليب المدعم</h2>
+<div class="meal"><div class="meal-copy"><h2 id="sub-567">الوصفة: عصيدة شوفان بالحليب المدعم</h2>
 <p><strong>المكوّنات:</strong> شوفان، حليب مدعم، موز، زبدة فول سوداني قليلة.</p>
 <p><strong>طريقة التحضير:</strong> تطهى وتقدم صغيرة متكررة.</p>
 <p><strong>التحليل الكيميائي والغذائي:</strong> طاقة وبروتين وكالسيوم وبيتا-غلوكان.</p>
-<p><strong>التعديل الصحي:</strong> تراعى الحساسية والسكري.</p>
+<p><strong>التعديل الصحي:</strong> تراعى الحساسية والسكري.</p></div><figure class="meal-photo"><a href="./public/recipes/sub-567.webp" aria-label="تكبير صورة عصيدة شوفان بالحليب المدعم"><img src="./public/recipes/sub-567.webp" loading="lazy" decoding="async" width="472" height="352" alt="عصيدة شوفان بالحليب المدعم"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v8M6 10h8m1 1 6 6"/></svg></a><figcaption>صورة توضيحية مولّدة بالذكاء الاصطناعي</figcaption></figure></div>
 <aside class="callout"><h3>للاستخدام المريح</h3>
 <p>فقدان الوزن السريع يحتاج تقييمًا.</p>
 </aside>
@@ -4174,6 +4193,21 @@ h1,h2,h3,.stat strong,.brand strong,.card-main strong,.btn,.sidebar h3{font-fami
   const root=document.documentElement;
   const body=document.body;
   const memory={getItem(k){try{return localStorage.getItem(k)}catch{return null}},setItem(k,v){try{localStorage.setItem(k,v)}catch{}}};
+
+  const viewer=$('#mealView');
+  if(viewer && typeof viewer.showModal==='function'){
+    document.addEventListener('click',e=>{
+      const link=e.target.closest('.meal-photo a');
+      if(!link||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+      e.preventDefault();
+      const img=link.querySelector('img'),large=$('#mealLarge');
+      $('#mealTitle').textContent=img.alt;
+      large.src=link.href;large.alt=img.alt;
+      viewer.showModal();
+    });
+    $('#mealClose').onclick=()=>viewer.close();
+    viewer.addEventListener('click',e=>{if(e.target===viewer&&e.target.getBoundingClientRect){const r=viewer.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)viewer.close()}});
+  }
   const look=$('#lookPanel'),face=$('#face'),themeBtn=$('#themeBtn');
   const choose=t=>{
     root.dataset.theme=t;
